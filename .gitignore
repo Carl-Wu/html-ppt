@@ -12,3 +12,6 @@ src/asset/
 
 # 本地归档，不纳入版本库
 legacy/
+
+# 演示视频（65MB，本地保留，不入库）
+projects/智能用数解决方案/08-浓缩版/analyse.mp4
