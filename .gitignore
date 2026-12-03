@@ -16,3 +16,8 @@ legacy/
 # 演示视频（实体 src/asset/analyse.mp4 不入库，以下两处为软链接）
 projects/智能用数解决方案/08-浓缩版/analyse.mp4
 public/slides/analyse.mp4
+
+# 本地目录，不纳入版本库
+projects/
+default/
+temp/
