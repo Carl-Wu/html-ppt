@@ -376,6 +376,45 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 .f36-flow .fstep{padding:10px 12px}
 .f36-flow .fs-t{font-size:15px}
 #fit-wrap{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+/* 按页放大正文：zoom 取到刚好不溢出（文字填充 88–98%）；标题 36 / 眉标 20 / KPI 标签 16 用 --hz 反推，保持视觉字号不随 zoom 变 */
+#slide2 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide3 .content-wrapper{zoom:1.1;--hz:1.1}
+#slide4 .content-wrapper{zoom:1.15;--hz:1.15}
+#slide5 .content-wrapper{zoom:1.78;--hz:1.78}
+#slide6 .content-wrapper{zoom:1.7;--hz:1.7}
+#slide7 .content-wrapper{zoom:1.55;--hz:1.55}
+#slide8 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide9 .content-wrapper{zoom:1.65;--hz:1.65}
+#slide10 .content-wrapper{zoom:1.75;--hz:1.75}
+#slide11 .content-wrapper{zoom:1.75;--hz:1.75}
+#slide12 .content-wrapper{zoom:1.95;--hz:1.95}
+#slide13 .content-wrapper{zoom:1.25;--hz:1.25}
+#slide14 .content-wrapper{zoom:1.2;--hz:1.2}
+#slide15 .content-wrapper{zoom:1.3;--hz:1.3}
+#slide16 .content-wrapper{zoom:1.25;--hz:1.25}
+#slide17 .content-wrapper{zoom:1.85;--hz:1.85}
+#slide18 .content-wrapper{zoom:1.66;--hz:1.66}
+#slide19 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide20 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide21 .content-wrapper{zoom:1.85;--hz:1.85}
+#slide22 .content-wrapper{zoom:1.55;--hz:1.55}
+#slide23 .content-wrapper{zoom:1.85;--hz:1.85}
+#slide24 .content-wrapper{zoom:1.78;--hz:1.78}
+#slide25 .content-wrapper{zoom:1.78;--hz:1.78}
+#slide26 .content-wrapper{zoom:1.25;--hz:1.25}
+#fit-wrap .content-title{font-size:calc(36px / var(--hz,1))}
+#fit-wrap .page-kicker{font-size:calc(20px / var(--hz,1))}
+#fit-wrap .kpi .kl{font-size:calc(16px / var(--hz,1))}
+#slide13 .sheet[data-sheet="t1"]{zoom:1.45}
+#slide13 .sheet[data-sheet="t2"]{zoom:1.1}
+#slide13 .sheet[data-sheet="t4"]{zoom:1.05}
+#slide13 .sheet[data-sheet="t5"]{zoom:1.05}
+#slide14 .sheet[data-sheet="t1"]{zoom:1.7}
+#slide14 .sheet[data-sheet="t2"]{zoom:1.8}
+#slide14 .sheet[data-sheet="t4"]{zoom:1.45}
+#slide21 .sheet[data-sheet="t1"]{zoom:1.05}
+#slide21 .sheet[data-sheet="t2"]{zoom:1.1}
+#slide21 .sheet[data-sheet="t3"]{zoom:1.25}
 </style>
 </head>
 <body>

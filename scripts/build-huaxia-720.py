@@ -25,6 +25,53 @@ OLD_MQ = """@media(max-width:1280px){
 
 FIT_CSS = "#fit-wrap{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}\n"
 
+ZOOM = {
+    'slide2': 1.45,
+    'slide3': 1.1,
+    'slide4': 1.15,
+    'slide5': 1.78,
+    'slide6': 1.7,
+    'slide7': 1.55,
+    'slide8': 1.45,
+    'slide9': 1.65,
+    'slide10': 1.75,
+    'slide11': 1.75,
+    'slide12': 1.95,
+    'slide13': 1.25,
+    'slide14': 1.2,
+    'slide15': 1.3,
+    'slide16': 1.25,
+    'slide17': 1.85,
+    'slide18': 1.66,
+    'slide19': 1.45,
+    'slide20': 1.45,
+    'slide21': 1.85,
+    'slide22': 1.55,
+    'slide23': 1.85,
+    'slide24': 1.78,
+    'slide25': 1.78,
+    'slide26': 1.25,
+}
+TABZOOM = {
+    'slide13': {'t1': 1.45, 't2': 1.1, 't4': 1.05, 't5': 1.05},
+    'slide14': {'t1': 1.7, 't2': 1.8, 't4': 1.45},
+    'slide21': {'t1': 1.05, 't2': 1.1, 't3': 1.25},
+}
+TABZOOM_CSS = ''.join(
+    f'#{sk} .sheet[data-sheet="{tk}"]{{zoom:{tv}}}\n'
+    for sk, tabs in TABZOOM.items() for tk, tv in tabs.items()
+)
+
+ZOOM_CSS = (
+    '/* 按页放大正文：zoom 取到刚好不溢出（文字填充 88–98%）；'
+    '标题 36 / 眉标 20 / KPI 标签 16 用 --hz 反推，保持视觉字号不随 zoom 变 */\n'
+    + '\n'.join(f'#{k} .content-wrapper{{zoom:{v};--hz:{v}}}' for k, v in ZOOM.items()) + '\n'
+    + '#fit-wrap .content-title{font-size:calc(36px / var(--hz,1))}\n'
+    + '#fit-wrap .page-kicker{font-size:calc(20px / var(--hz,1))}\n'
+    + '#fit-wrap .kpi .kl{font-size:calc(16px / var(--hz,1))}\n'
+    + TABZOOM_CSS
+)
+
 FIT_JS = """
 /* ===== 720p 适配：1920×1080 设计画布等比缩放到当前视口 ===== */
 function fitStage(){
@@ -55,7 +102,7 @@ def convert(s: str) -> str:
 
     anchor = '</style>\n</head>'
     assert anchor in s
-    s = s.replace(anchor, FIT_CSS + anchor, 1)
+    s = s.replace(anchor, FIT_CSS + ZOOM_CSS + anchor, 1)
 
     assert '<body>\n<div id="bg-canvas">' in s
     s = s.replace('<body>\n<div id="bg-canvas">', '<body>\n<div id="fit-wrap">\n<div id="bg-canvas">', 1)
