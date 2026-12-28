@@ -21,3 +21,6 @@ public/slides/analyse.mp4
 projects/
 default/
 temp/
+
+# Python 缓存
+__pycache__/

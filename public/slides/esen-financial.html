@@ -44,14 +44,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 #slide0 .cover-meta-item{background:rgba(0,102,255,.06);border-color:rgba(0,102,255,.16);color:var(--text2);box-shadow:none}
 #slide0 .cover-meta-item strong{color:var(--brand)}
 #slide0 .cover-divider{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
-#slide15 .slide-inner{background:transparent}
-#slide15 .end-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#slide15 .end-badge{color:var(--brand)}
-#slide15 .end-title{color:var(--text)}
-#slide15 .end-line{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
-#slide15 .end-sub{color:var(--text2)}
-#slide15 .end-divider{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
-#slide15 .end-contact{color:var(--text2)}
+#slide19 .slide-inner{background:transparent}
+#slide19 .end-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#slide19 .end-badge{color:var(--brand)}
+#slide19 .end-title{color:var(--text)}
+#slide19 .end-line{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+#slide19 .end-sub{color:var(--text2)}
+#slide19 .end-divider{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+#slide19 .end-contact{color:var(--text2)}
 #deck{position:fixed;inset:0;z-index:10}
 
 .slide{position:absolute;inset:0;display:none;flex-direction:column;background:transparent}
@@ -348,6 +348,95 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 @media(max-width:1100px){.half-grid{grid-template-columns:1fr}}
 @media(max-width:1280px){.prod-grid{grid-template-columns:repeat(2,1fr)}.vm-grid{grid-template-columns:1fr}}
 
+
+
+/* ============ 统一监管报送平台 ============ */
+.reporting-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(430px,.76fr);gap:16px;flex:1;min-height:0;margin-top:14px;padding-bottom:12px}
+.reporting-video{display:flex;flex-direction:column;min-height:0;border-top:3px solid #0066FF;background:rgba(255,255,255,.96)}
+.reporting-video::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(0,102,255,.07),transparent 42%)}
+.reporting-poster{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(145deg,#eef6ff,#dfefff);border-bottom:1px solid var(--line)}
+.reporting-poster img{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:contain;padding:8px}
+.reporting-poster-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(3,20,48,.02),rgba(3,20,48,.2))}
+.reporting-video .vfx-play{width:74px;height:74px;z-index:3}
+.reporting-video-chip{position:absolute;right:16px;bottom:14px;z-index:3;padding:6px 11px;border-radius:16px;background:rgba(5,20,48,.76);color:#fff;font-size:13px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(8px)}
+.reporting-video-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:rgba(255,255,255,.96)}
+.reporting-video-meta .vfx-tag{font-size:13px;letter-spacing:1.4px}
+.reporting-video-meta .vfx-title{font-size:21px;margin-top:2px}
+.reporting-play-cta{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--brand);white-space:nowrap}
+.reporting-play-cta span{font-size:22px}
+.reporting-side{display:flex;min-height:0}
+.reporting-overview{width:100%;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:0;background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(241,248,255,.94))}
+.reporting-overview-head{display:flex;flex-direction:column;gap:4px}
+.reporting-overview-head span{font-size:12px;letter-spacing:1.5px;font-weight:900;color:var(--brand)}
+.reporting-overview-head strong{font-size:23px;line-height:1.35;font-weight:900;color:var(--text)}
+.reporting-overview p{font-size:16.6px;line-height:1.65;color:var(--text2);padding-left:11px;border-left:3px solid var(--brand)}
+.reporting-cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;min-height:0}
+.reporting-cap{display:flex;gap:10px;align-items:flex-start;padding:12px 12px;border:1px solid #d7e7f9;border-radius:9px;background:rgba(255,255,255,.84)}
+.reporting-cap i{width:27px;height:27px;flex-shrink:0;display:grid;place-items:center;border-radius:7px;background:var(--brand-dim);color:var(--brand);font-size:11px;font-style:normal;font-weight:900;font-feature-settings:"tnum"}
+.reporting-cap div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.reporting-cap b{font-size:16px;color:var(--text)}
+.reporting-cap span{font-size:14.4px;line-height:1.45;color:var(--text2)}
+.reporting-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(239,247,255,.72);flex-shrink:0}
+.report-flow-label{font-size:12px;letter-spacing:1.4px;font-weight:900;color:var(--brand)}
+.reporting-flow>span:not(.report-flow-label){padding:4px 11px;border-radius:6px;background:#fff;border:1px solid #d4e5f8;color:var(--text);font-size:15px;font-weight:800}
+.reporting-flow em{font-style:normal;color:#66a1eb;font-size:17px}
+@media(max-width:1280px){.reporting-layout{grid-template-columns:1fr;overflow-y:auto}.reporting-video{min-height:600px}.reporting-side{min-height:560px}.reporting-cap-grid{grid-template-columns:1fr}}
+
+/* ============ 睿治 OPT / 租赁物资产 ============ */
+.solution-head{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-shrink:0}
+.solution-head-main{min-width:0;flex:1}
+.solution-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:1.8px;color:var(--brand);margin-bottom:5px}
+.solution-kicker::before{content:'';width:22px;height:2px;background:linear-gradient(90deg,#4da3ff,#0066FF);border-radius:2px}
+.solution-head .ag-title{font-size:clamp(26px,2.8vw,36px)}
+.solution-head .ag-sub{margin-top:3px;max-width:1080px}
+.solution-note{display:flex;flex-direction:column;gap:4px;min-width:330px;max-width:430px;padding:10px 14px;border:1px solid #cfe3ff;border-radius:10px;background:linear-gradient(135deg,rgba(0,102,255,.075),rgba(124,77,255,.035));font-size:17px;line-height:1.5;color:var(--text2)}
+.solution-note b{font-size:13px;letter-spacing:1.4px;color:var(--brand)}
+.solution-note strong{color:var(--text);font-weight:700}
+.opt-scenario{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch;margin-top:12px;flex-shrink:0}
+.opt-scene{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:13px 16px;background:rgba(255,255,255,.86);border:1px solid var(--card-border);border-top:3px solid var(--scene-ac,#0066FF);border-radius:10px;box-shadow:var(--shadow)}
+.opt-scene-n{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;font-weight:900;color:var(--scene-ac,#0066FF);background:color-mix(in srgb,var(--scene-ac,#0066FF) 9%,#fff);border:1px solid color-mix(in srgb,var(--scene-ac,#0066FF) 25%,#fff);font-feature-settings:"tnum"}
+.opt-scene-title{font-size:19px;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:3px}
+.opt-scene-desc{font-size:17.3px;line-height:1.55;color:var(--text2)}
+.opt-scene-arrow{display:grid;place-items:center;color:#7aaeff;font-size:26px;font-weight:900}
+.opt-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;flex:1;min-height:0;margin-top:12px;padding-bottom:15px}
+.opt-demo-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:0;border-top:3px solid var(--ac);background:rgba(255,255,255,.94)}
+.opt-demo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 10%,transparent),transparent 70%)}
+.opt-demo-card .vfx-video-wrap{height:100%;min-height:0;border-right:1px solid var(--line)}
+.opt-demo-card .vfx-play{width:50px;height:50px}
+.opt-demo-card .vfx-play svg{width:20px;height:20px}
+.opt-demo-card .vfx-corners span{width:13px;height:13px}
+.opt-demo-info{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 18px;min-width:0}
+.opt-demo-step{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--ac)}
+.opt-demo-title{font-size:21px;font-weight:800;line-height:1.28;color:var(--text)}
+.opt-demo-desc{font-size:17.2px;line-height:1.58;color:var(--text2)}
+.opt-demo-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px dashed var(--line);font-size:15.5px;font-weight:700;color:var(--ac)}
+.opt-demo-cta span:last-child{font-size:20px}
+.asset-hero{display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.45fr);gap:18px;flex:1;min-height:0;margin-top:14px;padding-bottom:15px}
+.asset-copy{padding:24px 26px;display:flex;flex-direction:column;min-height:0;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,247,255,.92));overflow:hidden}
+.asset-copy-title{font-size:28px;line-height:1.32;font-weight:900;color:var(--text);margin-bottom:10px}
+.asset-copy-title span{color:var(--brand)}
+.asset-copy-desc{font-size:18.5px;line-height:1.75;color:var(--text2);padding-left:14px;border-left:3px solid var(--brand)}
+.asset-cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.asset-cap{padding:14px 14px 13px;border:1px solid #d9e9fb;border-radius:10px;background:rgba(255,255,255,.82)}
+.asset-cap-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin-bottom:8px;font-size:16px;color:var(--brand);background:var(--brand-dim);border:1px solid rgba(0,102,255,.18)}
+.asset-cap-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px}
+.asset-cap-desc{font-size:16.8px;line-height:1.55;color:var(--text2)}
+.asset-flow{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14.5px;font-weight:700;color:#49627f}
+.asset-flow span{padding:5px 9px;border-radius:6px;background:#eef6ff;border:1px solid #d7e8fb}
+.asset-flow em{font-style:normal;color:#79aaf2}
+.asset-video{display:flex;flex-direction:column;min-height:0;border-top:3px solid #4F8CFF;background:rgba(255,255,255,.95)}
+.asset-video::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(0,102,255,.07),transparent 42%)}
+.asset-video .vfx-video-wrap{aspect-ratio:16/9;flex:0 0 auto;border-bottom:1px solid var(--line)}
+.asset-video .vfx-info{padding:18px 22px;background:rgba(255,255,255,.96)}
+.asset-video .vfx-title{font-size:25px}
+.asset-video .vfx-desc{max-width:920px;margin-top:2px}
+@media(max-width:1280px){
+  .solution-head{flex-direction:column;gap:8px}.solution-note{max-width:none;min-width:0}
+  .opt-scenario{grid-template-columns:1fr}.opt-scene-arrow{display:none}
+  .opt-demo-grid{grid-template-columns:1fr;grid-template-rows:none;overflow-y:auto}
+  .opt-demo-card{min-height:260px}.asset-hero{grid-template-columns:1fr;overflow-y:auto}.asset-copy{min-height:520px}.asset-video{min-height:520px}
+}
+
 /* ============ 发展历程 Timeline ============ */
 .tl-mainline{font-size:20.8px;font-weight:600;color:var(--text);text-align:center;padding:10px 20px;margin-bottom:6px;
   background:linear-gradient(90deg,rgba(0,102,255,0.06),rgba(0,102,255,0.02));border-radius:10px}
@@ -627,6 +716,66 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 .value-t{font-size:18.2px;font-weight:700;color:var(--text)}
 .value-d{font-size:18px;color:var(--text3);line-height:1.6}
 @media(max-width:1280px){.coop-grid{grid-template-columns:1fr}.value-band{grid-template-columns:1fr 1fr}}
+
+/* ============ AI 应用客户案例集 ============ */
+.ai-case-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-shrink:0}
+.ai-case-page-head .content-title{margin-bottom:0}
+.ai-case-subtitle{font-size:17.3px;color:var(--text2);line-height:1.55;margin-top:1px}
+.ai-case-total{min-width:120px;display:flex;align-items:baseline;justify-content:flex-end;gap:7px;padding-top:8px;color:var(--text3);font-size:15px}
+.ai-case-total strong{font-size:34px;line-height:1;color:var(--brand);font-weight:900;font-feature-settings:"tnum"}
+.ai-case-tabs{gap:6px;margin-bottom:0}
+.ai-case-tabs .ai-case-tab{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;font-size:15.5px;font-weight:650;letter-spacing:0}
+.ai-tab-num{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;background:var(--brand-dim);color:var(--brand);font-size:12px;font-weight:900;font-feature-settings:"tnum"}
+.ai-case-tab.active .ai-tab-num{background:rgba(255,255,255,.18);color:#fff}
+.ai-case-sheet{gap:11px;min-height:0}
+.ai-case-layout{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(420px,.72fr);gap:14px;flex:1;min-height:0}
+.ai-case-media{display:grid;grid-template-rows:minmax(0,1fr) auto 118px;gap:8px;min-height:0;margin:0}
+.ai-case-main-panel{position:relative;width:100%;min-height:0;border:1px solid #cddff4;border-radius:12px;background:linear-gradient(145deg,#edf5ff,#fff);box-shadow:var(--shadow);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;cursor:zoom-in}
+.ai-case-main-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:7px}
+.ai-case-image-caption{padding:6px 10px;border:1px solid #d4e4f6;border-radius:7px;background:rgba(255,255,255,.78);font-size:13.5px;line-height:1.4;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ai-case-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;min-height:0}
+.ai-case-thumb{position:relative;min-width:0;min-height:0;padding:3px;border:2px solid rgba(0,102,255,.16);border-radius:9px;background:#fff;overflow:hidden;cursor:pointer;text-align:left;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.ai-case-thumb:hover,.ai-case-thumb.active{border-color:var(--brand);box-shadow:0 4px 14px rgba(0,102,255,.16)}
+.ai-case-thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#f4f8fc;border-radius:5px;opacity:.92}
+.ai-case-thumb span{display:block;padding:3px 5px 0;color:var(--text2);font-size:11.8px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ai-case-detail{display:flex;flex-direction:column;gap:9px;min-height:0}
+.ai-case-hero{padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ai-ac) 28%,#d9e9fb);border-left:4px solid var(--ai-ac);background:linear-gradient(110deg,color-mix(in srgb,var(--ai-ac) 8%,#fff),rgba(255,255,255,.9));box-shadow:var(--shadow);flex-shrink:0}
+.ai-case-kicker{font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--ai-ac);margin-bottom:3px}
+.ai-case-hero h3{font-size:23px;font-weight:900;line-height:1.28;color:var(--text);margin-bottom:4px}
+.ai-case-hero p{font-size:16.5px;line-height:1.55;color:var(--text2)}
+.ai-case-impact{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ai-case-impact span{font-size:14px;font-weight:800;color:var(--ai-ac);padding:4px 8px;border-radius:5px;background:color-mix(in srgb,var(--ai-ac) 9%,#fff);border:1px solid color-mix(in srgb,var(--ai-ac) 24%,#fff)}
+.ai-case-points{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.ai-case-point{position:relative;padding:12px 14px;border:1px solid var(--card-border);border-radius:10px;background:rgba(255,255,255,.9);box-shadow:var(--shadow);overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.ai-case-point::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--col-ac);border-radius:10px 0 0 10px}
+.ai-case-point.problem{--col-ac:#FF8A3D}
+.ai-case-point.approach{--col-ac:#0066FF}
+.ai-case-point.result{--col-ac:#16A085}
+.ai-case-col-tag{font-size:13px;font-weight:900;letter-spacing:1px;color:var(--col-ac);margin-bottom:5px}
+.ai-case-point p{font-size:16.4px;line-height:1.62;color:var(--text2)}
+.ai-case-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 11px;border:1px dashed color-mix(in srgb,var(--ai-ac) 36%,#d8e7f7);border-radius:8px;background:rgba(255,255,255,.72);flex-shrink:0}
+.ai-flow-label{font-size:11.5px;font-weight:900;letter-spacing:1.2px;color:var(--text3);margin-right:3px}
+.ai-case-flow>span:not(.ai-flow-label){font-size:14.5px;font-weight:800;color:var(--text);padding:3px 8px;border-radius:5px;background:color-mix(in srgb,var(--ai-ac) 7%,#fff)}
+.ai-case-flow em{font-style:normal;color:var(--ai-ac);font-size:16px}
+@media(max-width:1280px){
+ .ai-case-page-head{align-items:center}.ai-case-total{display:none}.ai-case-tabs .ai-case-tab{font-size:14px}
+ .ai-case-layout{grid-template-columns:1fr;overflow-y:auto}.ai-case-media{min-height:520px}.ai-case-detail{min-height:640px}
+}
+
+
+.ai-image-lightbox{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:54px 28px 28px;background:rgba(3,8,20,.94);backdrop-filter:blur(10px)}
+.ai-image-lightbox.open{display:flex}
+.ai-image-lightbox-figure{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:0}
+.ai-image-lightbox-img{display:block;width:100%;height:calc(100% - 42px);object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 22px 70px rgba(0,0,0,.5)}
+.ai-image-lightbox-caption{font-size:16px;line-height:1.45;color:#eaf2ff;text-align:center;max-width:92vw}
+.ai-image-lightbox-close{position:absolute;top:14px;right:20px;z-index:1;padding:7px 15px;border-radius:18px;border:1px solid rgba(255,255,255,.3);background:rgba(14,25,48,.82);color:#fff;font-size:16px;cursor:pointer}
+.ai-image-lightbox-close:hover{border-color:#7db3ff;color:#a9ceff}
+
+.ai-case-gallery-placeholder{display:flex;align-items:center;justify-content:center;gap:12px;min-height:0;border:1px dashed #bcd4ef;border-radius:9px;background:linear-gradient(120deg,rgba(0,102,255,.06),rgba(124,77,255,.035));color:var(--text2);padding:0 18px}
+.ai-case-gallery-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--brand);background:#fff;border:1px solid #d5e5f7;font-size:20px;flex-shrink:0}
+.ai-case-gallery-placeholder div{display:flex;flex-direction:column;gap:2px}
+.ai-case-gallery-placeholder strong{font-size:14.5px;color:var(--text)}
+.ai-case-gallery-placeholder small{font-size:12.5px;color:var(--text3)}
 /* 行业 Sheet 页签 */
 .sheet-tabs{display:flex;gap:10px;margin-bottom:2px;flex-shrink:0;flex-wrap:wrap}
 .sheet-tab{padding:7px 20px;border-radius:22px;font-size:18px;font-weight:700;cursor:pointer;color:var(--text2);background:var(--card-bg);border:1px solid var(--card-border);transition:all .25s;letter-spacing:.3px}
@@ -655,6 +804,11 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 .toc-grid.g4{grid-template-columns:repeat(4,1fr)}
 .toc-grid.g5{grid-template-columns:repeat(5,1fr)}
 .toc-grid.g2{grid-template-columns:repeat(2,1fr)}
+.toc-grid.g7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.toc-grid.g7 .toc-card{padding:9px 10px}
+.toc-grid.g7 .toc-card-num{font-size:21px}
+.toc-grid.g7 .toc-card-title{font-size:16px;line-height:1.28}
+.toc-grid.g7 .toc-card-desc{font-size:11.8px;line-height:1.35}
 .toc-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .3s;position:relative;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;height:112px;overflow:hidden;box-sizing:border-box}
 .toc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:var(--ac);opacity:0;transition:opacity .3s}
 .toc-card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 8px 26px color-mix(in srgb,var(--ac) 16%,transparent)}
@@ -664,8 +818,9 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 .toc-card-desc{font-size:13px;color:var(--text2);line-height:1.4}
 .toc-card-arrow{position:absolute;bottom:9px;right:11px;font-size:18.2px;color:var(--ac);opacity:0;transition:all .3s}
 .toc-card:hover .toc-card-arrow{opacity:1;transform:translateX(4px)}
-@media(max-width:1400px){.toc-grid.g5{grid-template-columns:repeat(3,1fr)}.toc-grid.g4{grid-template-columns:repeat(2,1fr)}.toc-grid.g2{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:1100px){.toc-grid.g4,.toc-grid.g5,.toc-grid.g2{grid-template-columns:1fr 1fr}}
+@media(max-width:1400px){.toc-grid.g5{grid-template-columns:repeat(3,1fr)}.toc-grid.g2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.toc-grid.g4,.toc-grid.g5,.toc-grid.g2{grid-template-columns:1fr 1fr}.toc-grid.g7{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:850px){.slide-toc .slide-inner{padding:54px 28px 30px}.toc-header{margin-bottom:5px}.toc-parts{gap:6px}.toc-part{padding:6px 10px 7px}.part-head{margin-bottom:4px}.part-badge{padding:4px 9px;font-size:15px}.part-title{font-size:18px}.part-sub{font-size:15.5px}.part-count{font-size:15px}.toc-card{height:84px;padding:6px 9px}.toc-card-num{font-size:18px}.toc-card-title{font-size:15px;margin-top:1px}.toc-card-desc{font-size:10.8px}.toc-grid.g7 .toc-card-title{font-size:13.8px}.toc-grid.g7 .toc-card-desc{font-size:10.2px}.toc-grid.g7 .toc-card-num{font-size:16px}}
 .map-wrap{height:560px;margin-bottom:16px}
 .toc-part.p4{--ac:#FF9F1C}
 .case-quote{background:linear-gradient(135deg,var(--brand-dim),rgba(0,102,255,.05));border-left:4px solid var(--brand);border-radius:10px;padding:14px 18px;font-size:18.2px;color:var(--text2);line-height:1.8;margin-top:10px}
@@ -755,27 +910,31 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div>
 </div>
 <div class="toc-part p2">
-<div class="part-head"><span class="part-badge">PART 02</span><div class="part-titles"><div class="part-title">公司 AI 战略布局</div><div class="part-sub">AI 战略 · 五大 Agent · 实施效果 · 效率跃迁</div></div><div class="part-line"></div><span class="part-count">07-10 / 4 PAGES</span></div>
-<div class="toc-grid g4">
+<div class="part-head"><span class="part-badge">PART 02</span><div class="part-titles"><div class="part-title">AI 战略与核心产品解决方案</div><div class="part-sub">Data+AI 战略 · AI Agent · 睿治 OPT · 监管报送 · 租赁物资产 · 效率跃迁</div></div><div class="part-line"></div><span class="part-count">07-13 / 7 PAGES</span></div>
+<div class="toc-grid g7">
 <div class="toc-card" onclick="goSlide(6)"><div class="toc-card-num">07</div><div class="toc-card-title">AI 整体战略</div><div class="toc-card-desc">Data+AI 双轮驱动 · AI 原生七层架构</div><div class="toc-card-arrow">→</div></div>
-<div class="toc-card" onclick="goSlide(7)"><div class="toc-card-num">08</div><div class="toc-card-title">已落地 AI Agent 场景</div><div class="toc-card-desc">五大 AI Agent 协同</div><div class="toc-card-arrow">→</div></div>
-<div class="toc-card" onclick="goSlide(8)"><div class="toc-card-num">09</div><div class="toc-card-title">Agent 实施效果演示</div><div class="toc-card-desc">数据治理与决策赋能 Agent 实施效果</div><div class="toc-card-arrow">→</div></div>
-<div class="toc-card" onclick="goSlide(9)"><div class="toc-card-num">10</div><div class="toc-card-title">效率与质量跃迁</div><div class="toc-card-desc">AI 智能体带来的效率与质量跃迁</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(7)"><div class="toc-card-num">08</div><div class="toc-card-title">AI Agent 场景</div><div class="toc-card-desc">五大 AI Agent 协同落地</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(8)"><div class="toc-card-num">09</div><div class="toc-card-title">Agent 实施效果</div><div class="toc-card-desc">数据治理与决策赋能演示</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(9)"><div class="toc-card-num">10</div><div class="toc-card-title">睿治 OPT</div><div class="toc-card-desc">供应商数据治理全流程演示</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(10)"><div class="toc-card-num">11</div><div class="toc-card-title">统一监管报送</div><div class="toc-card-desc">全制度 · 全流程 · 全链路留痕</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(11)"><div class="toc-card-num">12</div><div class="toc-card-title">租赁物资产系统</div><div class="toc-card-desc">资产全生命周期数字化管理</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(12)"><div class="toc-card-num">13</div><div class="toc-card-title">效率与质量跃迁</div><div class="toc-card-desc">AI 智能体带来的生产力提升</div><div class="toc-card-arrow">→</div></div>
 </div>
 </div>
 <div class="toc-part p3">
-<div class="part-head"><span class="part-badge">PART 03</span><div class="part-titles"><div class="part-title">客户总览与案例介绍</div><div class="part-sub">客户总览 · 数据治理项目实施案例 · 金融租赁实战沉淀</div></div><div class="part-line"></div><span class="part-count">11-13 / 3 PAGES</span></div>
-<div class="toc-grid g3">
-<div class="toc-card" onclick="goSlide(10)"><div class="toc-card-num">11</div><div class="toc-card-title">客户总览</div><div class="toc-card-desc">整体客户情况 · 金融客户一览</div><div class="toc-card-arrow">→</div></div>
-<div class="toc-card" onclick="goSlide(11)"><div class="toc-card-num">12</div><div class="toc-card-title">金融租赁客户案例</div><div class="toc-card-desc">四大金融租赁数据治理案例</div><div class="toc-card-arrow">→</div></div>
-<div class="toc-card" onclick="goSlide(12)"><div class="toc-card-num">13</div><div class="toc-card-title">银行客户案例</div><div class="toc-card-desc">部分银行客户案例</div><div class="toc-card-arrow">→</div></div>
+<div class="part-head"><span class="part-badge">PART 03</span><div class="part-titles"><div class="part-title">客户总览与案例介绍</div><div class="part-sub">客户总览 · 数据治理案例 · 银行案例 · AI 应用客户案例</div></div><div class="part-line"></div><span class="part-count">14-17 / 4 PAGES</span></div>
+<div class="toc-grid g4">
+<div class="toc-card" onclick="goSlide(13)"><div class="toc-card-num">14</div><div class="toc-card-title">客户总览</div><div class="toc-card-desc">整体客户情况 · 金融客户一览</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(14)"><div class="toc-card-num">15</div><div class="toc-card-title">金融租赁客户案例</div><div class="toc-card-desc">四大金融租赁数据治理案例</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(15)"><div class="toc-card-num">16</div><div class="toc-card-title">银行客户案例</div><div class="toc-card-desc">部分银行客户案例</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(16)"><div class="toc-card-num">17</div><div class="toc-card-title">AI 应用客户案例</div><div class="toc-card-desc">政府 · 医疗 · 科研 · 交通 · 地产 · 政务</div><div class="toc-card-arrow">→</div></div>
 </div>
 </div>
 <div class="toc-part p4">
-<div class="part-head"><span class="part-badge">PART 04</span><div class="part-titles"><div class="part-title">面向金融科技创新规划</div><div class="part-sub">金融科技创新规划 · 携手共创未来</div></div><div class="part-line"></div><span class="part-count">14-15 / 2 PAGES</span></div>
+<div class="part-head"><span class="part-badge">PART 04</span><div class="part-titles"><div class="part-title">面向金融科技创新规划</div><div class="part-sub">金融科技创新规划 · 携手共创未来</div></div><div class="part-line"></div><span class="part-count">18-19 / 2 PAGES</span></div>
 <div class="toc-grid g2">
-<div class="toc-card" onclick="goSlide(13)"><div class="toc-card-num">14</div><div class="toc-card-title">金融行业科技创新规划</div><div class="toc-card-desc">底座 + 短中长期路线图</div><div class="toc-card-arrow">→</div></div>
-<div class="toc-card" onclick="goSlide(14)"><div class="toc-card-num">15</div><div class="toc-card-title">携手共创数智化新未来</div><div class="toc-card-desc">合作愿景 · 四大方向 · 价值保障</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(17)"><div class="toc-card-num">18</div><div class="toc-card-title">金融行业科技创新规划</div><div class="toc-card-desc">底座 + 短中长期路线图</div><div class="toc-card-arrow">→</div></div>
+<div class="toc-card" onclick="goSlide(18)"><div class="toc-card-num">19</div><div class="toc-card-title">携手共创数智化新未来</div><div class="toc-card-desc">合作愿景 · 四大方向 · 价值保障</div><div class="toc-card-arrow">→</div></div>
 </div>
 </div>
 </div>
@@ -789,18 +948,8 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 <div class="content-wrapper">
 <div class="content-title">公司简介 · 亿信华辰</div>
 <div class="brand-intro">北京亿信华辰软件有限责任公司成立于 <strong>2006 年</strong>，是国内领先的 <strong>数据智能产品与解决方案服务商</strong>，为 <strong>A 股上市公司北京华宇软件股份有限公司（股票代码：300271）核心控股子公司</strong>。公司深耕数据智能领域二十载，聚焦 <strong>数据治理、商业智能、AI 智能体、数据资产化</strong>四大核心赛道，为政企客户提供全栈式数智化转型服务。</div>
-<div class="content-title" style="margin-top:6px">与华宇软件的集团协同关系</div>
-<div class="group-grid">
-<div class="group-card glass-card"><div class="group-tag">股权与战略定位</div><div class="group-text">华宇软件为集团上市主体，持有亿信华辰 <strong>80%</strong> 股权，将亿信华辰定位为集团<strong>数据智能战略核心板块</strong>。亿信华辰保持<strong>独立的产品研发、市场运营与项目交付体系</strong>，同时依托集团资本与行业资源优势，持续加大底层数据技术与生成式 AI 的研发投入。</div></div>
-<div class="group-card glass-card"><div class="group-tag">业务互补协同</div><div class="group-text">华宇软件深耕<strong>法律科技、智慧政务、智慧教育</strong>三大行业数字化赛道；<strong>亿信华辰专注通用数据底座与行业数据智能能力建设</strong>，既为集团全行业业务线提供底层数据技术支撑，也独立面向金融、制造、能源等市场化行业提供端到端数智化解决方案，形成「行业应用 + 数据底座」的双向协同格局。</div></div>
-<div class="group-card glass-card"><div class="group-tag">技术能力共享</div><div class="group-text">亿信华辰全面共享集团自研的<strong>万象大模型体系</strong>核心技术，将集团级 AI 底座深度融入数据治理、监管报送、资产智能等产品矩阵，为金融等强监管行业提供安全可控的私有化 AI 落地能力。</div></div>
-</div>
 <div class="content-title" style="margin-top:6px">核心实力</div>
 <div class="strength-card glass-card"><div class="strength-labels"><span class="strength-lbl">100% 自主研发</span><span class="strength-lbl">CMMI 5 级</span><span class="strength-lbl">ISO9001 / ISO20000 / ISO27001</span><span class="strength-lbl">DCMM 3 级</span><span class="strength-lbl">服务超 13000 家政企客户</span></div><div class="strength-text">公司全线产品 <strong>100% 自主研发</strong>，覆盖数据存储计算、数据治理、BI 分析、AI 智能体、监管报送、数据资产管理全链路；持有 <strong>CMMI 5 级、ISO9001/ISO20000/ISO27001、DCMM 3 级</strong>等全套权威资质，累计服务超 <strong>13000</strong> 家政企客户，在金融租赁领域沉淀了成熟的资产管理、监管报送、智能风控全场景解决方案。</div></div>
-<div class="vm-grid">
-<div class="vm-card glass-card"><div class="vm-tag">企业愿景</div><div class="vm-text">做中国卓越的智能数据产品与服务提供商</div></div>
-<div class="vm-card glass-card"><div class="vm-tag">企业使命</div><div class="vm-text">构筑数据之美，服务知识发现</div></div>
-</div>
 <div class="half-grid">
 <div class="half-col">
 <div class="half-title">全国布局</div>
@@ -819,7 +968,7 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 <div class="content-title" style="margin-top:6px">七大产品线</div>
 <div class="prod-grid">
 <div class="prod-card glass-card" data-img="../assets/product/petabase.jpg" ><div class="prod-badge">数据存储计算</div><div class="prod-name">PetaBase 统一计算存储底座</div><div class="prod-desc">多源异构数据的统一接入与并行计算；支持图库、向量库、时序库等多模态类型，既可做数据湖也可做数据仓库；存算一体、弹性扩展，兼容信创。</div></div>
-<div class="prod-card glass-card" data-img="../assets/product/睿治.jpg" ><div class="prod-badge">数据治理</div><div class="prod-name">睿治数据治理平台</div><div class="prod-desc">覆盖元数据、标准、质量、主数据、资产目录等全模块，适配 DAMA/DCMM；全模块 AI 智能化，降低治理门槛。</div></div>
+<div class="prod-card glass-card" data-img="../assets/product/睿治中台411.jpg" ><div class="prod-badge">数据治理</div><div class="prod-name">睿治数据治理平台</div><div class="prod-desc">覆盖元数据、标准、质量、主数据、资产目录等全模块，适配 DAMA/DCMM；全模块 AI 智能化，降低治理门槛。</div></div>
 <div class="prod-card glass-card" data-img="../assets/product/ABI.jpg" ><div class="prod-badge">数据分析</div><div class="prod-name">ABI 一站式数据分析平台</div><div class="prod-desc">报表、大屏、挖掘全场景一体，自助即席分析，支持业务人员低门槛用数。</div></div>
 <div class="prod-card glass-card" data-img="../assets/product/智问.jpg" ><div class="prod-badge">智能体协作</div><div class="prod-name">智问企业级智能体中台</div><div class="prod-desc">自然语言智能问数 + 多智能体协作；内置插件生态、标准化工具接入（MCP）、skills 能力沉淀。</div></div>
 <div class="prod-card glass-card" data-img="../assets/product/万象mass平台.png"><div class="prod-badge">大模型服务</div><div class="prod-name">万象 MaaS 大模型训推服一体化平台</div><div class="prod-desc">训练、微调、推理部署一体化；支持私有化部署与信创，支撑企业级大模型落地。</div></div>
@@ -1013,8 +1162,147 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div></div>
 </div>
 
-<!-- 效率与质量跃迁 -->
+
+<!-- 睿治 OPT · 某供应商数据治理 -->
 <div class="slide slide-content" id="slide9">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="solution-head">
+<div class="solution-head-main">
+<div class="solution-kicker">RUIZHI OPT · DATA GOVERNANCE SHOWCASE</div>
+<div class="ag-title">场景：<span class="hl">某供应商数据治理</span></div>
+<div class="ag-sub">以供应商资质核验为业务牵引，贯通从项目路线规划、数据盘点建模到多模态资产融合与分析报告生成的全流程。</div>
+</div>
+<div class="solution-note"><b>DEMO PATH · 演示主线</b><span><strong>智能规划 → 盘点建标 → 融合开发 → 报告生成</strong></span><span>点击任一视频，查看流畅完整演示</span></div>
+</div>
+
+<div class="opt-scenario">
+<div class="opt-scene" style="--scene-ac:#0066FF">
+<div class="opt-scene-n">01</div>
+<div><div class="opt-scene-title">数据现状：多源分散、多形态</div><div class="opt-scene-desc">供应商信息分布在 ERP、SRM 等业务系统，资质、合同等材料沉淀在档案系统中，查证需要跨系统、翻多份材料。</div></div>
+</div>
+<div class="opt-scene-arrow">→</div>
+<div class="opt-scene" style="--scene-ac:#7C4DFF">
+<div class="opt-scene-n">02</div>
+<div><div class="opt-scene-title">解决路径：多源数据梳理成规范资产</div><div class="opt-scene-desc">统一接入业务数据与档案材料，按统一标准和数据模型完成清洗、关联与补全，形成完整、可查的数据资产。</div></div>
+</div>
+<div class="opt-scene-arrow">→</div>
+<div class="opt-scene" style="--scene-ac:#22A879">
+<div class="opt-scene-n">03</div>
+<div><div class="opt-scene-title">业务应用：供应商资质分析报告</div><div class="opt-scene-desc">基于多模态数据集自动生成资质、证照与风险分析报告，让业务人员快速获得可追溯的分析结论。</div></div>
+</div>
+</div>
+
+<div class="opt-demo-grid">
+<button class="vfx-card opt-demo-card" data-video="rz-route" style="--ac:#4F8CFF">
+<div class="vfx-video-wrap">
+<video class="vfx-preview" data-key="rz-route" muted loop playsinline preload="metadata" src="../../src/asset/01-睿治opt生成项目路线图.mp4"></video>
+<div class="vfx-scan"></div><div class="vfx-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div><div class="vfx-corners"><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="opt-demo-info"><div class="opt-demo-step">STEP 01 · PLAN</div><div class="opt-demo-title">生成项目路线图</div><div class="opt-demo-desc">结合现状与治理目标，自动规划项目阶段、任务路径和交付节奏。</div><div class="opt-demo-cta"><span>播放完整演示</span><span>→</span></div></div>
+</button>
+<button class="vfx-card opt-demo-card" data-video="rz-inventory" style="--ac:#7C4DFF">
+<div class="vfx-video-wrap">
+<video class="vfx-preview" data-key="rz-inventory" muted loop playsinline preload="metadata" src="../../src/asset/02-睿治opt数据盘点建标建模.mp4"></video>
+<div class="vfx-scan"></div><div class="vfx-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div><div class="vfx-corners"><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="opt-demo-info"><div class="opt-demo-step">STEP 02 · STANDARDIZE</div><div class="opt-demo-title">数据盘点、建标建模</div><div class="opt-demo-desc">快速盘点多源数据，完成标准落标和模型设计，形成统一语义底座。</div><div class="opt-demo-cta"><span>播放完整演示</span><span>→</span></div></div>
+</button>
+<button class="vfx-card opt-demo-card" data-video="rz-fusion" style="--ac:#00A878">
+<div class="vfx-video-wrap">
+<video class="vfx-preview" data-key="rz-fusion" muted loop playsinline preload="metadata" src="../../src/asset/03-睿治opt多模态数据融合开发构建数据资产.mp4"></video>
+<div class="vfx-scan"></div><div class="vfx-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div><div class="vfx-corners"><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="opt-demo-info"><div class="opt-demo-step">STEP 03 · FUSION</div><div class="opt-demo-title">多模态融合开发</div><div class="opt-demo-desc">统一接入结构化数据、文档与图像等多模态内容，构建可复用的数据资产。</div><div class="opt-demo-cta"><span>播放完整演示</span><span>→</span></div></div>
+</button>
+<button class="vfx-card opt-demo-card" data-video="rz-report" style="--ac:#E3A000">
+<div class="vfx-video-wrap">
+<video class="vfx-preview" data-key="rz-report" muted loop playsinline preload="metadata" src="../../src/asset/04-睿治opt生成分析报告.mp4"></video>
+<div class="vfx-scan"></div><div class="vfx-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div><div class="vfx-corners"><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="opt-demo-info"><div class="opt-demo-step">STEP 04 · INSIGHT</div><div class="opt-demo-title">生成分析报告</div><div class="opt-demo-desc">围绕供应商资质、证照与风险自动生成分析报告，缩短业务判断链路。</div><div class="opt-demo-cta"><span>播放完整演示</span><span>→</span></div></div>
+</button>
+</div>
+</div></div>
+</div>
+
+
+<!-- 统一监管报送平台 -->
+<div class="slide slide-content" id="slide10">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="solution-head">
+<div class="solution-head-main">
+<div class="solution-kicker">UNIFIED REGULATORY REPORTING · SOLUTION</div>
+<div class="ag-title">统一监管<span class="hl">报送平台</span></div>
+<div class="ag-sub">面向金融监管合规场景，统一制度配置、数据补录、报表管理、规则校验、任务流转与报文报送，形成全流程闭环。</div>
+</div>
+<div class="solution-note"><b>FULL DEMO · 完整演示</b><span><strong>全制度覆盖 · 全流程在线 · 全链路留痕</strong></span><span>点击左侧平台界面，播放约 35 分钟系统演示</span></div>
+</div>
+<div class="reporting-layout">
+<button class="vfx-card reporting-video" data-video="unified-reporting" style="--ac:#0066FF">
+<div class="reporting-poster">
+<img src="../assets/product/统一监管报送平台.png" alt="统一监管报送平台首页">
+<div class="reporting-poster-shade"></div>
+<div class="vfx-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
+<div class="vfx-corners"><span></span><span></span><span></span><span></span></div>
+<div class="reporting-video-chip">PLATFORM DEMO · 35:13</div>
+</div>
+<div class="reporting-video-meta"><div><div class="vfx-tag">UNIFIED REPORTING</div><div class="vfx-title">统一监管报送平台全流程演示</div></div><div class="reporting-play-cta">点击播放视频 <span>→</span></div></div>
+</button>
+<div class="reporting-side">
+<div class="reporting-overview glass-card">
+<div class="reporting-overview-head"><span>报送中枢</span><strong>从制度到报文，一套平台完成</strong></div>
+<p>将监管制度、报送报表、数据口径、校验规则和任务流程统一管理，减少跨系统取数、线下催报与重复核对。</p>
+<div class="reporting-cap-grid">
+<div class="reporting-cap"><i>01</i><div><b>全制度覆盖</b><span>1104、EAST、人行、客户风险、利率监测等制度统一配置</span></div></div>
+<div class="reporting-cap"><i>02</i><div><b>数据补录</b><span>支持多角色填报、明细补录与数据口径核对</span></div></div>
+<div class="reporting-cap"><i>03</i><div><b>报表管理</b><span>模板、公式、版本和报送口径集中管理</span></div></div>
+<div class="reporting-cap"><i>04</i><div><b>规则校验</b><span>自动校验、异常定位、修改复核和结果留痕</span></div></div>
+<div class="reporting-cap"><i>05</i><div><b>任务报送</b><span>计划、审批、催办、报文生成与回执追踪</span></div></div>
+<div class="reporting-cap"><i>06</i><div><b>指标分析</b><span>监管指标、填报进度和报送质量可视化监控</span></div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reporting-flow"><span class="report-flow-label">报送闭环</span><span>制度配置</span><em>→</em><span>数据补录</span><em>→</em><span>报表管理</span><em>→</em><span>规则校验</span><em>→</em><span>审核报送</span><em>→</em><span>结果追踪</span></div>
+</div></div>
+</div>
+
+<!-- 租赁物资产管理系统 -->
+<div class="slide slide-content" id="slide11">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="solution-head">
+<div class="solution-head-main">
+<div class="solution-kicker">LEASED ASSET OPERATIONS · PRODUCT SHOWCASE</div>
+<div class="ag-title">租赁物资产<span class="hl">管理系统</span></div>
+<div class="ag-sub">围绕租赁物建立统一数字化管理主线，连接租赁项目、合同、财务与资产运营数据，提升资产可视、可控与可追溯能力。</div>
+</div>
+<div class="solution-note"><b>ASSET LIFECYCLE · 全生命周期</b><span><strong>入账建档 → 运营监控 → 变更处置 → 价值分析</strong></span><span>点击右侧视频查看系统演示</span></div>
+</div>
+<div class="asset-hero">
+<div class="asset-copy glass-card">
+<div class="asset-copy-title">让每一台租赁物<br><span>可查、可控、可运营</span></div>
+<div class="asset-copy-desc">以统一资产台账为核心，打通租赁业务与资产管理链路，为业务、财务和风控提供一致的资产视图。</div>
+<div class="asset-cap-grid">
+<div class="asset-cap"><div class="asset-cap-icon">▦</div><div class="asset-cap-title">统一资产台账</div><div class="asset-cap-desc">集中管理权属、位置、状态、价值与租赁项目关联信息。</div></div>
+<div class="asset-cap"><div class="asset-cap-icon">↻</div><div class="asset-cap-title">全生命周期</div><div class="asset-cap-desc">覆盖入账、运营、变更、处置等关键业务阶段。</div></div>
+<div class="asset-cap"><div class="asset-cap-icon">◇</div><div class="asset-cap-title">业务协同</div><div class="asset-cap-desc">贯通租赁项目、合同、财务与资产运营数据。</div></div>
+<div class="asset-cap"><div class="asset-cap-icon">◎</div><div class="asset-cap-title">风险与价值</div><div class="asset-cap-desc">动态掌握资产状态，支撑风险评估与价值分析。</div></div>
+</div>
+<div class="asset-flow"><span>资产建档</span><em>→</em><span>租赁关联</span><em>→</em><span>运营监测</span><em>→</em><span>变更处置</span></div>
+</div>
+<button class="vfx-card asset-video" data-video="lease-assets" style="--ac:#4F8CFF">
+<div class="vfx-video-wrap">
+<video class="vfx-preview" data-key="lease-assets" muted loop playsinline preload="metadata" src="../../src/asset/租赁物资产管理系统.mp4"></video>
+<div class="vfx-scan"></div><div class="vfx-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div><div class="vfx-corners"><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="vfx-info"><div class="vfx-tag">LEASED ASSET · 系统演示</div><div class="vfx-title">租赁物资产管理系统</div><div class="vfx-desc">从统一资产台账到全生命周期运营，查看系统关键功能与业务流程演示</div><div class="vfx-cta">点击播放完整演示 →</div></div>
+</button>
+</div>
+</div></div>
+</div>
+
+<!-- 效率与质量跃迁 -->
+<div class="slide slide-content" id="slide12">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="ev-head">
 <div class="ev-head-l">
@@ -1054,7 +1342,7 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div>
 <!-- 金融租赁科技创新规划 -->
 <!-- 客户总览 -->
-<div class="slide slide-content" id="slide10">
+<div class="slide slide-content" id="slide13">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper">
 <div class="content-title cust-title" onclick="openProduct('../assets/customer/整体客户情况.jpg')">客户总览<span class="cust-view">点击查看整体客户情况 ↗</span></div>
@@ -1091,15 +1379,15 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div>
 
 <!-- 案例一 -->
-<div class="slide slide-content" id="slide11">
+<div class="slide slide-content" id="slide14">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper">
 <div class="content-title">金融租赁客户案例</div>
 <div class="sheet-tabs">
-<div class="sheet-tab active" data-sheet="c1" onclick="setSheet('slide11','c1')">案例一 · 中国外贸金融租赁</div>
-<div class="sheet-tab" data-sheet="c2" onclick="setSheet('slide11','c2')">案例二 · 国银金融租赁</div>
-<div class="sheet-tab" data-sheet="c3" onclick="setSheet('slide11','c3')">案例三 · 江苏金融租赁</div>
-<div class="sheet-tab" data-sheet="c4" onclick="setSheet('slide11','c4')">案例四 · 招商租赁</div>
+<div class="sheet-tab active" data-sheet="c1" onclick="setSheet('slide14','c1')">案例一 · 中国外贸金融租赁</div>
+<div class="sheet-tab" data-sheet="c2" onclick="setSheet('slide14','c2')">案例二 · 国银金融租赁</div>
+<div class="sheet-tab" data-sheet="c3" onclick="setSheet('slide14','c3')">案例三 · 江苏金融租赁</div>
+<div class="sheet-tab" data-sheet="c4" onclick="setSheet('slide14','c4')">案例四 · 招商租赁</div>
 </div>
 <div class="sheet active" data-sheet="c1">
 
@@ -1230,18 +1518,18 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div></div>
 </div>
 
-<div class="slide slide-content" id="slide12">
+<div class="slide slide-content" id="slide15">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper">
 <div class="content-title">银行客户案例</div>
 <div class="sheet-tabs">
-<div class="sheet-tab active" data-sheet="b1" onclick="setSheet('slide12','b1')">案例一 · 中国进出口银行</div>
-<div class="sheet-tab" data-sheet="b2" onclick="setSheet('slide12','b2')">案例二 · 赣州银行</div>
-<div class="sheet-tab" data-sheet="b3" onclick="setSheet('slide12','b3')">案例三 · 中国农业发展银行</div>
-<div class="sheet-tab" data-sheet="b4" onclick="setSheet('slide12','b4')">案例四 · 秦皇岛银行</div>
-<div class="sheet-tab" data-sheet="b5" onclick="setSheet('slide12','b5')">案例五 · 贵阳农商银行</div>
-<div class="sheet-tab" data-sheet="b6" onclick="setSheet('slide12','b6')">案例六 · 辽宁省农村信用社</div>
-<div class="sheet-tab" data-sheet="b7" onclick="setSheet('slide12','b7')">案例七 · 黄河农村商业银行</div>
+<div class="sheet-tab active" data-sheet="b1" onclick="setSheet('slide15','b1')">案例一 · 中国进出口银行</div>
+<div class="sheet-tab" data-sheet="b2" onclick="setSheet('slide15','b2')">案例二 · 赣州银行</div>
+<div class="sheet-tab" data-sheet="b3" onclick="setSheet('slide15','b3')">案例三 · 中国农业发展银行</div>
+<div class="sheet-tab" data-sheet="b4" onclick="setSheet('slide15','b4')">案例四 · 秦皇岛银行</div>
+<div class="sheet-tab" data-sheet="b5" onclick="setSheet('slide15','b5')">案例五 · 贵阳农商银行</div>
+<div class="sheet-tab" data-sheet="b6" onclick="setSheet('slide15','b6')">案例六 · 辽宁省农村信用社</div>
+<div class="sheet-tab" data-sheet="b7" onclick="setSheet('slide15','b7')">案例七 · 黄河农村商业银行</div>
 </div>
 <div class="sheet active" data-sheet="b1">
 <div class="content-title">案例一 · 中国进出口银行 —— 全行数据治理与统计报送</div>
@@ -1388,14 +1676,173 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div></div>
 </div>
 
-<div class="slide slide-content" id="slide13">
+
+<!-- AI 应用客户案例 -->
+<div class="slide slide-content" id="slide16">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="ai-case-page-head">
+<div><div class="content-title">AI 应用客户案例</div><div class="ai-case-subtitle">覆盖政府、医疗、科研、交通、地产与政务服务，8 个场景呈现 AI 从数据接入走向业务决策的落地路径；点击大图可全屏查看原图</div></div>
+<div class="ai-case-total"><strong>13</strong><span>张案例截图</span></div>
+</div>
+<div class="sheet-tabs ai-case-tabs">
+<div class="sheet-tab ai-case-tab" data-sheet="a1" onclick="setSheet('slide16','a1')"><span class="ai-tab-num">01</span><span>政府 · 投资问数</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a2" onclick="setSheet('slide16','a2')"><span class="ai-tab-num">02</span><span>医疗 · 千表问数</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a3" onclick="setSheet('slide16','a3')"><span class="ai-tab-num">03</span><span>科研 · 项目管理</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a4" onclick="setSheet('slide16','a4')"><span class="ai-tab-num">04</span><span>医疗 · 统计助手</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a5" onclick="setSheet('slide16','a5')"><span class="ai-tab-num">05</span><span>交通 · 数字中枢</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a6" onclick="setSheet('slide16','a6')"><span class="ai-tab-num">06</span><span>地产 · 销售洞察</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a7" onclick="setSheet('slide16','a7')"><span class="ai-tab-num">07</span><span>科研 · 四域问数</span></div>
+<div class="sheet-tab ai-case-tab" data-sheet="a8" onclick="setSheet('slide16','a8')"><span class="ai-tab-num">08</span><span>政务 · AI 法知</span></div>
+</div>
+<div class="sheet ai-case-sheet active" data-sheet="a1">
+<div class="ai-case-layout">
+<figure class="ai-case-media">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a1" class="ai-case-main-img" src="../assets/ai-cases/ai-case-01-1.jpg" alt="智能审批专家 · 项目信息与审批依据"></button><div class="ai-case-image-caption" id="aiCaption-a1">智能审批专家 · 项目信息与审批依据</div>
+
+<div class="ai-case-gallery-placeholder"><span class="ai-case-gallery-icon">▣</span><div><strong>案例主视觉</strong><small>点击上方图片可全屏查看原图</small></div></div></figure>
+<div class="ai-case-detail" style="--ai-ac:#0066FF">
+<div class="ai-case-hero"><div class="ai-case-kicker">政府 · 某单位智能投资问数平台</div><h3>审批不再靠翻资料，靠问一句</h3><p>项目历史数据散在多个系统，审批要翻资料、找依据；人少事多，评审总卡在查数和求证上。</p><div class="ai-case-impact"><span>统一知识依据</span><span>一句话问审批</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>项目历史数据分散在多个系统，一个项目从受理到批复，光查数就占去大半时间；定性判断缺少可比较的数字依据。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>将政策法规、历史项目、指标口径收进统一知识库，由大模型识别项目异常、预测建设与投资规模，并支持移动端直接提问。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>“能不能批、进展到哪、后面还要投多少”可以一句话问出来；定性判断转为可比数字，评审周期明显缩短。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>前期审批</span><em>→</em><span>项目调度</span><em>→</em><span>投资计划</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a2">
+<div class="ai-case-layout">
+<figure class="ai-case-media gallery">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a2" class="ai-case-main-img" src="../assets/ai-cases/ai-case-02-1.jpg" alt="医疗费用分析看板"></button><div class="ai-case-image-caption" id="aiCaption-a2">医疗费用分析看板</div>
+<div class="ai-case-thumbs"><button type="button" class="ai-case-thumb" data-src="../assets/ai-cases/ai-case-02-2.jpg" data-caption="AI 智问 · 费用分析对话" onclick="selectAiCaseImage(this,'a2')"><img src="../assets/ai-cases/ai-case-02-2.jpg" alt="AI 智问 · 费用分析对话" ><span>AI 智问 · 费用分析对话</span></button></div>
+</figure>
+<div class="ai-case-detail" style="--ai-ac:#00A878">
+<div class="ai-case-hero"><div class="ai-case-kicker">医疗 · 某省级卫健委 ChatBI</div><h3>上千张报表，变成一句话能问</h3><p>报表越多，取数越慢。省级分析平台累计上千张报表，临时分析受目录、口径和人员经验限制。</p><div class="ai-case-impact"><span>不推翻原平台</span><span>分析直达指标</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>取数需要按目录层层筛选，医疗分析跨多个学科，临时分析难以快速完成，指标口径还要反复询问业务人员。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>以 MPP + Hadoop 融合架构为底座，融合 AI 与 NLP，在原有分析平台上增加 ChatBI 对话入口，底层数据体系保持不变。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>绩效分析、公立医院高质量评价可以直接在对话中完成；指标解释随结果给出，临时分析不再依赖层层找报表。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>1000+ 张报表</span><em>→</em><span>自然语言提问</span><em>→</em><span>带解释结果</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a3">
+<div class="ai-case-layout">
+<figure class="ai-case-media gallery">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a3" class="ai-case-main-img" src="../assets/ai-cases/ai-case-03-1.jpg" alt="项目运营分析看板"></button><div class="ai-case-image-caption" id="aiCaption-a3">项目运营分析看板</div>
+<div class="ai-case-thumbs"><button type="button" class="ai-case-thumb" data-src="../assets/ai-cases/ai-case-03-2.jpg" data-caption="智能问数 · 数据范围识别" onclick="selectAiCaseImage(this,'a3')"><img src="../assets/ai-cases/ai-case-03-2.jpg" alt="智能问数 · 数据范围识别" ><span>智能问数 · 数据范围识别</span></button></div>
+</figure>
+<div class="ai-case-detail" style="--ai-ac:#7C4DFF">
+<div class="ai-case-hero"><div class="ai-case-kicker">科研 · 某科工研究所智能项目管理平台</div><h3>数据中心建好了，得让人用得起来</h3><p>数据基础设施已经完善，但科研和管理人员仍难以按项目阶段、紧急需求快速获取数据与判断依据。</p><div class="ai-case-impact"><span>一套能力三入口</span><span>审批实时分析</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>数据应用模式跟不上业务要求，科研、管理人员需要在不同阶段取得不同数据，原有方式无法覆盖问数、看板、报告和审批场景。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>在现有架构上叠加 AI 能力，建设智能问数、智能看板、智能报告和知识库问答一体化平台，并将问答嵌入 OA 审批流程。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>形成企业级问答、分析页问答、OA 嵌入式问答三个入口；费用合理性可在审批过程中实时判断，看板由业务自主完成。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>全业务域问数</span><em>→</em><span>分析页问答</span><em>→</em><span>OA 审批问答</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a4">
+<div class="ai-case-layout">
+<figure class="ai-case-media gallery">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a4" class="ai-case-main-img" src="../assets/ai-cases/ai-case-04-1.jpg" alt="“我是小马”个人数字助理"></button><div class="ai-case-image-caption" id="aiCaption-a4">“我是小马”个人数字助理</div>
+<div class="ai-case-thumbs"><button type="button" class="ai-case-thumb" data-src="../assets/ai-cases/ai-case-04-2.jpg" data-caption="指标分析 · 结论与来源" onclick="selectAiCaseImage(this,'a4')"><img src="../assets/ai-cases/ai-case-04-2.jpg" alt="指标分析 · 结论与来源" ><span>指标分析 · 结论与来源</span></button></div>
+</figure>
+<div class="ai-case-detail" style="--ai-ac:#4F8CFF">
+<div class="ai-case-hero"><div class="ai-case-kicker">医疗 · 某省级中医药统计大模型数字助手</div><h3>统计的口径，先统一在系统里</h3><p>统计业务长期依赖人工，查询、审核和系统操作各自为政，报表质量主要靠人盯。</p><div class="ai-case-impact"><span>口径随结果给出</span><span>归因可溯源</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>统计口径不统一，重复查询和审核工作量大；疑难问题只能电话咨询，数据、业务和运维知识无法统一复用。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>围绕数据、业务、运维三个场景构建支撑：表格查询自然语言化、归因分析可溯源，并按国家中医药综合统计制度实现实时查询与审核。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>统计人员从重复劳动中释放，数据查询由人工驱动转为对话驱动；运维答疑和故障诊断获得明确指引，口径与结果同步呈现。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>数据查询</span><em>→</em><span>制度审核</span><em>→</em><span>运维答疑</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a5">
+<div class="ai-case-layout">
+<figure class="ai-case-media gallery">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a5" class="ai-case-main-img" src="../assets/ai-cases/ai-case-05-1.jpg" alt="数字人“好运”承接公众咨询"></button><div class="ai-case-image-caption" id="aiCaption-a5">数字人“好运”承接公众咨询</div>
+<div class="ai-case-thumbs"><button type="button" class="ai-case-thumb" data-src="../assets/ai-cases/ai-case-05-2.jpg" data-caption="停车运营 · 问数结果" onclick="selectAiCaseImage(this,'a5')"><img src="../assets/ai-cases/ai-case-05-2.jpg" alt="停车运营 · 问数结果" ><span>停车运营 · 问数结果</span></button><button type="button" class="ai-case-thumb" data-src="../assets/ai-cases/ai-case-05-3.jpg" data-caption="停车运营 · 分析视图" onclick="selectAiCaseImage(this,'a5')"><img src="../assets/ai-cases/ai-case-05-3.jpg" alt="停车运营 · 分析视图" ><span>停车运营 · 分析视图</span></button></div>
+</figure>
+<div class="ai-case-detail" style="--ai-ac:#FF8A3D">
+<div class="ai-case-hero"><div class="ai-case-kicker">交通 · 某公路集团数字中枢智能运营</div><h3>把「打电话问路况」变成「直接问系统」</h3><p>路况与政策咨询依赖人工客服，一个问题可能转多个部门；停车数据分散在收费、监控、闸机等系统。</p><div class="ai-case-impact"><span>咨询 3 秒响应</span><span>停车报告 1 分钟</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>公众咨询响应慢，停车统计需要跨系统拉数；车位、订单、收入缺少统一口径，日报和周报主要依靠人工汇总。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>智能问答基于知识库回答路况、设施和法规；停车数据统一口径后提供自然语言问数，日报周报自动汇总。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>单次咨询从约 10 分钟电话转办缩短到 3 秒；停车统计报告从跨系统拉数 1 天缩短到 1 分钟，车位、订单、收入使用同一口径。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>收费流水·监控·闸机</span><em>→</em><span>清洗校验统一口径</span><em>→</em><span>知识问答·停车问数</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a6">
+<div class="ai-case-layout">
+<figure class="ai-case-media">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a6" class="ai-case-main-img" src="../assets/ai-cases/ai-case-06-1.jpg" alt="移动端项目经营问答"></button><div class="ai-case-image-caption" id="aiCaption-a6">移动端项目经营问答</div>
+
+<div class="ai-case-gallery-placeholder"><span class="ai-case-gallery-icon">▣</span><div><strong>案例主视觉</strong><small>点击上方图片可全屏查看原图</small></div></div></figure>
+<div class="ai-case-detail" style="--ai-ac:#D6A100">
+<div class="ai-case-hero"><div class="ai-case-kicker">地产 · 某投资集团房地产项目</div><h3>把沉睡的销售数据，变成能对话的洞察</h3><p>报表看完了，项目现状仍不清楚。销售、回款、货值数据分散在总货值表、投资明细、拿地面积和工作流统计中。</p><div class="ai-case-impact"><span>四张表一键打通</span><span>异常从事后到事前</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>人工分析速度慢，合同付款异常发现滞后；货值构成、供货与销售匹配、回款进度难以形成统一视图。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>整合四类核心数据源，建设智能问答引擎；回款进度、货值构成、供货与销售匹配、合同付款异常均可通过自然语言查询。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>销售回款、货值构成和供货缺口可一句话获取；施工合同付款异常自动识别，风险识别从“事后发现”前移到事前。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>总货值</span><em>→</em><span>投资明细</span><em>→</em><span>拿地面积</span><em>→</em><span>工作流统计</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a7">
+<div class="ai-case-layout">
+<figure class="ai-case-media">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a7" class="ai-case-main-img" src="../assets/ai-cases/ai-case-07-1.jpg" alt="内部运营 · 决策问数 · AI 接入 · 智能办公"></button><div class="ai-case-image-caption" id="aiCaption-a7">内部运营 · 决策问数 · AI 接入 · 智能办公</div>
+
+<div class="ai-case-gallery-placeholder"><span class="ai-case-gallery-icon">▣</span><div><strong>案例主视觉</strong><small>点击上方图片可全屏查看原图</small></div></div></figure>
+<div class="ai-case-detail" style="--ai-ac:#6B5CE7">
+<div class="ai-case-hero"><div class="ai-case-kicker">科研 · 某研究所智能项目管理平台</div><h3>四个业务域，一个入口</h3><p>数据中心覆盖经济运行、科研管理、资产管理和质量管理四个域，但每个域的取数方式不同，跨域分析难以开展。</p><div class="ai-case-impact"><span>四域一个入口</span><span>知识库 + 生成式 BI</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>业务域之间缺少统一入口，指标口径、项目阶段、资产台账和质量问题分别维护，用户需要掌握多套取数方式。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>在现有架构上叠加 AI 能力，建设千人千面的用数场景，将知识库问答与生成式 BI 接入同一平台。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>用数难、审批长的问题得到缓解；内部疑问先问知识库，经济运行、科研、资产和质量四类场景在一个平台内完成。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>经济运行</span><em>→</em><span>科研管理</span><em>→</em><span>资产管理</span><em>→</em><span>质量管理</span></div>
+</div>
+</div>
+</div>
+<div class="sheet ai-case-sheet" data-sheet="a8">
+<div class="ai-case-layout">
+<figure class="ai-case-media">
+<button type="button" class="ai-case-main-panel" onclick="openAiCaseLightbox(this.querySelector('img').src,this.querySelector('img').alt)"><img id="aiMain-a8" class="ai-case-main-img" src="../assets/ai-cases/ai-case-08-1.jpg" alt="AI 法知 · 条文级检索与依据展示"></button><div class="ai-case-image-caption" id="aiCaption-a8">AI 法知 · 条文级检索与依据展示</div>
+
+<div class="ai-case-gallery-placeholder"><span class="ai-case-gallery-icon">▣</span><div><strong>案例主视觉</strong><small>点击上方图片可全屏查看原图</small></div></div></figure>
+<div class="ai-case-detail" style="--ai-ac:#14A38B">
+<div class="ai-case-hero"><div class="ai-case-kicker">政务 · 望京街道「AI 法知」</div><h3>法律咨询要能给出依据，不能只给结论</h3><p>法律服务面向公众，回答必须可溯源、可验证；依靠人工咨询，覆盖面和响应速度都受限。</p><div class="ai-case-impact"><span>条文级检索</span><span>答案可核验</span></div></div>
+<div class="ai-case-points">
+<div class="ai-case-point problem"><div class="ai-case-col-tag">01 · 问题</div><p>居民咨询等待时间长，法律专业人士也需要快速查找条文和案例；只有结论、不附依据的答案无法支撑实际判断。</p></div>
+<div class="ai-case-point approach"><div class="ai-case-col-tag">02 · 做法</div><p>以专业法律知识为核心建设问答系统，进行条文级检索，答案附条款与出处，同时服务法律专业人士和普通居民。</p></div>
+<div class="ai-case-point result"><div class="ai-case-col-tag">03 · 结果</div><p>法律咨询随时可问，答案同时给出条文与出处；法律知识覆盖面提升，居民矛盾可在咨询阶段找到明确出口。</p></div>
+</div>
+<div class="ai-case-flow"><span class="ai-flow-label">业务链路</span><span>口语描述事情</span><em>→</em><span>检索法规与案例</span><em>→</em><span>答案附依据</span></div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<div class="slide slide-content" id="slide17">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper">
 <div class="content-title">面向金融的科技创新规划</div>
 <div class="sheet-tabs">
-<div class="sheet-tab active" data-sheet="lease" onclick="setSheet('slide13','lease')">金融租赁</div>
-<div class="sheet-tab" data-sheet="insurance" onclick="setSheet('slide13','insurance')">保险行业</div>
-<div class="sheet-tab" data-sheet="bank" onclick="setSheet('slide13','bank')">银行业</div>
+<div class="sheet-tab active" data-sheet="lease" onclick="setSheet('slide17','lease')">金融租赁</div>
+<div class="sheet-tab" data-sheet="insurance" onclick="setSheet('slide17','insurance')">保险行业</div>
+<div class="sheet-tab" data-sheet="bank" onclick="setSheet('slide17','bank')">银行业</div>
 </div>
 <div class="sheet active" data-sheet="lease">
 <div class="glass-card rp-base">
@@ -1537,14 +1984,14 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div></div>
 </div>
 <!-- 携手共创 -->
-<div class="slide slide-content" id="slide14">
+<div class="slide slide-content" id="slide18">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper">
 <div class="content-title">携手共创数智化新未来</div>
 <div class="sheet-tabs">
-<div class="sheet-tab active" data-sheet="lease" onclick="setSheet('slide14','lease')">金融租赁</div>
-<div class="sheet-tab" data-sheet="insurance" onclick="setSheet('slide14','insurance')">保险行业</div>
-<div class="sheet-tab" data-sheet="bank" onclick="setSheet('slide14','bank')">银行业</div>
+<div class="sheet-tab active" data-sheet="lease" onclick="setSheet('slide18','lease')">金融租赁</div>
+<div class="sheet-tab" data-sheet="insurance" onclick="setSheet('slide18','insurance')">保险行业</div>
+<div class="sheet-tab" data-sheet="bank" onclick="setSheet('slide18','bank')">银行业</div>
 </div>
 <div class="sheet active" data-sheet="lease">
 <div class="coop-vision">
@@ -1640,7 +2087,7 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 </div></div>
 </div>
 <!-- 结束 -->
-<div class="slide slide-end" id="slide15">
+<div class="slide slide-end" id="slide19">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="end-content glass-card">
 <div class="end-badge">THANKS FOR WATCHING</div>
@@ -1660,6 +2107,11 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 <div class="agent-modal-backdrop" onclick="closeAgent()"></div>
 <div class="agent-modal-inner" id="agentModalInner"></div>
 </div>
+<!-- AI 案例图片全屏查看 -->
+<div class="ai-image-lightbox" id="aiImageLightbox" onclick="if(event.target===this)closeAiCaseLightbox()">
+<button type="button" class="ai-image-lightbox-close" onclick="closeAiCaseLightbox()">✕ 关闭</button>
+<figure class="ai-image-lightbox-figure"><img class="ai-image-lightbox-img" id="aiImageLightboxImg" src="" alt=""><figcaption class="ai-image-lightbox-caption" id="aiImageLightboxCaption"></figcaption></figure>
+</div>
 <!-- 视频弹窗 -->
 <div class="vfx-modal" id="vfxModal">
 <div class="vfx-modal-backdrop" onclick="closeVideo()"></div>
@@ -1671,7 +2123,7 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 
 <div class="topbar">
 <div class="topbar-center">
-<div class="nav-idx" id="navIdx" onclick="toggleNav()"><b id="navCurr">1</b><span class="sep">/</span><span style="font-size:11px;color:#8a94a6;font-weight:400" id="navTotal">16</span><span class="arrow">▼</span></div>
+<div class="nav-idx" id="navIdx" onclick="toggleNav()"><b id="navCurr">1</b><span class="sep">/</span><span style="font-size:11px;color:#8a94a6;font-weight:400" id="navTotal">20</span><span class="arrow">▼</span></div>
 <div class="topbar-title" id="topbarTitle">封面</div>
 <div class="nav-drop" id="navDrop"></div>
 </div>
@@ -1681,7 +2133,7 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 <div id="prog" style="width:5%"></div>
 <div class="ftr">
 <div class="ftr-l">亿信华辰 · 公司介绍与金融科技创新汇报</div>
-<div class="ftr-r"><button onclick="goSlide(cur-1)" id="prevBtn2" disabled>‹</button><span class="ftr-page"><span id="ftrCurr">1</span> / 16</span><button onclick="goSlide(cur+1)" id="nextBtn2">›</button></div>
+<div class="ftr-r"><button onclick="goSlide(cur-1)" id="prevBtn2" disabled>‹</button><span class="ftr-page"><span id="ftrCurr">1</span> / 20</span><button onclick="goSlide(cur+1)" id="nextBtn2">›</button></div>
 </div>
 <style>
 .slide-neon .slide-inner{overflow-y:auto}
@@ -1814,14 +2266,14 @@ p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
 })();
 </script>
 <script>
-var total=16;
+var total=20;
 var cur=0;
-var navTitles=["封面","目录","公司简介 · 亿信华辰","发展历程：20 载技术沉淀 · 三次战略升级","实力见证：权威资质认证与行业方法论沉淀","整体战略愿景：成为领先的 AI 原生数据智能厂商","AI 整体战略：Data+AI 双轮驱动","已落地部分 AI Agent 场景：五大 AI Agent 协同","数据治理与决策赋能 Agent 实施效果展示","AI 智能体带来的效率与质量跃迁","客户总览 · 整体客户情况 · 金融客户一览","金融租赁客户案例 · 数据治理","银行客户案例 · 数据治理","面向金融的科技创新规划","携手共创数智化新未来","结束 · 感谢"];
+var navTitles=["封面","目录","公司简介 · 亿信华辰","发展历程：20 载技术沉淀 · 三次战略升级","实力见证：权威资质认证与行业方法论沉淀","整体战略愿景：成为领先的 AI 原生数据智能厂商","AI 整体战略：Data+AI 双轮驱动","已落地部分 AI Agent 场景：五大 AI Agent 协同","数据治理与决策赋能 Agent 实施效果展示","睿治 OPT · 某供应商数据治理场景","统一监管报送平台 · 解决方案","租赁物资产管理系统 · 产品演示","AI 智能体带来的效率与质量跃迁","客户总览 · 整体客户情况 · 金融客户一览","金融租赁客户案例 · 数据治理","银行客户案例 · 数据治理","AI 应用客户案例","面向金融的科技创新规划","携手共创数智化新未来","结束 · 感谢"];
 
 function buildNav(){
   var d=document.getElementById('navDrop');
   var html='';
-  var groups=[["封面",0,0],["导航",1,1],["第一部分 · 公司简介与发展规划",2,5],["第二部分 · AI 战略布局",6,9],["第三部分 · 客户总览与案例介绍",10,12],["第四部分 · 面向金融科技创新规划",13,14],["结束",15,15]];
+  var groups=[["封面",0,0],["导航",1,1],["第一部分 · 公司简介与发展规划",2,5],["第二部分 · AI 战略与核心产品解决方案",6,12],["第三部分 · 客户总览与案例介绍",13,16],["第四部分 · 面向金融科技创新规划",17,18],["结束",19,19]];
   groups.forEach(function(g){
     html+='<div class="nd-grp">'+g[0]+'</div>';
     for(var i=g[1];i<=g[2];i++){
@@ -1836,9 +2288,9 @@ function onEnter(n){
   var s=document.getElementById('slide'+n); if(!s)return;
   if(n===3){Array.from(s.querySelectorAll('.tl-phase')).forEach(function(p,i){setTimeout(function(){p.classList.add('on')},280+i*320);});}
   if(n===7){Array.from(s.querySelectorAll('.agent-card')).forEach(function(c,i){setTimeout(function(){c.classList.add('in')},180+i*120);});}
-  if(n===8){Array.from(s.querySelectorAll('.vfx-card')).forEach(function(c,i){setTimeout(function(){c.classList.add('in')},140+i*200);});
+  if(n===8||n===9||n===10||n===11){Array.from(s.querySelectorAll('.vfx-card')).forEach(function(c,i){setTimeout(function(){c.classList.add('in')},140+i*120);});
     Array.from(s.querySelectorAll('.vfx-preview')).forEach(function(v){v.currentTime=0;v.play().catch(function(){});});}
-  if(n===9){var h=s.querySelector('.ev-head');if(h)setTimeout(function(){h.classList.add('in')},80);
+  if(n===12){var h=s.querySelector('.ev-head');if(h)setTimeout(function(){h.classList.add('in')},80);
     Array.from(s.querySelectorAll('.ev-kpi')).forEach(function(c,i){setTimeout(function(){c.classList.add('in')},220+i*90);});
     Array.from(s.querySelectorAll('.ev-chart,.ev-rads')).forEach(function(c,i){setTimeout(function(){c.classList.add('in')},320+i*120);});}
 }
@@ -1847,7 +2299,7 @@ function goSlide(n){if(n<0||n>=total)return;
   var oldSlide=document.getElementById("slide"+cur);
   if(oldSlide){oldSlide.querySelectorAll(".hl-num-enter").forEach(function(e){e.classList.remove("hl-num-enter")});
     oldSlide.classList.remove("active");
-    if(cur===8){Array.from(oldSlide.querySelectorAll('.vfx-preview')).forEach(function(v){v.pause();});}
+    Array.from(oldSlide.querySelectorAll('.vfx-preview')).forEach(function(v){v.pause();});
   }
   var ns=document.getElementById("slide"+n); ns.classList.add("active");cur=n;
   document.getElementById("navCurr").textContent=n+1;
@@ -1863,16 +2315,19 @@ function goSlide(n){if(n<0||n>=total)return;
   var cc=ns.querySelector(".case-content");if(cc)cc.scrollTop=0;
   var si=ns.querySelector(".slide-inner");if(si)si.scrollTop=0;
   closeNav();initCharts();highlightNumbers();onEnter(n);
-  if(window.__esenStage){ window.__esenStage.show(n===0||n===17); }
+  if(window.__esenStage){ window.__esenStage.show(n===0||n===19); }
 }
 function toggleNav(){document.getElementById("navDrop").classList.toggle("open");document.getElementById("navIdx").classList.toggle("open");}
 function closeNav(){document.getElementById("navDrop").classList.remove("open");document.getElementById("navIdx").classList.remove("open");}
+function openAiCaseLightbox(src,alt){var lb=document.getElementById('aiImageLightbox');var img=document.getElementById('aiImageLightboxImg');var cap=document.getElementById('aiImageLightboxCaption');if(!lb||!img)return;img.src=src;img.alt=alt||'案例截图';cap.textContent=alt||'';lb.classList.add('open');}
+function closeAiCaseLightbox(){document.getElementById('aiImageLightbox').classList.remove('open');}
+function selectAiCaseImage(btn,id){var sheet=btn.closest('.ai-case-sheet');var main=document.getElementById('aiMain-'+id);var cap=document.getElementById('aiCaption-'+id);if(!sheet||!main)return;main.src=btn.dataset.src;main.alt=btn.dataset.caption||'';if(cap)cap.textContent=btn.dataset.caption||'';sheet.querySelectorAll('.ai-case-thumb').forEach(function(x){x.classList.toggle('active',x===btn);});}
 function setSheet(paneId,sheet){var pane=document.getElementById(paneId);if(!pane)return;Array.prototype.forEach.call(pane.querySelectorAll(".sheet"),function(s){s.classList.remove("active");});Array.prototype.forEach.call(pane.querySelectorAll(".sheet-tab"),function(t){t.classList.remove("active");});var sh=pane.querySelector('.sheet[data-sheet="'+sheet+'"]');var tb=pane.querySelector('.sheet-tab[data-sheet="'+sheet+'"]');if(sh)sh.classList.add("active");if(tb)tb.classList.add("active");}
 document.addEventListener("click",function(e){if(!e.target.closest(".nav-idx")&&!e.target.closest(".nav-drop"))closeNav();});
 document.addEventListener("keydown",function(e){
   if(e.key==="ArrowRight"||e.key==="ArrowDown"||e.key===" ")e.preventDefault(),goSlide(cur+1);
   if(e.key==="ArrowLeft"||e.key==="ArrowUp")e.preventDefault(),goSlide(cur-1);
-  if(e.key==="Escape"){closeAgent();closeVideo();closeProduct();}
+  if(e.key==="Escape"){closeAgent();closeVideo();closeProduct();closeAiCaseLightbox();}
 });
 function openSrc(url){window.open(url,"_blank");}
 
@@ -1934,7 +2389,7 @@ function openOtherFin(i){var a=OTHERFIN[i];if(!a)return;var inner=document.getEl
 }
 
 /* 视频弹窗 */
-var VIDEOS={govern:{src:'../../src/asset/govern.mp4',title:'数据治理 Agent 完整演示'},analyse:{src:'../../src/asset/analyse.mp4',title:'决策分析赋能 Agent 完整演示'}};
+var VIDEOS={govern:{src:'../../src/asset/govern.mp4',title:'数据治理 Agent 完整演示'},analyse:{src:'../../src/asset/analyse.mp4',title:'决策分析赋能 Agent 完整演示'},'rz-route':{src:'../../src/asset/01-睿治opt生成项目路线图.mp4',title:'睿治 OPT · 生成项目路线图'},'rz-inventory':{src:'../../src/asset/02-睿治opt数据盘点建标建模.mp4',title:'睿治 OPT · 数据盘点、建标建模'},'rz-fusion':{src:'../../src/asset/03-睿治opt多模态数据融合开发构建数据资产.mp4',title:'睿治 OPT · 多模态数据融合开发'},'rz-report':{src:'../../src/asset/04-睿治opt生成分析报告.mp4',title:'睿治 OPT · 生成分析报告'},'lease-assets':{src:'../../src/asset/租赁物资产管理系统.mp4',title:'租赁物资产管理系统 · 完整演示'},'unified-reporting':{src:'../../src/asset/统一监管报送平台.mp4',title:'统一监管报送平台 · 完整演示'}};
 function openVideo(key){var v=VIDEOS[key];if(!v)return;
   document.getElementById('vfxModalTitle').textContent=v.title;
   var mv=document.getElementById('vfxModalVideo');mv.src=v.src;

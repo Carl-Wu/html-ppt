@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>亿信华辰 ·  公司介绍与金融科技创新</title>
+<script src="../assets/vendor/echarts.min.js"></script>
+<style>
+:root {
+  --bg: #ffffff;
+  --bg2: #f8fbff;
+  --card-bg: rgba(255,255,255,0.92);
+  --card-border: #d0e6ff;
+  --card-border-hover: #0066FF;
+  --brand: #0066FF;
+  --brand-dim: rgba(0,102,255,0.08);
+  --brand-light: rgba(0,102,255,0.04);
+  --text: #2A3444;
+  --text2: #687488;
+  --text3: #8a94a6;
+  --line: #e8f0fa;
+  --shadow: 0 2px 12px rgba(0,102,255,0.06);
+  --shadow-hover: 0 6px 24px rgba(0,102,255,0.10);
+  --f1: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--f1);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,#ffffff 0%,#f0f7ff 40%,#e8f4ff 65%,#e0f2ff 100%);
+  overflow:hidden}
+.bg-shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:0.35}
+.bg-shape-1{width:520px;height:520px;background:radial-gradient(circle,rgba(0,102,255,0.08),transparent 70%);top:-160px;left:-120px;animation:shapeFloat 18s ease-in-out infinite}
+.bg-shape-2{width:380px;height:380px;background:radial-gradient(circle,rgba(0,102,255,0.05),transparent 70%);top:-80px;left:180px;animation:shapeFloat 22s ease-in-out infinite reverse}
+.bg-shape-3{width:280px;height:280px;background:radial-gradient(circle,rgba(0,153,255,0.04),transparent 70%);bottom:60px;right:120px;animation:shapeFloat 25s ease-in-out infinite}
+@keyframes shapeFloat{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-24px)}66%{transform:translate(-12px,18px)}}
+
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:0;transition:opacity .6s ease;will-change:opacity}
+#stage.on{opacity:1}
+#slide0 .slide-inner{background:transparent}
+#slide0 .cover-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#slide0 .cover-title{color:var(--text)}
+#slide0 .cover-subtitle{color:var(--text2)}
+#slide0 .cover-meta-item{background:rgba(0,102,255,.06);border-color:rgba(0,102,255,.16);color:var(--text2);box-shadow:none}
+#slide0 .cover-meta-item strong{color:var(--brand)}
+#slide0 .cover-divider{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+#slide19 .slide-inner{background:transparent}
+#slide19 .end-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#slide19 .end-badge{color:var(--brand)}
+#slide19 .end-title{color:var(--text)}
+#slide19 .end-line{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+#slide19 .end-sub{color:var(--text2)}
+#slide19 .end-divider{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+#slide19 .end-contact{color:var(--text2)}
+#deck{position:fixed;inset:0;z-index:10}
+
+.slide{position:absolute;inset:0;display:none;flex-direction:column;background:transparent}
+.slide.active{display:flex;animation:slideReveal .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes slideReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.slide-wrapper{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1}
+.slide-inner{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:60px 48px 32px}
+.slide-inner::-webkit-scrollbar{width:6px}
+.slide-inner::-webkit-scrollbar-track{background:transparent}
+.slide-inner::-webkit-scrollbar-thumb{background:rgba(0,102,255,.2);border-radius:3px}
+
+.slide-cover .slide-wrapper{justify-content:center;align-items:center}
+.slide-cover .slide-inner{position:relative;padding:0;width:100%;height:100%;justify-content:center;align-items:center}
+.slide-toc .slide-wrapper{justify-content:center;align-items:center}
+.slide-toc .slide-inner{position:relative;padding:56px 32px 32px;justify-content:center;align-items:center}
+.slide-chapter .slide-wrapper{justify-content:center;align-items:center}
+.slide-chapter .slide-inner{position:relative;padding:64px 48px 40px;justify-content:center;align-items:center}
+.slide-end .slide-wrapper{justify-content:center;align-items:center}
+.slide-end .slide-inner{position:relative;padding:0;justify-content:center;align-items:center}
+.slide-content .slide-inner{padding:60px 48px 32px;min-height:0}
+.slide-case .slide-inner{padding:60px 48px 40px;min-height:0}
+
+.glass-card{background:var(--card-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--card-border);border-radius:14px;
+  box-shadow:var(--shadow);transition:all .35s ease}
+.glass-card:hover{border-color:var(--brand);box-shadow:var(--shadow-hover);background:rgba(255,255,255,0.96)}
+.h4-grid-1{display:flex;flex-direction:column;gap:16px;margin-top:8px}
+.h4-grid-1 .h4-block{margin:0}
+.h4-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+.h4-grid-2 .h4-block{margin:0}
+.h4-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:8px}
+.h4-grid-3 .h4-block{margin:0}
+.h4-grid-4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.h4-grid-4 .h4-block{margin:0}
+.h4-grid-5{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:8px}
+.h4-grid-5 .h4-block{margin:0}
+@media(max-width:1280px){
+.h4-grid-2,.h4-grid-3,.h4-grid-4,.h4-grid-5{grid-template-columns:1fr;gap:12px}
+.bg-grid,.bg-orb,.bg-orb-1,.bg-orb-2,.bg-orb-3{display:none!important}
+}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;height:48px;
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+  background:url('../assets/title-bg.png') left top / auto 48px no-repeat, linear-gradient(90deg,#e7f1ff 0%,#ffffff 32%,#f3f8ff 68%,#e7f1ff 100%);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border-bottom:1px solid var(--card-border)}
+.topbar-logo{display:flex;align-items:center;flex-shrink:0;padding:0 20px 0 16px;border-left:1px solid var(--card-border);margin-left:8px;}
+.nav-idx{display:flex;align-items:center;gap:5px;cursor:pointer;height:30px;padding:0 12px;
+  border:1px solid var(--card-border);border-radius:6px;background:var(--brand-light);transition:all .3s;flex-shrink:0}
+.nav-idx:hover{border-color:var(--brand);background:var(--brand-dim)}
+.nav-idx b{font-size:16.9px;color:var(--brand);font-weight:600;font-feature-settings:"tnum"}
+.nav-idx .sep{color:var(--text2);font-size:14.3px}
+.nav-idx .arrow{font-size:9.1px;color:var(--text3);transition:transform .3s;margin-left:4px}
+.nav-idx.open .arrow{transform:rotate(180deg)}
+.topbar-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;max-width:60%;}
+.topbar-title{font-size:16.9px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:400;letter-spacing:.2px}
+.topbar-controls{display:none}
+.topbar-controls button{background:var(--brand-light);border:1px solid var(--card-border);
+  border-radius:6px;width:30px;height:28px;cursor:pointer;font-size:18.2px;color:var(--text);
+  transition:all .3s;display:flex;align-items:center;justify-content:center}
+.topbar-controls button:hover:not(:disabled){background:var(--brand-dim);border-color:var(--brand);color:var(--brand)}
+.topbar-controls button:disabled{opacity:.2;cursor:default}
+
+.nav-drop{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:101;
+  background:rgba(255,255,255,0.98);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,0.06);padding:6px 0;
+  display:none;flex-direction:column;max-height:calc(100vh - 60px);overflow-y:auto;
+  min-width:420px;max-width:820px}
+.nav-drop.open{display:flex}
+.nav-drop::-webkit-scrollbar{width:3px}
+.nav-drop::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.nd-grp{padding:10px 18px 4px;font-size:13px;font-weight:600;color:var(--text3);
+  letter-spacing:1px;text-transform:uppercase;border-top:1px solid var(--line);margin-top:6px}
+.nd-grp:first-child{border-top:none;margin-top:0}
+.nd-item{display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:6px;cursor:pointer;
+  transition:all .2s;border-left:3px solid transparent;margin:2px 8px}
+.nd-item:hover{background:var(--brand-light)}
+.nd-item.active{background:var(--brand-dim);border-left-color:var(--brand)}
+.nd-item-num{font-size:14.3px;font-weight:500;color:var(--text3);width:20px;text-align:right;flex-shrink:0;font-feature-settings:"tnum"}
+.nd-item-label{font-size:16.3px;color:var(--text);line-height:1.4;white-space:nowrap}
+.nd-item.active .nd-item-label{color:var(--brand);font-weight:600}
+
+#prog{position:fixed;top:48px;left:0;z-index:99;height:2px;
+  background:linear-gradient(90deg,#4da3ff,#0066FF);
+  transition:width .5s cubic-bezier(.22,.61,.36,1)}
+
+.ftr{position:fixed;bottom:0;left:0;right:0;z-index:50;height:30px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:linear-gradient(90deg,#e7f1ff 0%,#ffffff 32%,#f3f8ff 68%,#e7f1ff 100%);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,255,255,.06)}
+.ftr-l{font-size:11.7px;color:var(--text2);letter-spacing:1.5px;font-weight:500}
+.ftr-r{display:flex;align-items:center;gap:8px}
+.ftr-r button{background:none;border:none;color:var(--text2);font-size:20.8px;cursor:pointer;padding:0 4px;transition:color .3s;line-height:1}
+.ftr-r button:hover:not(:disabled){color:var(--brand)}
+.ftr-r button:disabled{opacity:.25;cursor:default}
+.ftr-page{font-size:14.3px;color:var(--text);font-weight:500;min-width:40px;text-align:center;font-feature-settings:"tnum"}
+
+.cover-content{text-align:center;padding:52px 60px;max-width:1080px}
+.cover-tagline{display:block;margin-bottom:24px;line-height:0}
+.cover-logo{display:block;width:min(500px,82%);height:auto;margin:0 auto;border-radius:16px;overflow:hidden}
+.cover-title{font-size:clamp(28px,3vw,42px);font-weight:800;color:var(--text);line-height:1.2;margin-bottom:6px;letter-spacing:-.5px}
+.cover-divider{width:40px;height:2px;background:var(--brand);margin:18px auto}
+.cover-subtitle{font-size:18.5px;color:var(--text2);font-weight:400;margin-bottom:30px;line-height:1.5}
+.cover-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.cover-meta-item{display:flex;align-items:center;gap:7px;font-size:18px;color:var(--text2);
+  background:var(--brand-light);padding:7px 18px;border-radius:20px;border:1px solid var(--line)}
+.meta-icon{font-size:14px}
+.meta-text strong{color:var(--brand);font-weight:700}
+.cover-top{height:58px;border-bottom:1px solid rgba(255,255,255,.12);margin:-25px -24px 20px;
+  border-radius:14px 14px 0 0;
+  background:linear-gradient(90deg,#0066FF 0%,#4da3ff 100%)}
+.cover-bottom{display:flex;justify-content:center;gap:28px;font-size:18px;color:#fff;
+  border-top:1px solid rgba(255,255,255,.12);padding:16px 20px;margin:0 -24px -24px;
+  border-radius:0 0 14px 14px;
+  background:linear-gradient(90deg,#0066FF 0%,#4da3ff 100%)}
+.cover-bottom div,.cover-bottom .hl-num{color:#fff!important;font-weight:700}
+
+.content-wrapper{width:100%;flex:1;display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto;padding-bottom:15px}
+.content-wrapper > *{flex-shrink:0}
+.content-title{font-size:clamp(23.4px,2.3vw,31.2px);font-weight:700;color:var(--text);margin-top:6px;margin-bottom:6px;letter-spacing:-.2px;line-height:1.3}
+.content-body{padding:20px 24px;font-size:18.2px;line-height:1.9;color:var(--text2);letter-spacing:.2px}
+.content-body p{font-size:18.2px;margin-bottom:10px;line-height:1.9;color:var(--text2)}
+.content-body p:last-child{margin-bottom:0}
+.content-body strong{color:var(--brand);font-weight:600}
+.content-body .tbl{font-size:18.2px;line-height:1.7}
+
+.h4-block{padding:18px 22px;margin-top:8px}
+.h4-title{display:flex;align-items:center;gap:10px;font-size:20.8px;font-weight:600;color:var(--text);margin-bottom:14px;line-height:1.3;padding:10px 16px;border-radius:8px;background:linear-gradient(90deg,rgba(0,102,255,0.06) 0%,rgba(0,102,255,0.02) 100%)}
+.h4-body{font-size:18.2px;line-height:1.9;color:var(--text2);letter-spacing:.2px}
+.h4-body p{font-size:18.2px;margin-bottom:8px;line-height:1.9;color:var(--text2)}
+.h4-body strong{color:var(--brand);font-weight:600}
+
+.chart-section{display:block;gap:20px;min-height:0;margin-top:8px;margin-bottom:24px;width:100%}
+.chart-box{min-height:400px;padding:12px;width:100%;height:400px;box-sizing:border-box}
+.table-section{padding:16px 18px;overflow:auto;font-size:18.2px;max-height:none;width:100%;margin-top:14px}
+
+.case-section-label{font-size:18px;letter-spacing:2px;color:var(--brand);margin-bottom:4px;font-weight:600}
+.case-content{padding:22px 28px;font-size:18.2px;line-height:1.9;color:var(--text2);overflow-y:auto;flex:1;letter-spacing:.2px;min-height:0}
+.case-content p{font-size:18.2px;margin-bottom:10px;line-height:1.9;color:var(--text2)}
+.case-content strong{color:var(--brand);font-weight:600}
+.case-content .tbl{font-size:18.2px;line-height:1.7}
+
+.end-content{text-align:center;padding:52px 60px;max-width:1080px}
+.end-badge{font-size:11px;letter-spacing:8px;color:var(--text3);font-weight:500;margin-bottom:20px}
+.end-line{width:40px;height:2px;background:var(--brand);margin:0 auto 18px}
+.end-title{font-size:clamp(32px,3.5vw,48px);font-weight:800;color:var(--text);margin-bottom:10px;letter-spacing:-.5px}
+.end-sub{font-size:18.5px;color:var(--text2);font-weight:400;margin-bottom:24px;line-height:1.5}
+.end-divider{width:24px;height:2px;background:var(--brand);margin:0 auto 22px}
+.end-contact{font-size:18px;color:var(--text3);line-height:2;letter-spacing:.2px}
+
+.clean-list{list-style:none;padding:0}
+.clean-list li{padding:4px 0 4px 18px;position:relative;font-size:18.2px;line-height:1.8;color:var(--text2);letter-spacing:.2px}
+.clean-list li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:5px;
+  border-radius:50%;background:var(--brand);opacity:.25}
+
+blockquote{border-left:2px solid var(--brand-dim);padding:10px 18px;background:var(--brand-light);
+  border-radius:0 8px 8px 0;margin:10px 0;font-size:18.2px;color:var(--text2);line-height:1.8}
+
+.src-link{font-size:18px;color:var(--text3);text-decoration:none;cursor:pointer;transition:color .3s;margin-left:1px}
+.src-link:hover{color:var(--brand);text-decoration:underline}
+
+.tbl{border-collapse:collapse;width:100%;font-size:18.2px;line-height:1.7}
+.tbl th{background:var(--brand-light);color:var(--brand);padding:10px 12px;text-align:left;
+  font-weight:600;font-size:18.2px;border-bottom:1px solid var(--line);letter-spacing:.2px}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--text2);
+  font-size:18.2px;vertical-align:top;line-height:1.7}
+.tbl tbody tr:nth-child(even){background:rgba(0,102,255,.02)}
+.tbl tbody tr:hover{background:var(--brand-dim)}
+.tbl p{font-size:18.2px;margin:0}
+.tbl strong{color:var(--brand);font-weight:600}
+.tbl .clean-list li{font-size:18.2px;padding:2px 0 2px 16px;line-height:1.6}
+.tbl .clean-list li::before{top:10px;width:4px;height:4px}
+
+ol{padding-left:22px;margin:8px 0}
+ol li{font-size:18.2px;color:var(--text2);line-height:1.8;margin-bottom:3px;letter-spacing:.2px}
+p{margin-bottom:6px;line-height:1.9;color:var(--text2)}
+
+.hl-num{display:inline-block;color:#0052cc;font-weight:700;font-feature-settings:"tnum";
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);cursor:default;
+  padding:0 1px;position:relative}
+.hl-num::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;
+  background:var(--brand);opacity:0;transition:opacity .35s}
+.hl-num:hover{transform:scale(1.06);color:#0052cc}
+.hl-num:hover::after{opacity:.2}
+
+.slide.active .content-title{animation:titleIn .7s cubic-bezier(.22,.61,.36,1) both}
+.slide.active .glass-card{animation:moduleIn .8s cubic-bezier(.22,.61,.36,1) both}
+.slide.active .glass-card:nth-child(2){animation-delay:.12s}
+.slide.active .glass-card:nth-child(3){animation-delay:.24s}
+.slide.active .glass-card:nth-child(4){animation-delay:.36s}
+.slide.active .glass-card:nth-child(5){animation-delay:.48s}
+.slide.active .h4-block{animation:moduleIn .8s cubic-bezier(.22,.61,.36,1) both;animation-delay:.2s}
+.slide.active .case-section-label{animation:titleIn .6s ease both}
+.slide.active .chart-section{animation:moduleIn .9s cubic-bezier(.22,.61,.36,1) both;animation-delay:.2s}
+.slide.active .cover-content .cover-tagline{animation:fadeUpScale .8s ease both}
+.slide.active .cover-content .cover-title{animation:fadeUpScale .8s ease both;animation-delay:.1s}
+.slide.active .cover-content .cover-subtitle{animation:fadeUpScale .8s ease both;animation-delay:.2s}
+.slide.active .cover-content .cover-meta{animation:fadeUpScale .8s ease both;animation-delay:.3s}
+.slide.active .cover-content .cover-top{animation:fadeUpScale .8s ease both;animation-delay:.05s}
+.slide.active .cover-content .cover-bottom{animation:fadeUpScale .8s ease both;animation-delay:.4s}
+
+@keyframes titleIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes moduleIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUpScale{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.hl-num-enter{animation:numPop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes numPop{0%{opacity:0;transform:scale(.7)}60%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+
+.case-content::-webkit-scrollbar{width:3px}
+.case-content::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+
+@media(max-width:1280px){
+.slide-inner{padding:52px 28px 24px}
+.chart-section{display:block}
+.chart-box{min-height:280px;height:280px}
+.content-wrapper{width:100%}
+}
+@media(min-width:1920px){
+.slide-inner{padding:68px 56px 36px}
+}
+@media print{
+.topbar,.ftr,#prog,.nav-drop{display:none!important}
+#bg-canvas{display:none!important}
+.slide{position:relative;display:flex!important;page-break-after:always;animation:none!important}
+#deck{position:relative}
+.slide-wrapper{position:relative}
+.slide-inner{position:relative;overflow:visible}
+     .hl-num{color:#0052cc!important}
+}
+#slide5 .hl-num{color:#ffffff!important}
+#slide5 .hl-num:hover{color:#ffffff}
+
+.case-section-heading{padding:12px 16px;margin-bottom:12px;border-radius:8px;
+  background:linear-gradient(135deg,rgba(0,102,255,0.06) 0%,rgba(77,163,255,0.03) 100%);
+  border-left:3px solid var(--brand);font-weight:600}
+.case-section-heading strong{color:var(--brand)}
+/* ============ 公司简介 ============ */
+.pos-body{padding:20px 24px;font-size:18.9px;line-height:2;color:var(--text2)}
+/* ============ 公司简介 ============ */
+.pos-body{padding:20px 24px;font-size:18.9px;line-height:2;color:var(--text2)}
+.pos-body strong{color:var(--brand);font-weight:700}
+.brand-intro{padding:18px 24px;font-size:19.5px;line-height:1.95;color:var(--text2);background:linear-gradient(135deg,rgba(0,102,255,0.06),rgba(0,102,255,0.02));border-left:3px solid var(--brand)}
+.brand-intro strong{color:var(--brand);font-weight:700}
+.group-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.group-card{display:flex;flex-direction:column;gap:8px;padding:16px 18px}
+.group-tag{font-size:18.9px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:8px}
+.group-tag::before{content:'';width:8px;height:18px;border-radius:2px;background:linear-gradient(180deg,#0066FF,#4da3ff)}
+.group-text{font-size:18.2px;color:var(--text2);line-height:1.75}
+.group-text strong{color:var(--brand)}
+.slide .content-wrapper strong{color:var(--brand)}
+.slide .content-wrapper .pk{color:var(--brand);font-weight:700}
+.strength-card{padding:18px 24px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,rgba(0,102,255,0.05),rgba(0,102,255,0.015));border-left:3px solid var(--brand)}
+.strength-text{font-size:18.2px;color:var(--text2);line-height:1.85}
+.strength-text strong{color:var(--brand)}
+.strength-labels{display:flex;flex-wrap:wrap;gap:10px}
+.strength-lbl{font-size:18px;font-weight:700;color:var(--brand);background:var(--brand-dim);padding:4px 12px;border-radius:14px}
+@media(max-width:1280px){.group-grid{grid-template-columns:1fr}}
+.vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vm-card{padding:18px 22px;border-left:3px solid var(--brand);background:linear-gradient(135deg,rgba(0,102,255,0.05),rgba(0,102,255,0.015))}
+.vm-tag{font-size:18px;letter-spacing:2px;color:var(--brand);font-weight:600;margin-bottom:6px}
+.vm-text{font-size:20.8px;font-weight:600;color:var(--text);line-height:1.5}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.prod-card{padding:16px 16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.prod-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#4da3ff,#0066FF)}
+.prod-badge{font-size:11.7px;letter-spacing:1.5px;color:var(--brand);font-weight:700;background:var(--brand-dim);align-self:flex-start;padding:2px 8px;border-radius:10px}
+.prod-name{font-size:18.9px;font-weight:700;color:var(--text);line-height:1.35}
+.prod-desc{font-size:18.2px;color:var(--text3);line-height:1.75}
+.prod-sub{margin-top:18px;font-size:18.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.prod-sub::before{content:'';width:4px;height:16px;background:var(--brand);border-radius:2px}
+.prod-sub~.prod-grid{margin-top:6px}
+
+.prod-card[data-img]{cursor:pointer}
+.prod-card[data-img]:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,102,255,.14)}
+.prod-card[data-img]::after{content:'点击查看产品图';position:absolute;top:8px;right:8px;font-size:11px;color:var(--brand);background:var(--brand-dim);padding:2px 8px;border-radius:10px;opacity:.9}
+.prod-lightbox{position:fixed;inset:0;background:rgba(5,10,25,.78);z-index:9999;display:none;align-items:center;justify-content:center;padding:14px}
+.prod-lightbox.open{display:flex}
+.prod-lightbox-inner{position:relative;max-width:min(1620px,97vw);max-height:97vh;background:#fff;border-radius:12px;padding:12px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.prod-lightbox-img{display:block;max-width:100%;max-height:94vh;margin:0 auto;object-fit:contain;border-radius:4px;background:#fff}
+.prod-lightbox-close{position:absolute;top:10px;right:10px;background:var(--brand);color:#fff;border:none;border-radius:8px;padding:6px 16px;font-size:18px;font-weight:600;cursor:pointer}
+.prod-lightbox-close:hover{opacity:.88}
+.map-wrap{width:100%;height:430px}
+.map-legend{display:flex;gap:20px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+.map-legend span{font-size:18px;color:var(--text2);display:inline-flex;align-items:center;gap:6px}
+.map-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.half-grid{display:grid;grid-template-columns:1fr 2fr;gap:18px;margin-top:4px;align-items:stretch}
+.half-col{display:flex;flex-direction:column;min-width:0}
+.half-title{font-size:18.5px;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.half-title::before{content:'';width:4px;height:16px;background:var(--brand);border-radius:2px}
+.case-img{width:100%;height:560px;object-fit:contain;border-radius:12px;border:1px solid var(--card-border);background:#fff;display:block;box-sizing:border-box;cursor:pointer}
+.case-row{display:flex;gap:14px;min-width:0}
+.case-row .case-img{flex:1;width:auto;min-width:0}
+@media(max-width:1100px){.half-grid{grid-template-columns:1fr}}
+@media(max-width:1280px){.prod-grid{grid-template-columns:repeat(2,1fr)}.vm-grid{grid-template-columns:1fr}}
+
+
+
+/* ============ 统一监管报送平台 ============ */
+.reporting-layout{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(430px,.76fr);gap:16px;flex:1;min-height:0;margin-top:14px;padding-bottom:12px}
+.reporting-video{display:flex;flex-direction:column;min-height:0;border-top:3px solid #0066FF;background:rgba(255,255,255,.96)}
+.reporting-video::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(0,102,255,.07),transparent 42%)}
+.reporting-poster{position:relative;flex:1;min-height:0;overflow:hidden;background:linear-gradient(145deg,#eef6ff,#dfefff);border-bottom:1px solid var(--line)}
+.reporting-poster img{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:contain;padding:8px}
+.reporting-poster-shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(3,20,48,.02),rgba(3,20,48,.2))}
+.reporting-video .vfx-play{width:74px;height:74px;z-index:3}
+.reporting-video-chip{position:absolute;right:16px;bottom:14px;z-index:3;padding:6px 11px;border-radius:16px;background:rgba(5,20,48,.76);color:#fff;font-size:13px;font-weight:800;letter-spacing:1px;backdrop-filter:blur(8px)}
+.reporting-video-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;background:rgba(255,255,255,.96)}
+.reporting-video-meta .vfx-tag{font-size:13px;letter-spacing:1.4px}
+.reporting-video-meta .vfx-title{font-size:21px;margin-top:2px}
+.reporting-play-cta{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--brand);white-space:nowrap}
+.reporting-play-cta span{font-size:22px}
+.reporting-side{display:flex;min-height:0}
+.reporting-overview{width:100%;padding:18px;display:flex;flex-direction:column;gap:12px;min-height:0;background:linear-gradient(150deg,rgba(255,255,255,.97),rgba(241,248,255,.94))}
+.reporting-overview-head{display:flex;flex-direction:column;gap:4px}
+.reporting-overview-head span{font-size:12px;letter-spacing:1.5px;font-weight:900;color:var(--brand)}
+.reporting-overview-head strong{font-size:23px;line-height:1.35;font-weight:900;color:var(--text)}
+.reporting-overview p{font-size:16.6px;line-height:1.65;color:var(--text2);padding-left:11px;border-left:3px solid var(--brand)}
+.reporting-cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:1;min-height:0}
+.reporting-cap{display:flex;gap:10px;align-items:flex-start;padding:12px 12px;border:1px solid #d7e7f9;border-radius:9px;background:rgba(255,255,255,.84)}
+.reporting-cap i{width:27px;height:27px;flex-shrink:0;display:grid;place-items:center;border-radius:7px;background:var(--brand-dim);color:var(--brand);font-size:11px;font-style:normal;font-weight:900;font-feature-settings:"tnum"}
+.reporting-cap div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.reporting-cap b{font-size:16px;color:var(--text)}
+.reporting-cap span{font-size:14.4px;line-height:1.45;color:var(--text2)}
+.reporting-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(239,247,255,.72);flex-shrink:0}
+.report-flow-label{font-size:12px;letter-spacing:1.4px;font-weight:900;color:var(--brand)}
+.reporting-flow>span:not(.report-flow-label){padding:4px 11px;border-radius:6px;background:#fff;border:1px solid #d4e5f8;color:var(--text);font-size:15px;font-weight:800}
+.reporting-flow em{font-style:normal;color:#66a1eb;font-size:17px}
+@media(max-width:1280px){.reporting-layout{grid-template-columns:1fr;overflow-y:auto}.reporting-video{min-height:600px}.reporting-side{min-height:560px}.reporting-cap-grid{grid-template-columns:1fr}}
+
+/* ============ 睿治 OPT / 租赁物资产 ============ */
+.solution-head{display:flex;align-items:flex-start;justify-content:space-between;gap:26px;flex-shrink:0}
+.solution-head-main{min-width:0;flex:1}
+.solution-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:1.8px;color:var(--brand);margin-bottom:5px}
+.solution-kicker::before{content:'';width:22px;height:2px;background:linear-gradient(90deg,#4da3ff,#0066FF);border-radius:2px}
+.solution-head .ag-title{font-size:clamp(26px,2.8vw,36px)}
+.solution-head .ag-sub{margin-top:3px;max-width:1080px}
+.solution-note{display:flex;flex-direction:column;gap:4px;min-width:330px;max-width:430px;padding:10px 14px;border:1px solid #cfe3ff;border-radius:10px;background:linear-gradient(135deg,rgba(0,102,255,.075),rgba(124,77,255,.035));font-size:17px;line-height:1.5;color:var(--text2)}
+.solution-note b{font-size:13px;letter-spacing:1.4px;color:var(--brand)}
+.solution-note strong{color:var(--text);font-weight:700}
+.opt-scenario{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:stretch;margin-top:12px;flex-shrink:0}
+.opt-scene{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:13px 16px;background:rgba(255,255,255,.86);border:1px solid var(--card-border);border-top:3px solid var(--scene-ac,#0066FF);border-radius:10px;box-shadow:var(--shadow)}
+.opt-scene-n{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:19px;font-weight:900;color:var(--scene-ac,#0066FF);background:color-mix(in srgb,var(--scene-ac,#0066FF) 9%,#fff);border:1px solid color-mix(in srgb,var(--scene-ac,#0066FF) 25%,#fff);font-feature-settings:"tnum"}
+.opt-scene-title{font-size:19px;font-weight:800;color:var(--text);line-height:1.35;margin-bottom:3px}
+.opt-scene-desc{font-size:17.3px;line-height:1.55;color:var(--text2)}
+.opt-scene-arrow{display:grid;place-items:center;color:#7aaeff;font-size:26px;font-weight:900}
+.opt-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;flex:1;min-height:0;margin-top:12px;padding-bottom:15px}
+.opt-demo-card{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:0;border-top:3px solid var(--ac);background:rgba(255,255,255,.94)}
+.opt-demo-card::before{content:'';position:absolute;top:0;left:0;right:0;height:60px;pointer-events:none;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 10%,transparent),transparent 70%)}
+.opt-demo-card .vfx-video-wrap{height:100%;min-height:0;border-right:1px solid var(--line)}
+.opt-demo-card .vfx-play{width:50px;height:50px}
+.opt-demo-card .vfx-play svg{width:20px;height:20px}
+.opt-demo-card .vfx-corners span{width:13px;height:13px}
+.opt-demo-info{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:16px 18px;min-width:0}
+.opt-demo-step{font-size:12px;font-weight:800;letter-spacing:1.5px;color:var(--ac)}
+.opt-demo-title{font-size:21px;font-weight:800;line-height:1.28;color:var(--text)}
+.opt-demo-desc{font-size:17.2px;line-height:1.58;color:var(--text2)}
+.opt-demo-cta{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px dashed var(--line);font-size:15.5px;font-weight:700;color:var(--ac)}
+.opt-demo-cta span:last-child{font-size:20px}
+.asset-hero{display:grid;grid-template-columns:minmax(330px,.78fr) minmax(0,1.45fr);gap:18px;flex:1;min-height:0;margin-top:14px;padding-bottom:15px}
+.asset-copy{padding:24px 26px;display:flex;flex-direction:column;min-height:0;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(239,247,255,.92));overflow:hidden}
+.asset-copy-title{font-size:28px;line-height:1.32;font-weight:900;color:var(--text);margin-bottom:10px}
+.asset-copy-title span{color:var(--brand)}
+.asset-copy-desc{font-size:18.5px;line-height:1.75;color:var(--text2);padding-left:14px;border-left:3px solid var(--brand)}
+.asset-cap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.asset-cap{padding:14px 14px 13px;border:1px solid #d9e9fb;border-radius:10px;background:rgba(255,255,255,.82)}
+.asset-cap-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;margin-bottom:8px;font-size:16px;color:var(--brand);background:var(--brand-dim);border:1px solid rgba(0,102,255,.18)}
+.asset-cap-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:4px}
+.asset-cap-desc{font-size:16.8px;line-height:1.55;color:var(--text2)}
+.asset-flow{margin-top:auto;padding-top:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:14.5px;font-weight:700;color:#49627f}
+.asset-flow span{padding:5px 9px;border-radius:6px;background:#eef6ff;border:1px solid #d7e8fb}
+.asset-flow em{font-style:normal;color:#79aaf2}
+.asset-video{display:flex;flex-direction:column;min-height:0;border-top:3px solid #4F8CFF;background:rgba(255,255,255,.95)}
+.asset-video::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(0,102,255,.07),transparent 42%)}
+.asset-video .vfx-video-wrap{aspect-ratio:16/9;flex:0 0 auto;border-bottom:1px solid var(--line)}
+.asset-video .vfx-info{padding:18px 22px;background:rgba(255,255,255,.96)}
+.asset-video .vfx-title{font-size:25px}
+.asset-video .vfx-desc{max-width:920px;margin-top:2px}
+@media(max-width:1280px){
+  .solution-head{flex-direction:column;gap:8px}.solution-note{max-width:none;min-width:0}
+  .opt-scenario{grid-template-columns:1fr}.opt-scene-arrow{display:none}
+  .opt-demo-grid{grid-template-columns:1fr;grid-template-rows:none;overflow-y:auto}
+  .opt-demo-card{min-height:260px}.asset-hero{grid-template-columns:1fr;overflow-y:auto}.asset-copy{min-height:520px}.asset-video{min-height:520px}
+}
+
+/* ============ 发展历程 Timeline ============ */
+.tl-mainline{font-size:20.8px;font-weight:600;color:var(--text);text-align:center;padding:10px 20px;margin-bottom:6px;
+  background:linear-gradient(90deg,rgba(0,102,255,0.06),rgba(0,102,255,0.02));border-radius:10px}
+.tl-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;flex:1;min-height:0}
+.tl-arrow{font-size:15.6px;color:var(--brand);font-weight:600;padding:0 6px}
+.tl-phase{position:relative;padding:14px 16px 8px;border-top:3px solid var(--tl-c);opacity:0}
+.tl-phase.on{opacity:1;transition:opacity .4s ease}
+.tl-phase-label{display:inline-block;font-size:18.5px;font-weight:700;color:var(--tl-c);padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--tl-c) 12%,#fff);border:1px solid color-mix(in srgb,var(--tl-c) 35%,#fff);margin-bottom:10px}
+.tl-milestone{position:relative;padding:8px 0 8px 20px;margin-bottom:2px}
+.tl-milestone::before{content:'';position:absolute;left:5px;top:16px;width:1.5px;height:calc(100% - 10px);background:color-mix(in srgb,var(--tl-c) 30%,transparent)}
+.tl-milestone:last-child::before{display:none}
+.tl-dot{position:absolute;left:0;top:15px;width:11px;height:11px;border-radius:50%;background:var(--tl-c);box-shadow:0 0 0 3px color-mix(in srgb,var(--tl-c) 22%,transparent)}
+.tl-dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--tl-c);opacity:0;animation:tlPulse 2s ease-out infinite}
+.tl-phase:nth-child(2) .tl-dot::after{animation-delay:.6s}
+.tl-phase:nth-child(3) .tl-dot::after{animation-delay:1.2s}
+@keyframes tlPulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.tl-year{font-size:18.2px;font-weight:800;color:var(--tl-c);font-feature-settings:"tnum"}
+.tl-txt{font-size:18.2px;color:var(--text2);line-height:1.6;margin-left:8px}
+.tl-hl{color:var(--brand);font-weight:700}
+.tl-stage-title{font-size:20.8px;font-weight:800;color:var(--text);margin-bottom:2px}
+.tl-stage-sub{font-size:18px;color:var(--text3);margin-bottom:12px}
+@media(max-width:1280px){.tl-row{grid-template-columns:1fr}.tl-mainline{font-size:18.2px}}
+
+/* ============ 实力见证 Assets ============ */
+.dim-grid{display:flex;flex-direction:column;gap:16px;width:100%;min-height:0}
+.dim-col{display:flex;flex-direction:column;gap:8px;width:100%;box-sizing:border-box;min-height:0;padding:12px 14px;overflow:hidden}
+.dim-title{display:inline-flex;align-items:center;gap:8px;font-size:18.5px;font-weight:700;color:var(--brand);padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,#fff);border:1px solid color-mix(in srgb,var(--brand) 35%,#fff);align-self:flex-start;margin-bottom:8px;width:max-content}
+.dim-title .dim-n{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#ffffff;font-weight:800;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.dim-desc{font-size:18.2px;color:var(--text3);line-height:1.6;margin-bottom:4px}
+.dim-col.static .thumb-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;flex:none;overflow:visible;min-height:0}
+.thumb-card{display:flex;flex-direction:column;height:238px;border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid var(--card-border);background:#fff;transition:all .3s ease}
+.thumb-card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(0,102,255,.16);border-color:var(--brand)}
+.thumb-card .thumb-img{flex:1;min-height:0;width:100%;object-fit:contain;padding:8px 6px;display:block;background:linear-gradient(180deg,#f4f9ff,#fff);box-sizing:border-box}
+.thumb-name{flex-shrink:0;height:50px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:600;color:var(--text2);line-height:1.3;padding:5px 6px;background:#fff;border-top:1px solid var(--card-border);box-sizing:border-box}
+.thumb-card:hover .thumb-name{color:var(--brand)}
+.thumb-card .thumb-img[data-img-mode="land"]{object-fit:cover}
+@media(max-width:1280px){.dim-grid{grid-template-columns:1fr;overflow-y:auto}}
+/* 实力见证横向滚动 */
+.dim-marquee{overflow:hidden;width:100%;position:relative}
+.dim-scroll{display:flex;width:max-content;will-change:transform;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.dim-scroll + .dim-scroll{margin-top:8px}
+.dim-scroll.grabbing{cursor:grabbing}
+.dim-scroll .thumb-card{flex:0 0 auto;width:168px;margin-right:16px;cursor:grab}
+.dim-scroll.grabbing .thumb-card{cursor:grabbing}
+
+
+/* ============ 整体战略愿景 ============ */
+.vision-banner{text-align:center;padding:18px 24px;background:linear-gradient(135deg,rgba(0,102,255,0.07),rgba(0,102,255,0.02));border:1px solid var(--card-border);border-radius:12px}
+.vision-banner .vb-line{font-size:22.1px;font-weight:700;color:var(--text)}
+.vision-banner .vb-line em{color:var(--brand);font-style:normal}
+.vision-banner .vb-sub{font-size:18.2px;color:var(--text2);margin-top:6px}
+.strat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0;margin-top:12px;padding-bottom:15px}
+.strat-card{position:relative;padding:16px 18px;display:flex;flex-direction:column;gap:8px;overflow:hidden;background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.strat-card:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 0 28px color-mix(in srgb,var(--ac) 35%,transparent)}
+.strat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.strat-glow{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(circle at 50% 0%,var(--ac),transparent 70%)}
+.strat-card:hover .strat-glow{opacity:.14}
+.strat-head{display:inline-flex;align-items:center;gap:8px;font-size:18.5px;font-weight:700;color:var(--ac);padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,#fff);border:1px solid color-mix(in srgb,var(--ac) 35%,#fff);align-self:flex-start;margin-bottom:8px}
+.strat-n{width:20px;height:20px;border-radius:50%;background:var(--ac);color:#ffffff;font-weight:800;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.strat-t{font-size:18.5px;font-weight:700;color:var(--ac)}
+.strat-capt{font-size:18px;color:var(--ac);font-weight:600;line-height:1.6;background:color-mix(in srgb,var(--ac) 10%,transparent);padding:6px 10px;border-radius:8px}
+.strat-item{font-size:18.2px;color:var(--text2);line-height:1.7;padding-left:14px;position:relative}
+.strat-item::before{content:'◆';position:absolute;left:0;top:0;font-size:10.4px;color:var(--ac)}
+.goal-band{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.goal-card{padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-align:center}
+.goal-num{font-size:39px;font-weight:900;color:var(--brand);font-feature-settings:"tnum";line-height:1}
+.goal-num small{font-size:18.2px}
+.goal-txt{font-size:18.2px;color:var(--text2);line-height:1.6}
+.goal-note{font-size:18.2px;color:var(--text3);border-top:1px dashed var(--line);padding-top:6px;line-height:1.6}
+@media(max-width:1280px){.strat-grid{grid-template-columns:repeat(2,1fr);overflow-y:auto}.goal-band{grid-template-columns:1fr}}
+/* ============ AI 整体战略 ============ */
+.ai-core{text-align:center;font-size:20.2px;font-weight:600;color:var(--text);padding:14px 20px;background:linear-gradient(90deg,rgba(0,102,255,0.06),rgba(0,102,255,0.02));border-radius:10px}
+.ai-core strong{color:var(--brand)}
+.idea-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.idea-card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.idea-n{width:26px;height:26px;border-radius:50%;background:var(--brand-dim);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:16.9px}
+.idea-t{font-size:18.9px;font-weight:700;color:var(--text)}
+.idea-d{font-size:18.2px;color:var(--text2);line-height:1.7}
+.arch-img{width:100%;border-radius:10px;display:block;object-fit:contain;background:#fff;border:1px solid var(--card-border)}
+@media(max-width:1280px){.idea-grid{grid-template-columns:1fr}}
+
+/* ============ 技术研发进展 ============ */
+.tech-grid{display:grid;grid-template-columns:1fr;gap:14px;flex:1;min-height:0}
+.tech-card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.tech-head{display:inline-flex;align-items:center;gap:8px;font-size:18.5px;font-weight:700;color:var(--brand);padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,#fff);border:1px solid color-mix(in srgb,var(--brand) 35%,#fff);align-self:flex-start;margin-bottom:8px;width:max-content}
+.tech-n{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#ffffff;font-weight:800;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.tech-desc{font-size:18px;color:var(--text3);line-height:1.5}
+.tech-list{list-style:none;padding:0}
+.tech-list li{font-size:18.2px;color:var(--text2);line-height:1.75;padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:7px}
+.tech-list li:last-child{border-bottom:none}
+.tech-list .ok{color:#2e9e45;font-weight:700;flex-shrink:0}
+.tech-list li strong{color:var(--brand)}
+.tech-list li em{font-style:normal;color:var(--brand);font-weight:700}
+@media(max-width:1280px){.tech-grid{grid-template-columns:1fr;overflow-y:auto}}
+
+/* ============ 霓虹 Agent 页 ============ */
+.slide-neon .slide-inner{background:radial-gradient(1200px 600px at 50% -10%,rgba(124,77,255,.18),transparent 60%),radial-gradient(900px 500px at 90% 110%,rgba(0,245,255,.12),transparent 60%),linear-gradient(160deg,#05070f 0%,#0a0f24 55%,#070a18 100%);color:#e8ecff}
+.slide-neon .slide-inner::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background:linear-gradient(180deg,transparent,transparent 49%,rgba(0,245,255,.05) 50%,transparent 51%,transparent);background-size:100% 4px}
+.slide-neon .slide-inner>*{position:relative;z-index:1}
+.ag-head{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;flex-shrink:0}
+.ag-title{font-size:clamp(26px,2.9vw,36.4px);font-weight:800;color:var(--text);letter-spacing:.5px}
+.ag-title .hl{color:var(--brand)}
+.ag-sub{font-size:18.2px;color:var(--text2);margin-top:5px;line-height:1.6}
+.ag-flow{padding:12px 16px;border:1px solid var(--card-border);background:var(--card-bg);border-radius:10px}
+.af-title{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:2px;color:var(--brand);margin-bottom:8px}
+.af-box{margin-top:6px}
+.exec-flow{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:2px;padding:4px 2px}
+.exec-node{display:flex;flex-direction:column;align-items:center;gap:5px;flex:0 0 auto;opacity:.35;transition:opacity .25s,transform .25s}
+.exec-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:23.4px;color:var(--brand);
+  border:1px solid rgba(0,102,255,.3);background:rgba(0,102,255,.05)}
+.exec-label{font-size:18px;color:var(--text3);text-align:center;letter-spacing:.2px;white-space:nowrap}
+.exec-link{position:relative;top:19px;flex:1 1 auto;min-width:14px;height:2px;margin:0 4px;background:rgba(0,102,255,.3);overflow:hidden}
+.exec-pulse{position:absolute;top:-1px;left:0;width:14px;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#00F5FF);box-shadow:0 0 8px #00F5FF;opacity:.2}
+.agent-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex:1;min-height:0;margin-top:12px;padding-bottom:15px}
+.agent-card{position:relative;padding:13px 13px;cursor:pointer;text-align:left;color:inherit;
+  background:var(--card-bg);
+  border:1px solid var(--card-border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;gap:6px;
+  transition:transform .3s,border-color .3s,box-shadow .3s}
+.agent-card:hover{transform:translateY(-5px);border-color:var(--ac);box-shadow:0 0 28px color-mix(in srgb,var(--ac) 35%,transparent)}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ac);box-shadow:0 0 14px var(--ac)}
+.ac-glow{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none;background:radial-gradient(circle at 50% 0%,var(--ac),transparent 70%)}
+.agent-card:hover .ac-glow{opacity:.14}
+.ac-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.ac-ico{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:26px;color:var(--ac);
+  border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);background:color-mix(in srgb,var(--ac) 12%,transparent);text-shadow:0 0 12px var(--ac)}
+.ac-num{font-family:ui-monospace,Menlo,monospace;font-size:18px;color:var(--text3);letter-spacing:1px}
+.ac-name{font-size:19.5px;font-weight:800;color:var(--text);line-height:1.25}
+.ac-tag{font-size:18px;color:var(--ac);letter-spacing:.3px;font-weight:600}
+.ac-desc{font-size:18.2px;line-height:1.5;color:var(--text2);margin-top:1px}
+.ac-caps{display:flex;flex-direction:column;gap:5px;margin-top:auto;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--ac) 20%,transparent)}
+.ac-cap{font-size:18px;color:var(--text2);padding-left:11px;position:relative;line-height:1.4}
+.ac-cap::before{content:'';position:absolute;left:0;top:50%;width:5px;height:5px;border-radius:50%;background:var(--ac);transform:translateY(-50%);box-shadow:0 0 6px var(--ac)}
+.ac-more{font-size:18px;color:var(--brand);font-family:ui-monospace,Menlo,monospace;margin-top:5px;opacity:.9}
+.agent-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.agent-modal.open{display:flex}
+.agent-modal-backdrop{position:absolute;inset:0;background:rgba(3,5,14,.9);backdrop-filter:blur(12px)}
+.agent-modal-inner{position:relative;z-index:1;width:min(880px,94vw);max-height:86vh;overflow-y:auto;
+  background:linear-gradient(160deg,#0b1026,#070a18);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);
+  border-radius:14px;padding:26px 30px;color:#e8ecff;box-shadow:0 0 60px color-mix(in srgb,var(--ac) 30%,transparent)}
+.agent-modal-inner::-webkit-scrollbar{width:4px}
+.agent-modal-inner::-webkit-scrollbar-thumb{background:rgba(0,245,255,.3);border-radius:2px}
+.am-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.am-tag{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:2px;color:var(--ac);font-weight:700}
+.am-close{background:none;border:1px solid rgba(255,255,255,.2);color:#93a4cf;font-size:18px;padding:5px 14px;border-radius:16px;cursor:pointer;font-family:ui-monospace,Menlo,monospace;transition:all .25s}
+.am-close:hover{color:#FF3B6B;border-color:#FF3B6B}
+.am-title{font-size:28.6px;font-weight:800;color:#fff;margin-bottom:6px}
+.am-descline{font-size:18.2px;color:#93a4cf;margin-bottom:16px;line-height:1.6}
+.am-label{font-size:18px;letter-spacing:1.5px;color:#00F5FF;margin:14px 0 8px;font-family:ui-monospace,Menlo,monospace}
+.am-chips{display:flex;flex-wrap:wrap;gap:8px}
+.am-chip{padding:6px 12px;border-radius:6px;font-size:18px;color:#e8ecff;background:color-mix(in srgb,var(--ac) 16%,transparent);border:1px solid color-mix(in srgb,var(--ac) 45%,transparent)}
+.am-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:18px;color:#c9d6f8;font-family:ui-monospace,Menlo,monospace}
+.am-flow span{background:rgba(0,245,255,.1);border:1px solid rgba(0,245,255,.2);padding:4px 10px;border-radius:5px}
+.am-flow em{color:#00F5FF;font-style:normal}
+.ins-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(46%,1fr));gap:10px}
+.ins-item{display:flex;align-items:flex-start;gap:8px;font-size:18.2px;color:#e8ecff;line-height:1.6;padding:8px 12px;border-radius:8px;background:color-mix(in srgb,var(--ac) 10%,transparent);border:1px solid color-mix(in srgb,var(--ac) 24%,transparent)}
+.ins-item::before{content:'▸';color:#00B3FF;flex-shrink:0;font-size:18px;line-height:1.5}
+.cust-logo{cursor:pointer}
+
+/* ============ 霓虹 视频/跃迁 页 ============ */
+.vfx-body{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1;min-height:0;margin-top:12px}
+.vfx-card{position:relative;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;text-align:left;color:inherit;
+  border-radius:14px;border:1px solid var(--card-border);background:var(--card-bg);transition:all .3s}
+.vfx-card:hover{border-color:var(--ac);box-shadow:0 0 34px color-mix(in srgb,var(--ac) 34%,transparent);transform:translateY(-3px)}
+.vfx-video-wrap{position:relative;flex:1;min-height:0;overflow:hidden;background:#03060f}
+.vfx-preview{width:100%;height:100%;object-fit:cover;display:block}
+.vfx-scan{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent,transparent 49%,color-mix(in srgb,var(--ac) 14%,transparent) 50%,transparent 51%,transparent);background-size:100% 4px;opacity:.5;mix-blend-mode:screen}
+.vfx-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--ac) 18%,rgba(5,11,30,.7));border:1.5px solid var(--ac);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 50%,transparent);animation:vfxPulse 2.4s ease-in-out infinite;transition:transform .3s}
+.vfx-play svg{width:26px;height:26px;fill:var(--ac);margin-left:4px;filter:drop-shadow(0 0 6px var(--ac))}
+.vfx-card:hover .vfx-play{transform:translate(-50%,-50%) scale(1.12)}
+@keyframes vfxPulse{0%,100%{box-shadow:0 0 24px color-mix(in srgb,var(--ac) 50%,transparent)}50%{box-shadow:0 0 40px color-mix(in srgb,var(--ac) 75%,transparent)}}
+.vfx-corners span{position:absolute;width:18px;height:18px;border:2px solid var(--ac);pointer-events:none;opacity:.8}
+.vfx-corners span:nth-child(1){top:10px;left:10px;border-right:none;border-bottom:none}
+.vfx-corners span:nth-child(2){top:10px;right:10px;border-left:none;border-bottom:none}
+.vfx-corners span:nth-child(3){bottom:10px;left:10px;border-right:none;border-top:none}
+.vfx-corners span:nth-child(4){bottom:10px;right:10px;border-left:none;border-top:none}
+.vfx-info{padding:15px 20px;display:flex;flex-direction:column;gap:4px;background:var(--card-bg);border-top:1px solid var(--line)}
+.vfx-tag{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:2px;color:var(--ac);font-weight:700}
+.vfx-title{font-size:23.4px;font-weight:800;color:var(--text);line-height:1.2}
+.vfx-desc{font-size:18.2px;color:var(--text2);line-height:1.5}
+.vfx-cta{font-family:ui-monospace,Menlo,monospace;font-size:18px;color:var(--brand);margin-top:4px;opacity:.9;letter-spacing:.5px}
+.vfx-modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:4vh 4vw}
+.vfx-modal.open{display:flex}
+.vfx-modal-backdrop{position:absolute;inset:0;background:rgba(2,5,14,.9);backdrop-filter:blur(10px)}
+.vfx-modal-inner{position:relative;z-index:1;width:min(1100px,94vw);display:flex;flex-direction:column;gap:12px}
+.vfx-modal-video{width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(0,245,255,.4);box-shadow:0 0 60px rgba(0,245,255,.25);background:#000}
+.vfx-modal-video video{width:100%;height:100%;display:block}
+.vfx-modal-bar{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.vfx-modal-title{font-size:20.8px;font-weight:700;color:#fff}
+.vfx-modal-close{display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,Menlo,monospace;font-size:18px;color:#93a4cf;padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.2);background:rgba(18,30,66,.5);transition:all .25s;cursor:pointer}
+.vfx-modal-close:hover{color:#FF3B6B;border-color:#FF3B6B}
+
+.ev-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0}
+.ev-head-l{flex:1;min-width:0}
+.ev-status{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:2px;color:#0BBF8F;padding:3px 10px;border:1px solid rgba(11,191,143,.45);border-radius:3px;background:rgba(11,191,143,.08);margin-bottom:6px;animation:evBlink 1.6s ease-in-out infinite}
+@keyframes evBlink{0%,100%{opacity:1}50%{opacity:.5}}
+.ev-radar{width:84px;height:84px;flex-shrink:0;position:relative}
+.ev-radar-ring{position:absolute;border:1px solid rgba(0,245,255,.25);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ev-radar-ring.r1{width:100%;height:100%}.ev-radar-ring.r2{width:66%;height:66%}.ev-radar-ring.r3{width:33%;height:33%}
+.ev-radar-sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0deg,rgba(0,245,255,.35) 40deg,transparent 60deg);animation:evSweep 3s linear infinite}
+@keyframes evSweep{to{transform:rotate(360deg)}}
+.ev-radar-dot{position:absolute;width:5px;height:5px;border-radius:50%;background:#00F5FF;left:68%;top:32%;box-shadow:0 0 8px #00F5FF;animation:evDot 2.5s ease-in-out infinite}
+@keyframes evDot{0%,100%{opacity:0}40%,60%{opacity:1}}
+.ev-radar-label{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);font-family:ui-monospace,Menlo,monospace;font-size:10.4px;letter-spacing:2px;color:rgba(0,245,255,.5)}
+.ev-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex-shrink:0;margin-top:10px}
+.ev-kpi{position:relative;padding:10px 11px;display:flex;flex-direction:column;gap:2px;background:var(--card-bg);border:1px solid var(--card-border);border-top:2px solid var(--ac);overflow:hidden}
+.ev-kpi-corner{position:absolute;width:8px;height:8px;border:1.5px solid var(--ac);opacity:.6}
+.ev-kpi-corner.tl{top:4px;left:4px;border-right:none;border-bottom:none}
+.ev-kpi-corner.tr{top:4px;right:4px;border-left:none;border-bottom:none}
+.ev-kpi-corner.bl{bottom:4px;left:4px;border-right:none;border-top:none}
+.ev-kpi-corner.br{bottom:4px;right:4px;border-left:none;border-top:none}
+.ev-kpi-id{font-family:ui-monospace,Menlo,monospace;font-size:10.4px;letter-spacing:1.5px;color:var(--text3);opacity:.9}
+.ev-kpi-label{font-size:18.2px;font-weight:700;color:var(--text);letter-spacing:.5px}
+.ev-kpi-val{display:flex;align-items:center;gap:5px;margin:1px 0}
+.ev-before{font-family:ui-monospace,Menlo,monospace;font-size:18.2px;color:#FF3B6B;text-decoration:line-through;opacity:.75}
+.ev-arrow{font-size:11.7px;color:var(--text3)}
+.ev-after{font-weight:900;font-size:20.8px;color:var(--ac);text-shadow:0 0 10px color-mix(in srgb,var(--ac) 60%,transparent)}
+.ev-kpi-ref{font-size:18px;color:var(--text3);line-height:1.3;border-top:1px solid var(--line);padding-top:3px;margin-top:1px}
+.ev-body{display:grid;grid-template-columns:1.45fr 1fr;gap:12px;flex:1;min-height:0;margin-top:10px}
+.ev-chart,.ev-rads{position:relative;padding:12px 14px;display:flex;flex-direction:column;background:var(--card-bg);border:1px solid var(--card-border);overflow:hidden}
+.ev-chart-corner{position:absolute;width:14px;height:14px;border:2px solid var(--brand);opacity:.55}
+.ev-chart-corner.tl{top:6px;left:6px;border-right:none;border-bottom:none}
+.ev-chart-corner.tr{top:6px;right:6px;border-left:none;border-bottom:none}
+.ev-chart-corner.bl{bottom:6px;left:6px;border-right:none;border-top:none}
+.ev-chart-corner.br{bottom:6px;right:6px;border-left:none;border-top:none}
+.ev-chart-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-shrink:0}
+.ev-chip{font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:1.5px;padding:2px 8px;border-radius:3px;color:var(--brand);background:rgba(0,102,255,.07);border:1px solid rgba(0,102,255,.35)}
+.ev-chip.q{color:#B7791F;border-color:rgba(183,121,31,.45);background:rgba(255,200,87,.18)}
+.ev-chart-t{font-size:18.2px;color:var(--text);font-weight:600;flex:1;line-height:1.3}
+.ev-chart-alert{font-family:ui-monospace,Menlo,monospace;font-size:18px;color:#FF3B6B;letter-spacing:1px;animation:evBlink 1.4s ease-in-out infinite}
+.ev-chart-box{flex:1;min-height:0}
+.ev-rads-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:6px}
+.ev-gauge-panel{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:0}
+.ev-gauge-box{flex:1;min-height:108px;width:100%}
+.ev-gauge-note{font-family:ui-monospace,Menlo,monospace;font-size:18px;color:var(--ac);letter-spacing:.5px;flex-shrink:0}
+@media(max-width:1100px){.ev-kpis{grid-template-columns:repeat(3,1fr)}.ev-body{grid-template-columns:1fr}.ev-radar{display:none}}
+@media(max-width:1280px){.agent-grid{grid-template-columns:repeat(2,1fr);overflow-y:auto}.ag-head{grid-template-columns:1fr}.vfx-body{grid-template-columns:1fr}}
+
+/* ============ 科技创新规划 Roadmap ============ */
+.rp-base{padding:14px 20px;display:flex;flex-direction:column;gap:8px}
+.rp-base-tag{display:inline-block;align-self:flex-start;font-size:18px;letter-spacing:1.5px;color:var(--brand);font-weight:700;background:var(--brand-dim);padding:3px 12px;border-radius:12px}
+.rp-base-pos{font-size:18.2px;color:var(--text2);line-height:1.7}
+.rp-base-pos strong{color:var(--brand)}
+.rp-base-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.rp-base-card{padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.rp-bc-n{font-size:18px;color:var(--brand);font-weight:700;letter-spacing:1px}
+.rp-bc-t{font-size:18.2px;font-weight:700;color:var(--text);line-height:1.35}
+.rp-bc-d{font-size:18.2px;color:var(--text3);line-height:1.6}
+.rp-phases{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;min-height:0}
+.rp-phase{padding:14px 16px;display:flex;flex-direction:column;gap:8px;border-top:3px solid var(--rp-c)}
+.rp-ph-tag{display:inline-block;align-self:flex-start;font-size:18px;font-weight:700;color:var(--rp-c);padding:3px 12px;border-radius:12px;background:color-mix(in srgb,var(--rp-c) 12%,#fff);border:1px solid color-mix(in srgb,var(--rp-c) 35%,#fff)}
+.rp-ph-time{font-size:18px;color:var(--text3);font-weight:600;letter-spacing:1px}
+.rp-motto{font-size:18.2px;color:var(--text2);line-height:1.6;padding:8px 12px;background:color-mix(in srgb,var(--rp-c) 6%,transparent);border-radius:8px;margin-bottom:2px}
+.rp-items{list-style:none;padding:0;display:flex;flex-direction:column;gap:7px;flex:1}
+.rp-items li{font-size:18.2px;color:var(--text2);line-height:1.6;padding-left:16px;position:relative}
+.rp-items li::before{content:'';position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:2px;background:var(--rp-c);transform:rotate(45deg)}
+.rp-items li b{color:var(--brand);font-weight:700}
+.rp-items li em{color:var(--brand);font-style:normal;font-weight:700}
+.rp-base-sync{margin-top:auto;font-size:18px;color:var(--text3);line-height:1.6;padding-top:6px;border-top:1px dashed var(--line);background:var(--brand-light);border-radius:0 0 8px 8px;padding:7px 10px}
+.rp-base-sync .rp-cn{font-size:18px;font-weight:700;color:var(--brand);letter-spacing:1px}
+@media(max-width:1280px){.rp-phases{grid-template-columns:1fr;overflow-y:auto}.rp-base-grid{grid-template-columns:1fr 1fr}}
+
+/* ============ 携手共创 ============ */
+.coop-vision{text-align:center;padding:16px 24px;background:linear-gradient(135deg,rgba(0,102,255,0.07),rgba(0,102,255,0.02));border:1px solid var(--card-border);border-radius:12px}
+.coop-vision p{font-size:18.2px;color:var(--text2);line-height:1.85;margin:0}
+.coop-vision strong{color:var(--brand);font-weight:700}
+.coop-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.coop-card{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.coop-head{display:inline-flex;align-items:center;gap:8px;font-size:18.5px;font-weight:700;color:var(--brand);padding:3px 12px;border-radius:14px;background:color-mix(in srgb,var(--brand) 12%,#fff);border:1px solid color-mix(in srgb,var(--brand) 35%,#fff);align-self:flex-start;margin-bottom:8px}
+.coop-n{width:20px;height:20px;border-radius:50%;background:var(--brand);color:#ffffff;font-weight:800;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.coop-t{font-size:18.5px;font-weight:700;color:var(--brand)}
+.coop-d{font-size:18.2px;color:var(--text2);line-height:1.75}
+.value-band{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.value-item{padding:12px 14px;display:flex;flex-direction:column;gap:5px;text-align:center}
+.value-ic{font-size:26px}
+.value-t{font-size:18.2px;font-weight:700;color:var(--text)}
+.value-d{font-size:18px;color:var(--text3);line-height:1.6}
+@media(max-width:1280px){.coop-grid{grid-template-columns:1fr}.value-band{grid-template-columns:1fr 1fr}}
+
+/* ============ AI 应用客户案例集 ============ */
+.ai-case-page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-shrink:0}
+.ai-case-page-head .content-title{margin-bottom:0}
+.ai-case-subtitle{font-size:17.3px;color:var(--text2);line-height:1.55;margin-top:1px}
+.ai-case-total{min-width:120px;display:flex;align-items:baseline;justify-content:flex-end;gap:7px;padding-top:8px;color:var(--text3);font-size:15px}
+.ai-case-total strong{font-size:34px;line-height:1;color:var(--brand);font-weight:900;font-feature-settings:"tnum"}
+.ai-case-tabs{gap:6px;margin-bottom:0}
+.ai-case-tabs .ai-case-tab{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:8px;font-size:15.5px;font-weight:650;letter-spacing:0}
+.ai-tab-num{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 5px;border-radius:5px;background:var(--brand-dim);color:var(--brand);font-size:12px;font-weight:900;font-feature-settings:"tnum"}
+.ai-case-tab.active .ai-tab-num{background:rgba(255,255,255,.18);color:#fff}
+.ai-case-sheet{gap:11px;min-height:0}
+.ai-case-layout{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(420px,.72fr);gap:14px;flex:1;min-height:0}
+.ai-case-media{display:grid;grid-template-rows:minmax(0,1fr) auto 118px;gap:8px;min-height:0;margin:0}
+.ai-case-main-panel{position:relative;width:100%;min-height:0;border:1px solid #cddff4;border-radius:12px;background:linear-gradient(145deg,#edf5ff,#fff);box-shadow:var(--shadow);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:8px;cursor:zoom-in}
+.ai-case-main-img{width:100%;height:100%;object-fit:contain;display:block;border-radius:7px}
+.ai-case-image-caption{padding:6px 10px;border:1px solid #d4e4f6;border-radius:7px;background:rgba(255,255,255,.78);font-size:13.5px;line-height:1.4;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ai-case-thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;min-height:0}
+.ai-case-thumb{position:relative;min-width:0;min-height:0;padding:3px;border:2px solid rgba(0,102,255,.16);border-radius:9px;background:#fff;overflow:hidden;cursor:pointer;text-align:left;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.ai-case-thumb:hover,.ai-case-thumb.active{border-color:var(--brand);box-shadow:0 4px 14px rgba(0,102,255,.16)}
+.ai-case-thumb img{width:100%;height:100%;object-fit:contain;display:block;background:#f4f8fc;border-radius:5px;opacity:.92}
+.ai-case-thumb span{display:block;padding:3px 5px 0;color:var(--text2);font-size:11.8px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.ai-case-detail{display:flex;flex-direction:column;gap:9px;min-height:0}
+.ai-case-hero{padding:14px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ai-ac) 28%,#d9e9fb);border-left:4px solid var(--ai-ac);background:linear-gradient(110deg,color-mix(in srgb,var(--ai-ac) 8%,#fff),rgba(255,255,255,.9));box-shadow:var(--shadow);flex-shrink:0}
+.ai-case-kicker{font-size:13px;font-weight:800;letter-spacing:.6px;color:var(--ai-ac);margin-bottom:3px}
+.ai-case-hero h3{font-size:23px;font-weight:900;line-height:1.28;color:var(--text);margin-bottom:4px}
+.ai-case-hero p{font-size:16.5px;line-height:1.55;color:var(--text2)}
+.ai-case-impact{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.ai-case-impact span{font-size:14px;font-weight:800;color:var(--ai-ac);padding:4px 8px;border-radius:5px;background:color-mix(in srgb,var(--ai-ac) 9%,#fff);border:1px solid color-mix(in srgb,var(--ai-ac) 24%,#fff)}
+.ai-case-points{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;flex:1;min-height:0}
+.ai-case-point{position:relative;padding:12px 14px;border:1px solid var(--card-border);border-radius:10px;background:rgba(255,255,255,.9);box-shadow:var(--shadow);overflow:auto;display:flex;flex-direction:column;justify-content:center}
+.ai-case-point::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--col-ac);border-radius:10px 0 0 10px}
+.ai-case-point.problem{--col-ac:#FF8A3D}
+.ai-case-point.approach{--col-ac:#0066FF}
+.ai-case-point.result{--col-ac:#16A085}
+.ai-case-col-tag{font-size:13px;font-weight:900;letter-spacing:1px;color:var(--col-ac);margin-bottom:5px}
+.ai-case-point p{font-size:16.4px;line-height:1.62;color:var(--text2)}
+.ai-case-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 11px;border:1px dashed color-mix(in srgb,var(--ai-ac) 36%,#d8e7f7);border-radius:8px;background:rgba(255,255,255,.72);flex-shrink:0}
+.ai-flow-label{font-size:11.5px;font-weight:900;letter-spacing:1.2px;color:var(--text3);margin-right:3px}
+.ai-case-flow>span:not(.ai-flow-label){font-size:14.5px;font-weight:800;color:var(--text);padding:3px 8px;border-radius:5px;background:color-mix(in srgb,var(--ai-ac) 7%,#fff)}
+.ai-case-flow em{font-style:normal;color:var(--ai-ac);font-size:16px}
+@media(max-width:1280px){
+ .ai-case-page-head{align-items:center}.ai-case-total{display:none}.ai-case-tabs .ai-case-tab{font-size:14px}
+ .ai-case-layout{grid-template-columns:1fr;overflow-y:auto}.ai-case-media{min-height:520px}.ai-case-detail{min-height:640px}
+}
+
+
+.ai-image-lightbox{position:fixed;inset:0;z-index:10020;display:none;align-items:center;justify-content:center;padding:54px 28px 28px;background:rgba(3,8,20,.94);backdrop-filter:blur(10px)}
+.ai-image-lightbox.open{display:flex}
+.ai-image-lightbox-figure{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:0}
+.ai-image-lightbox-img{display:block;width:100%;height:calc(100% - 42px);object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 22px 70px rgba(0,0,0,.5)}
+.ai-image-lightbox-caption{font-size:16px;line-height:1.45;color:#eaf2ff;text-align:center;max-width:92vw}
+.ai-image-lightbox-close{position:absolute;top:14px;right:20px;z-index:1;padding:7px 15px;border-radius:18px;border:1px solid rgba(255,255,255,.3);background:rgba(14,25,48,.82);color:#fff;font-size:16px;cursor:pointer}
+.ai-image-lightbox-close:hover{border-color:#7db3ff;color:#a9ceff}
+
+.ai-case-gallery-placeholder{display:flex;align-items:center;justify-content:center;gap:12px;min-height:0;border:1px dashed #bcd4ef;border-radius:9px;background:linear-gradient(120deg,rgba(0,102,255,.06),rgba(124,77,255,.035));color:var(--text2);padding:0 18px}
+.ai-case-gallery-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:var(--brand);background:#fff;border:1px solid #d5e5f7;font-size:20px;flex-shrink:0}
+.ai-case-gallery-placeholder div{display:flex;flex-direction:column;gap:2px}
+.ai-case-gallery-placeholder strong{font-size:14.5px;color:var(--text)}
+.ai-case-gallery-placeholder small{font-size:12.5px;color:var(--text3)}
+/* 行业 Sheet 页签 */
+.sheet-tabs{display:flex;gap:10px;margin-bottom:2px;flex-shrink:0;flex-wrap:wrap}
+.sheet-tab{padding:7px 20px;border-radius:22px;font-size:18px;font-weight:700;cursor:pointer;color:var(--text2);background:var(--card-bg);border:1px solid var(--card-border);transition:all .25s;letter-spacing:.3px}
+.sheet-tab:hover{color:var(--brand);border-color:var(--brand)}
+.sheet-tab.active{color:#fff;background:var(--brand);border-color:var(--brand);box-shadow:0 4px 16px color-mix(in srgb,var(--brand) 32%,transparent)}
+.sheet{display:none}
+.sheet.active{display:flex;flex-direction:column;flex:1;min-height:0;gap:12px}
+.slide-toc .slide-inner{overflow-y:auto;justify-content:flex-start;align-items:center;padding:70px 40px 40px}
+.toc-container{max-width:1280px;width:100%;margin:0 auto}
+.toc-header{margin-bottom:14px}
+.toc-header h2{font-size:clamp(27.3px,2.5vw,31.2px)}
+.toc-parts{display:flex;flex-direction:column;gap:14px}
+.toc-part{--ac:#0066FF;padding:12px 16px 14px;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.46));border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow)}
+.toc-part.p1{--ac:#0066FF}
+.toc-part.p2{--ac:#7C4DFF}
+.toc-part.p3{--ac:#0BBF8F}
+.part-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.part-badge{flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:800;letter-spacing:1px;color:#fff;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#fff));padding:6px 12px;border-radius:7px;box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 30%,transparent)}
+.part-titles{flex-shrink:0}
+.part-title{font-size:20.8px;font-weight:800;color:var(--text);line-height:1.2}
+.part-sub{font-size:18.2px;color:var(--text3);line-height:1.4;margin-top:2px}
+.part-line{flex:1;height:1px;background:linear-gradient(90deg,var(--ac),transparent);opacity:.45}
+.part-count{flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:18px;letter-spacing:1px;color:var(--text3)}
+.toc-grid{display:grid;gap:10px}
+.toc-grid.g3{grid-template-columns:repeat(3,1fr)}
+.toc-grid.g4{grid-template-columns:repeat(4,1fr)}
+.toc-grid.g5{grid-template-columns:repeat(5,1fr)}
+.toc-grid.g2{grid-template-columns:repeat(2,1fr)}
+.toc-grid.g7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.toc-grid.g7 .toc-card{padding:9px 10px}
+.toc-grid.g7 .toc-card-num{font-size:21px}
+.toc-grid.g7 .toc-card-title{font-size:16px;line-height:1.28}
+.toc-grid.g7 .toc-card-desc{font-size:11.8px;line-height:1.35}
+.toc-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:10px;padding:10px 12px;cursor:pointer;transition:all .3s;position:relative;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;height:112px;overflow:hidden;box-sizing:border-box}
+.toc-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:var(--ac);opacity:0;transition:opacity .3s}
+.toc-card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 8px 26px color-mix(in srgb,var(--ac) 16%,transparent)}
+.toc-card:hover::before{opacity:1}
+.toc-card-num{font-size:24.7px;font-weight:900;line-height:1;color:color-mix(in srgb,var(--ac) 15%,transparent);font-family:Georgia,'Times New Roman',serif}
+.toc-card-title{font-size:18.5px;font-weight:700;color:var(--text);line-height:1.3;margin-top:3px}
+.toc-card-desc{font-size:13px;color:var(--text2);line-height:1.4}
+.toc-card-arrow{position:absolute;bottom:9px;right:11px;font-size:18.2px;color:var(--ac);opacity:0;transition:all .3s}
+.toc-card:hover .toc-card-arrow{opacity:1;transform:translateX(4px)}
+@media(max-width:1400px){.toc-grid.g5{grid-template-columns:repeat(3,1fr)}.toc-grid.g2{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.toc-grid.g4,.toc-grid.g5,.toc-grid.g2{grid-template-columns:1fr 1fr}.toc-grid.g7{grid-template-columns:repeat(2,1fr)}}
+@media(max-height:850px){.slide-toc .slide-inner{padding:54px 28px 30px}.toc-header{margin-bottom:5px}.toc-parts{gap:6px}.toc-part{padding:6px 10px 7px}.part-head{margin-bottom:4px}.part-badge{padding:4px 9px;font-size:15px}.part-title{font-size:18px}.part-sub{font-size:15.5px}.part-count{font-size:15px}.toc-card{height:84px;padding:6px 9px}.toc-card-num{font-size:18px}.toc-card-title{font-size:15px;margin-top:1px}.toc-card-desc{font-size:10.8px}.toc-grid.g7 .toc-card-title{font-size:13.8px}.toc-grid.g7 .toc-card-desc{font-size:10.2px}.toc-grid.g7 .toc-card-num{font-size:16px}}
+.map-wrap{height:560px;margin-bottom:16px}
+.toc-part.p4{--ac:#FF9F1C}
+.case-quote{background:linear-gradient(135deg,var(--brand-dim),rgba(0,102,255,.05));border-left:4px solid var(--brand);border-radius:10px;padding:14px 18px;font-size:18.2px;color:var(--text2);line-height:1.8;margin-top:10px}
+.case-quote strong{color:var(--text)}
+.case-quote ul{list-style:none;margin:0;padding:0}
+.case-quote li{font-size:18.2px;color:var(--text2);line-height:1.8;padding-left:18px;position:relative}
+.case-quote li::before{content:'▸';position:absolute;left:2px;color:var(--brand)}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+.case-grid-3{grid-template-columns:repeat(3,1fr)}
+.case-block{background:#fff;border:1px solid var(--card-border);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.case-block h4{font-size:18.5px;font-weight:700;color:var(--brand);margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.case-block h4::before{content:'';width:4px;height:16px;background:var(--brand);border-radius:2px}
+.case-block ul,.case-list{list-style:none;margin:0;padding:0}
+.case-block li,.case-list li{font-size:18.2px;color:var(--text2);line-height:1.75;padding:4px 0 4px 18px;position:relative}
+.case-block li::before,.case-list li::before{content:'▸';position:absolute;left:2px;color:var(--brand)}
+.case-block li strong,.case-list li strong{color:var(--text)}
+.case-full{grid-column:1 / -1}
+.case-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.case-stat-item{background:#fff;border:1px solid var(--card-border);border-radius:12px;padding:14px 16px;text-align:center;box-shadow:var(--shadow)}
+.case-stat-num{font-size:22px;font-weight:900;color:var(--brand);line-height:1.2}
+.case-stat-lb{font-size:18px;color:var(--text3);margin-top:6px;line-height:1.5}
+.case-honor{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.case-honor span{background:var(--brand-dim);color:var(--brand);border:1px solid rgba(0,102,255,.2);padding:6px 14px;border-radius:20px;font-size:18px;font-weight:600}
+@media(max-width:1100px){.case-grid,.case-grid-3{grid-template-columns:1fr}.case-stat{grid-template-columns:repeat(2,1fr)}}
+
+/* 客户总览照片墙 */
+.cust-title{cursor:pointer}
+.cust-title .cust-view{font-size:16px;font-weight:600;color:#fff;background:var(--brand);padding:3px 12px;border-radius:14px;margin-left:12px;vertical-align:middle;box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 30%,transparent)}
+.cust-sub{font-size:18px;color:var(--text2);margin:0 0 4px}
+.cust-wall-title{font-size:18.5px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px;margin:10px 0 8px}
+.cust-wall-title::before{content:'';width:4px;height:18px;background:var(--brand);border-radius:2px}
+.cust-wall-title em{font-style:normal;font-size:18px;font-weight:600;color:var(--brand);background:var(--brand-dim);padding:1px 10px;border-radius:12px}
+.cust-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px;padding:14px 10px 8px;margin:-14px 0}
+/* 旗舰悬浮选中动画 */
+.cust-logo{height:74px;background:#fff;border:1px solid var(--card-border);border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);box-sizing:border-box;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease,background .28s ease;position:relative}
+.cust-logo img{max-width:100%;max-height:100%;object-fit:contain;display:block;transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease}
+.cust-logo:hover{transform:scale(1.14) translateY(-3px);border-color:var(--brand);background:linear-gradient(180deg,#fff,#f4f9ff);box-shadow:0 14px 30px color-mix(in srgb,var(--brand) 26%,transparent);z-index:6}
+.cust-logo:hover img{transform:scale(1.05);filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--brand) 30%,transparent))}
+.cust-logo::after{content:'';position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 2px var(--brand);opacity:0;transition:opacity .28s ease;pointer-events:none}
+.cust-logo:hover::after{opacity:1}
+@media(max-width:1100px){.cust-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+</head>
+<body><style>
+.slide.active .glass-card,.slide.active .chart-card{animation:none!important;opacity:1!important;transform:none!important}.hx-slide.active,.hx-end.active{animation:none!important;opacity:1!important;transform:none!important}
+.topbar .hx-brand{display:flex;align-items:center;gap:12px;margin-left:10px}.hx-brand img:first-child{height:26px;width:174px;object-fit:contain;background:rgb(216,13,24);border-radius:6px;padding:5px}.hx-brand i{width:1px;height:24px;background:var(--card-border)}.hx-brand img:last-child{height:27px;width:132px;object-fit:contain}.topbar-logo{display:none!important}.topbar-center{max-width:58%}.ftr-l{max-width:75%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx-slide .slide-inner{padding:56px 42px 26px!important}.hx-content{overflow:hidden;gap:7px!important;padding-bottom:2px!important}.hx-kicker{font-size:12px;font-weight:800;letter-spacing:1px;color:var(--brand)}.hx-content .content-title{font-size:clamp(25px,1.65vw,32px);margin:0;line-height:1.18;flex-shrink:0}.hx-lead{font-size:15px;color:var(--text2);margin:0 0 7px;line-height:1.45;flex-shrink:0}.hx-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
+.hx-cols{display:grid;gap:13px;min-height:0;flex:1}.hx-cols.two{grid-template-columns:1fr 1fr}.hx-cols.three{grid-template-columns:repeat(3,1fr)}.hx-cols.four{grid-template-columns:repeat(4,1fr)}.hx-cols.wide-left{grid-template-columns:.95fr 1.05fr}.hx-card{padding:15px 17px;min-height:0;overflow:auto}.hx-card h3{font-size:17px;margin:0 0 9px}.hx-card ul{margin:0;padding-left:18px}.hx-card li,.hx-mini span{font-size:13.5px;line-height:1.52;color:var(--text2);margin:5px 0}.hx-card p{font-size:13.5px;line-height:1.55;color:var(--text2);margin:7px 0}.hx-card small{font-size:11px;color:var(--text3)}.hx-mini{padding:14px;overflow:auto}.hx-mini b{display:block;font-size:15px;color:var(--brand);margin-bottom:6px}.hx-mini span{display:block}
+.hx-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.hx-kpi{padding:11px 13px;min-height:78px}.hx-kpi b{display:block;font-size:24px;color:var(--brand)}.hx-kpi span{display:block;font-size:13px;font-weight:700}.hx-kpi small{display:block;font-size:10px;color:var(--text3)}
+.hx-callout,.hx-case{padding:10px 13px;border-left:3px solid var(--brand);border-radius:8px;background:rgba(0,102,255,.06);color:var(--text2);font-size:12.5px;line-height:1.45}.hx-callout{display:flex;gap:10px;align-items:center}.hx-callout b,.hx-case b{color:var(--brand)}.hx-callout b{flex:none}.hx-case{margin:7px 0}.hx-case b{display:block;margin-bottom:3px}.hx-callout.green,.hx-case.green{border-color:#0bbf8f;background:rgba(11,191,143,.07)}.hx-callout.amber{border-color:#ff9f1c;background:rgba(255,159,28,.08)}.hx-tags,.pills{display:flex;gap:7px;flex-wrap:wrap}.hx-tags span{background:var(--brand-dim);border:1px solid rgba(0,102,255,.18);border-radius:16px;padding:5px 10px;font-size:12px;font-weight:700;color:#245a9c}
+.hx-flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.hx-flow span{background:rgba(0,102,255,.07);border:1px solid rgba(0,102,255,.14);border-radius:6px;padding:7px 10px;font-size:12px;font-weight:700;color:#285487}.hx-flow i{font-style:normal;color:var(--brand)}.hx-flow.large{justify-content:center;padding:8px}.hx-flow.large span{padding:11px 15px;font-size:14px}
+.hx-agenda{display:grid;grid-template-columns:1fr 1fr;gap:11px}.hx-agenda-card{height:82px;display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer;text-align:left;color:var(--text)}.hx-agenda-card:last-child{grid-column:1/-1}.hx-agenda-card b{font-size:27px;color:#92b9ee}.hx-agenda-card strong{display:block;font-size:17px}.hx-agenda-card span{font-size:11px;color:var(--text3)}.slide-toc .content-wrapper{overflow:hidden}.hx-stake{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.hx-stake>*{padding:8px;border-radius:7px;text-align:center;font-size:11px}.hx-stake b{grid-column:1/-1;background:var(--brand);color:#fff}.hx-stake span{background:var(--brand-light);border:1px solid var(--card-border)}.hx-stake small{grid-column:1/-1;color:var(--text2)}
+.hx-chain,.hx-version{display:grid;grid-template-columns:repeat(4,auto 1fr);gap:8px;align-items:center;padding:10px 13px;border:1px solid var(--card-border);border-radius:10px;background:rgba(255,255,255,.72)}.hx-chain b,.hx-version b{font-size:12px;color:var(--brand)}.hx-chain span,.hx-version span{font-size:11px;color:var(--text2)}
+.hx-tabs{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}.hx-tabbar{flex-wrap:wrap;gap:6px;margin:0!important}.hx-tabbar .sheet-tab{font-size:12.5px!important;padding:6px 12px!important}.hx-panes{position:relative;flex:1;min-height:0}.hx-pane{display:none;height:100%;min-height:0;flex-direction:column;gap:10px}.hx-pane.active{display:flex}.hx-pane>.hx-cols,.hx-pane>.hx-org{flex:1;min-height:0}.hx-pane>.table-wrap{flex:1}
+.hx-modules{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hx-modules span{background:var(--brand-light);border:1px solid var(--card-border);border-radius:6px;padding:8px;text-align:center;font-size:11px;font-weight:700}.hx-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.hx-strip b{background:#17477f;color:#fff;border-radius:6px;padding:8px;text-align:center;font-size:11px}.hx-nodes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}.hx-nodes span{background:var(--brand-light);border:1px solid var(--card-border);border-radius:7px;padding:9px;font-size:12px;font-weight:700}.hx-nodes span.wide{grid-column:1/-1}.hx-nodes small{display:block;font-size:9px;color:var(--text3);font-weight:400}
+.hx-focus{height:100%;display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;padding:25px}.hx-big{font-size:74px;font-weight:900;color:#cfe2ff}.hx-focus h3{font-size:24px}.hx-focus p{font-size:16px;line-height:1.65}.hx-priority{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hx-priority section{display:flex;gap:8px;padding:10px 13px;border-radius:9px;background:#17477f;color:#d8ebff;font-size:11px}.hx-priority section:last-child{background:#edf4fc;color:#415972}
+.table-wrap{overflow:auto;border:1px solid var(--card-border);border-radius:10px;background:rgba(255,255,255,.84)}table{width:100%;border-collapse:collapse;font-size:11px;line-height:1.35}th{background:#17477f;color:#fff;text-align:left;padding:7px 9px;position:sticky;top:0}td{padding:6px 9px;border-bottom:1px solid #e4ecf7;vertical-align:top}.req table{font-size:10px}.req td{padding:6px 7px}.req th{padding:7px}
+.hx-roles{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hx-roles span{background:var(--brand-light);border-radius:7px;padding:9px;font-size:11px}.hx-roles b{display:block;color:var(--brand)}.hx-states,.hx-package{display:grid;grid-template-columns:1fr 1fr;gap:7px}.hx-states b,.hx-package span{padding:10px;border-radius:7px;text-align:center;background:var(--brand-light);color:#23578f;font-size:12px}.hx-package span{background:rgba(11,191,143,.08);color:#137863}.hx-release{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:9px;background:#17477f;color:#d9eaff;font-size:11px}.hx-release span{background:rgba(255,255,255,.09);border-radius:5px;padding:5px 8px}
+.hx-gates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hx-gates>div{padding:10px}.hx-gates b{font-size:22px;color:#8bb5e8}.hx-gates span{display:block;font-size:11px}.hx-levels{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.hx-levels span{background:var(--brand-light);border-radius:12px;padding:5px 10px;font-size:11px}.hx-levels b{margin-left:auto;color:var(--brand);font-size:11px}.hx-arch{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.hx-arch span{background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;text-align:center;padding:12px;font-size:12px;font-weight:700}.hx-arch b{grid-column:1/-1;background:#17477f;color:#fff;padding:10px;border-radius:8px;text-align:center;font-size:12px}
+.hx-gantt{height:205px;padding:8px}.hx-chart{width:100%;height:100%;min-height:150px}.chart-card{display:flex;flex-direction:column}.chart-card .hx-chart{flex:1}.hx-org{display:grid;grid-template-columns:180px 1fr;gap:11px}.hx-count{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}.hx-count b{font-size:60px;color:var(--brand);line-height:1}.hx-reqnote{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.hx-reqnote div{padding:10px;background:#17477f;border-radius:8px;color:#dcecff}.hx-reqnote b,.hx-reqnote span{display:block;font-size:10px;line-height:1.38}.hx-reqnote b{color:#80dcff;font-size:11px}
+.cover-tagline .hx-cover-chip{display:inline-block!important;line-height:1.3!important;color:var(--brand);background:var(--brand-dim);border:1px solid rgba(0,102,255,.2);border-radius:18px;padding:5px 15px;font-weight:700;font-size:13px}.hx-cover{max-width:1120px!important}.hx-cover .cover-title{font-size:42px}.hx-cover-foot{display:flex;justify-content:space-between;margin-top:24px;padding-top:13px;border-top:1px solid var(--line);color:var(--text2);font-size:13px}.hx-cover-foot b{color:var(--brand)}.hx-end{max-width:1180px!important;padding:36px 46px!important}.hx-end-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.hx-end-grid div{padding:14px;border:1px solid var(--card-border);border-radius:9px;background:var(--brand-light);text-align:left}.hx-end-grid b,.hx-end-grid span{display:block}.hx-end-grid b{color:var(--brand)}.hx-end-grid span{font-size:13px;color:var(--text2)}.hx-end-rule{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.hx-end-rule span{background:#17477f;color:#dcecff;border-radius:7px;padding:10px;font-size:11px}.end-contact{margin-top:16px;color:var(--text3)}
+
+.hx-card h3{font-size:20px!important;margin-bottom:12px!important}.hx-card li,.hx-card p,.hx-mini span{font-size:16px!important;line-height:1.56!important}.hx-mini b{font-size:18px!important}.hx-kpi b{font-size:32px!important}.hx-kpi span{font-size:15px!important}.hx-kpi small{font-size:11px!important}.hx-tabbar .sheet-tab{font-size:14px!important;padding:8px 15px!important}.hx-flow span{font-size:14px!important;padding:10px 13px!important}.hx-dashboard-row{height:600px}.hx-dashboard-row .hx-chart{height:390px}.hx-modules span{font-size:13px!important;padding:12px 8px!important}.hx-nodes span{font-size:14px!important;padding:12px!important}.table-wrap{font-size:13px!important}.table-wrap table{font-size:13px!important}.table-wrap th{padding:10px!important}.table-wrap td{padding:9px 10px!important}.req table{font-size:12px!important}.req td{padding:9px 8px!important}.hx-gates span{font-size:14px!important}.hx-levels b{font-size:13px!important}.hx-callout,.hx-case{font-size:15px!important;padding:13px 15px!important}.hx-reqnote b{font-size:13px!important}.hx-reqnote span{font-size:12px!important}
+.hx-problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}.hx-problem{padding:16px 18px;position:relative}.hx-problem .hx-big{position:absolute;right:14px;top:4px;font-size:55px;color:#dce9ff}.hx-problem h3{position:relative;font-size:20px!important}.hx-problem p{font-size:15px!important;line-height:1.55!important}.hx-ai4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;height:100%}.hx-ai4 .hx-card{padding:15px}.hx-ai4 .hx-card p{font-size:14px!important;line-height:1.52!important}.hx-card h3{font-size:22px!important}.hx-card li,.hx-card p{font-size:18px!important;line-height:1.62!important}.hx-card .hx-case{font-size:16px!important;line-height:1.5!important}.hx-mini span{font-size:17px!important;line-height:1.55!important}.hx-card h3{font-size:25px!important}.hx-card li,.hx-card p{font-size:20px!important;line-height:1.62!important}.hx-card .hx-case{font-size:18px!important}.hx-problem p{font-size:20px!important}.hx-ai4 .hx-card p{font-size:19px!important}.hx-ai4 .hx-card h3{font-size:24px!important}.hx-card h3{font-size:30px!important;margin-bottom:15px!important}.hx-card li,.hx-card p{font-size:24px!important;line-height:1.72!important;margin:11px 0!important}.hx-card .hx-case{font-size:21px!important;line-height:1.58!important;padding:15px 17px!important}.hx-mini b{font-size:25px!important}.hx-mini span{font-size:22px!important;line-height:1.64!important}.hx-callout{font-size:20px!important}.hx-lead{font-size:19px!important}.hx-content .content-title{font-size:36px!important}.hx-kicker{font-size:15px!important}.hx-tabbar .sheet-tab{font-size:16px!important;padding:9px 16px!important}.hx-card .pills span,.pills span{font-size:17px!important}.hx-flow span{font-size:18px!important;padding:12px 15px!important}.hx-problem p,.hx-problem .hx-case{font-size:22px!important}.hx-problem h3{font-size:28px!important}.hx-ai4 .hx-card h3{font-size:27px!important}.hx-ai4 .hx-card p{font-size:22px!important;line-height:1.68!important}.hx-ai4 .hx-case{font-size:20px!important}.hx-body>.hx-cols,.hx-pane>.hx-cols,.hx-pane>.hx-org,.hx-pane>.hx-ai4{height:100%;align-items:center;align-content:center}.hx-body>.hx-cols>.hx-card,.hx-pane>.hx-cols>.hx-card,.hx-pane>.hx-cols>.hx-mini,.hx-ai4>.hx-card{height:fit-content!important;max-height:100%;align-self:center}.hx-pane>.table-wrap{height:fit-content!important;max-height:100%;align-self:center}
+/* Unified type hierarchy for all 27 pages */
+.hx-slide .slide-inner{padding-bottom:52px!important}.hx-content .content-title{font-size:36px!important}.hx-lead{font-size:19px!important}.hx-card h3,.hx-mini b{font-size:25px!important}.hx-card li,.hx-card p,.hx-mini span{font-size:20px!important;line-height:1.62!important}.hx-case,.hx-callout{font-size:17px!important;line-height:1.5!important}.hx-tabbar .sheet-tab{font-size:16px!important}.hx-kpi b{font-size:32px!important}.hx-kpi span{font-size:15px!important}.hx-kpi small{font-size:12px!important}.hx-problem p,.hx-ai4 .hx-card p{font-size:20px!important}.hx-problem h3,.hx-ai4 .hx-card h3{font-size:25px!important}.hx-problem .hx-case,.hx-ai4 .hx-case{font-size:17px!important}
+#slide16 .hx-pane.active[data-hxpane="0"] .hx-arch{height:320px;grid-template-rows:1fr 1fr;align-items:stretch;gap:12px}#slide16 .hx-pane.active[data-hxpane="0"] .hx-arch span{display:flex;align-items:center;justify-content:center;font-size:22px!important}#slide16 .hx-pane.active[data-hxpane="0"] .hx-arch b{display:flex;align-items:center;justify-content:center;font-size:21px!important}#slide16 .hx-pane.active[data-hxpane="0"]>.hx-cols{height:310px!important;align-items:stretch}#slide16 .hx-pane.active[data-hxpane="0"]>.hx-cols>.hx-card{height:100%!important}
+
+/* Fill the complete content area and distribute content vertically. */
+.hx-body>.hx-cols,.hx-pane>.hx-cols,.hx-pane>.hx-org,.hx-pane>.hx-ai4,.hx-problem-grid{height:100%!important;align-items:stretch!important;align-content:stretch!important}.hx-body>.hx-cols>.hx-card,.hx-pane>.hx-cols>.hx-card,.hx-pane>.hx-cols>.hx-mini,.hx-ai4>.hx-card,.hx-problem-grid>.hx-problem{height:100%!important;max-height:none!important;display:flex!important;flex-direction:column;justify-content:center;gap:28px;padding:26px 30px!important}.hx-pane>.table-wrap{height:100%!important;max-height:none!important}.hx-pane>.table-wrap table{height:100%}.hx-pane>.table-wrap td,.hx-pane>.table-wrap th{vertical-align:middle!important}.hx-dashboard-row{height:100%!important}.hx-dashboard-row .hx-card{height:100%!important}.hx-dashboard-row .hx-chart{height:auto!important;min-height:260px;flex:1}.hx-card>.hx-chart+.pills,.hx-card>.hx-chart+ul{margin-top:12px}#slide16 .hx-pane.active[data-hxpane="0"] .hx-arch{height:46%!important}#slide16 .hx-pane.active[data-hxpane="0"]>.hx-cols{height:48%!important}#slide16 .hx-pane.active[data-hxpane="0"]>.hx-cols>.hx-card{height:100%!important}
+
+.hx-pane>.table-wrap{width:100%!important;max-width:none!important;align-self:stretch!important}.hx-pane>.table-wrap table{width:100%!important}#slide20 .hx-gantt{height:165px!important}#slide20 .hx-slide .slide-inner{padding-bottom:72px!important}#slide20 .hx-tabbar{margin-bottom:2px!important}#slide20 .hx-pane>.hx-flow{margin-top:6px;flex-shrink:0}.hx-slide .slide-inner{padding-bottom:68px!important}
+#deck,.slide.active,.slide.active .slide-wrapper,.slide.active .slide-inner,.slide.active .content-wrapper,.slide.active .hx-tabs,.slide.active .sheet-tab,.slide.active [data-goto]{pointer-events:auto!important}.slide.active .sheet-tab{position:relative;z-index:5}#deck{pointer-events:none!important}.slide.active,.slide.active *{pointer-events:auto!important}@media(max-width:1500px){.hx-slide .slide-inner{padding:46px 30px 24px!important}.hx-card{padding:11px 12px}.hx-content .content-title{font-size:25px}.hx-card li,.hx-card p,.hx-mini span{font-size:12px}.hx-tabbar .sheet-tab{font-size:11px!important;padding:5px 8px!important}}
+.hx-body>.hx-cols,.hx-pane>.hx-cols,.hx-pane>.hx-org,.hx-pane>.hx-ai4,.hx-problem-grid{height:auto!important;flex:1 1 0!important;min-height:0!important}.hx-pane>.table-wrap{height:auto!important;flex:1 1 0!important;min-height:0!important}.hx-pane>.hx-flow{flex:0 0 auto!important;margin:0!important}.hx-pane>.hx-cols~.hx-flow,.hx-pane>.hx-flow~.hx-cols{position:relative}.hx-pane{overflow:hidden}
+
+img[src*="huaxia.png"]{background-color:rgb(216,13,24)}
+</style></head><div id="bg-canvas"><div class="bg-shape bg-shape-1"></div><div class="bg-shape bg-shape-2"></div><div class="bg-shape bg-shape-3"></div></div><div id="deck"><section class="slide slide-cover active" id="slide1" data-title="封面" data-section="2027 年度" data-chart=""><div class="slide-wrapper"><div class="slide-inner">
+<div class="cover-content glass-card hx-cover"><div class="cover-tagline"><span class="hx-cover-chip">2027 年度项目汇报</span></div><h1 class="cover-title">融资租赁核心业务系统<br>开发与运维承接方案</h1><div class="cover-divider"></div><div class="cover-subtitle">面向华夏金融租赁有限公司</div><div class="cover-meta"><div class="cover-meta-item">3 月形成立项支撑</div><div class="cover-meta-item">6 月完成约定范围交接</div><div class="cover-meta-item">下半年以真实运行检验交付</div></div><div class="hx-cover-foot"><b>北京亿信华辰软件有限责任公司</b><span>2026 年 12 月 26 日 · V6.0</span></div></div>
+</div></div></section><section class="slide slide-toc hx-slide" id="slide2" data-title="五章结构与年度实施主线" data-section="汇报目录" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">汇报目录</div><h2 class="content-title">五章结构与年度实施主线</h2><p class="hx-lead">现有业务照常办理，在建版本按原进度接续，资产、报表和信创分别设置验证与切换窗口。</p>
+<div class="hx-body"><div class="hx-agenda"><button class="glass-card hx-agenda-card" data-goto="0"><b>01</b><div><strong>项目背景与承接目标</strong><span>第 3—6 页</span></div></button><button class="glass-card hx-agenda-card" data-goto="1"><b>02</b><div><strong>乙方服务内容与责任范围</strong><span>第 7—12 页</span></div></button><button class="glass-card hx-agenda-card" data-goto="2"><b>03</b><div><strong>项目承接、运行保障与持续改进方案</strong><span>第 13—19 页</span></div></button><button class="glass-card hx-agenda-card" data-goto="3"><b>04</b><div><strong>项目实施计划与资源保障</strong><span>第 20—26 页</span></div></button><button class="glass-card hx-agenda-card" data-goto="4"><b>05</b><div><strong>结束语</strong><span>第 27 页</span></div></button></div><div class="hx-callout blue"><b>年度主线</b><span>3 月立项支撑 → 6 月责任切换 → Q3 首个完整周期 → Q4 条件成熟事项切换</span></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide3" data-title="项目背景与本次承接缘起" data-section="第一章 · 1.1" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第一章 · 1.1</div><h2 class="content-title">项目背景与本次承接缘起</h2><p class="hx-lead">合同规则跨越多年，承接需要同时保留版本、历史规则、运行样本和有效协作渠道。</p>
+<div class="hx-body"><div class="hx-cols two"><section class="glass-card hx-card"><h3>一份合同，跨越多年维护</h3><ul><li>签约计租条件在数年后的调息、提前结清或合同变更中再次使用。</li><li>一笔收款要找到合同和有效租金计划，并保留核算、查询和报表取数记录。</li><li>维护人员既要了解当前实现，也要解释历史合同为什么按当时条件处理。</li><li>车辆、船只、储能设备等标物入口，以及保理业务衔接功能均在系统内。</li></ul></section><section class="glass-card hx-card"><h3>多方协作与项目制承接</h3><div class="hx-stake"><b>华夏金租 · 项目管理</b><span>用友软件</span><span>亿信华辰</span><span>法本信息</span><small>产品 · 研发 · 测试 · 运维</small></div><ul><li>现有技术经理和全栈人员从在办需求、故障与版本入手，保留经实际运行验证的方法。</li><li>同一事项沿用原受理记录，由项目经理跟踪至结果明确，减少业务人员重复说明。</li></ul></section></div><div class="hx-callout green"><b>最值得保留</b><span>历史例外的来由 · 经运行验证的处理方法 · 跨系统有效协作渠道</span></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide4" data-title="系统运行与服务现状" data-section="第一章 · 1.2" data-chart="scale">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第一章 · 1.2</div><h2 class="content-title">系统运行与服务现状</h2><p class="hx-lead">系统规模、后台负荷、工程数据和上下游关系共同决定交接重点。</p>
+<div class="hx-body"><div class="hx-kpis"><div class="glass-card hx-kpi"><b>400+</b><span>系统用户</span><small>项目经理、客户主办、财务及管理</small></div><div class="glass-card hx-kpi"><b>350+</b><span>年均有效合同</span><small>月均不足 30 笔</small></div><div class="glass-card hx-kpi"><b>110+</b><span>调度任务</span><small>部分时段重叠，异常较频繁</small></div><div class="glass-card hx-kpi"><b>20+ 分钟</b><span>平均执行时间</span><small>需拆分等待、执行和重试</small></div><div class="glass-card hx-kpi"><b>15—20 h</b><span>部分人员每周运维</span><small>人员负担不均</small></div></div><div class="hx-cols three hx-dashboard-row"><section class="glass-card hx-card chart-card"><h3>工程与数据样本</h3><div id="chartHxScale" class="hx-chart"></div><p>5,000 余个 Java 文件、约 200 万行代码；30,103 MB、1,190 张表，其中 31 张超过 100 MB、148 张字段数超过 100。</p></section><section class="glass-card hx-card"><h3>13 个模块与交接边界</h3><div class="hx-modules"><span>客户管理</span><span>尽调准入</span><span>项目审批</span><span>报价试算</span><span>合同管理</span><span>租金计划</span><span>放款管理</span><span>到账处理</span><span>收款核销</span><span>计息计提</span><span>发票税务</span><span>租后检查</span><span>资产处置</span><span>后台作业</span><span>流程定义</span><span>共用计算与接口</span></div><ul><li>同一功能由页面和夜间任务触发时路径可能不同。</li><li>任务需核对共享合同、计划和中间结果。</li><li>车辆、船只、储能设备及保理入口均在范围内。</li></ul></section><section class="glass-card hx-card"><h3>上下游与报表出口</h3><div class="hx-nodes"><span>签署平台<small>结果/文件/合同版本</small></span><span>征信与外部查询</span><span>华夏网关 / 中登网</span><span>新资产系统<small>合同/租赁物/抵质押物</small></span><span class="wide">帆软报表<small>模板 · 取数 · 调度 · 权限</small></span></div><ul><li>文件无法下载、回调未到达、签署未完成处理各异。</li><li>接口区分原有维护、未完成联调与新增要求。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide5" data-title="主要问题及其对承接的影响" data-section="第一章 · 1.3" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第一章 · 1.3</div><h2 class="content-title">主要问题及其对承接的影响</h2><p class="hx-lead">交接前排除资金、任务接续和生产版本维护阻断项，长期问题结合版本持续改进。</p>
+<div class="hx-body"><div class="hx-problem-grid"><section class="glass-card hx-problem"><div class="hx-big">01</div><h3>规则缺少维护依据</h3><p>未见 2023 年 6 月以前原始需求，数据库设计资料未完整反映后续新增表和字段变化。关键规则主要依赖经办人员积累，尚未形成产品、研发、测试和运维共用知识库。</p><div class="hx-case"><b>典型影响</b><span>首期计租天数案例｜若程序只保留计算分支，又缺少适用产品和生效日期，就无法判断是历史合同例外还是通用规则。必须核实适用范围、例外原因和可复现合同样本。</span></div></section><section class="glass-card hx-problem"><div class="hx-big">02</div><h3>局部改动影响难判断</h3><p>核销涉及识别、合同匹配、收款计划和多个操作入口。自动匹配能查到子合同，手动匹配或手工核销仍可能使用不同候选范围。</p><div class="hx-case"><b>典型影响</b><span>代付人核销｜只验证提出需求的页面会遗漏其他岗位路径。共用程序改动必须同时检查所有调用入口及历史分支。</span></div></section><section class="glass-card hx-problem"><div class="hx-big">03</div><h3>自动化与回归资产不足</h3><p>测试主要依靠人工操作，尚无完整自动化测试、代码覆盖率数据和可重复回归用例集。</p><div class="hx-case"><b>典型影响</b><span>低频合同变更、跨期冲正难以在一个交接窗口内自然遇到。测试资源首先要保留输入和预期明确、能够判断结果对错的样本。</span></div></section><section class="glass-card hx-problem"><div class="hx-big">04</div><h3>运行异常与人工处理牵连</h3><p>部分维护人员每周约 15—20 工时用于运维支持，人员负担不均。程序异常和操作偏差都会产生需要继续核实的数据。</p><div class="hx-case"><b>典型影响</b><span>一次上游任务中断可能引出多项下游告警。逐笔处理只能暂时恢复，容易遗漏同一原因影响的其他记录，因此需要按共因判断影响范围。</span></div></section></div><div class="hx-priority"><section><b>交接前优先处理</b><span>资金处理结果无法查明</span><span>重要任务无人接续</span><span>生产版本缺少可用维护路径</span></section><section><b>结合版本持续改进</b><span>已有稳定替代方法的重复查询</span><span>批次耗时</span><span>代码整理</span></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide6" data-title="承接目标与实施原则" data-section="第一章 · 1.4" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第一章 · 1.4</div><h2 class="content-title">承接目标与实施原则</h2><p class="hx-lead">6 月用一项实际需求和一个典型异常说明接管结果，下半年以可比结果决定改进方向。</p>
+<div class="hx-body"><div class="hx-cols two"><section class="glass-card hx-card"><h3>责任边界保持不变</h3><div class="hx-tags"><span>业务审批权限</span><span>会计判断</span><span>资金操作</span><span>数据管理职责</span></div><ul><li>本次调整对象仅为应用软件开发与运维服务。</li><li>不以更换整套系统、重做历史业务或全面迁移生产环境为前提。</li></ul></section><section class="glass-card hx-card"><h3>两类验收证据</h3><div class="hx-case"><b>一项实际需求</b><span>当前投产版本定位 → 受控构建 → 测试 → 发布与恢复说明</span></div><div class="hx-case green"><b>一个典型异常</b><span>运行记录 → 已处理范围 → 可继续/暂缓操作 → 恢复后结果核查</span></div></section></div><div class="hx-chain"><b>已验证合同样本</b><span>业务回归与信创对照</span><b>实际运行记录</b><span>调度优化</span><b>稳定接口边界</b><span>后续服务改造</span><b>实施前后结果</b><span>判断投入方向</span></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide7" data-title="项目过渡与交接服务" data-section="第二章 · 2.1" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第二章 · 2.1</div><h2 class="content-title">项目过渡与交接服务</h2><p class="hx-lead">过渡期投入用于接续岗位职责、核实软件资产和验证维护能力。</p>
+<div class="hx-body"><div class="hx-cols wide-left"><div class="table-wrap handover-table"><table><thead><tr><th>服务对象</th><th>我方接续内容</th><th>形成的维护依据</th></tr></thead><tbody><tr><td>在用软件</td><td>从运行版本核对源代码、构建条件、关键配置与依赖</td><td>按应用可查的版本关系及重建说明</td></tr><tr><td>正在办理的事项</td><td>逐项核实现状、已采取动作、剩余依赖和接替岗位</td><td>原编号下的进度、联系人与下次检查安排</td></tr><tr><td>关键业务规则</td><td>核实规则来源、适用版本、计算入口和历史例外</td><td>可重现的业务样本和对应知识条目</td></tr><tr><td>运行支持</td><td>接续告警、例行作业、故障处置及必要协查路径</td><td>主备岗位、恢复方法与待观察事项</td></tr></tbody></table></div><section class="glass-card hx-card"><h3>岗位接续规则</h3><ul><li>原已维护功能保留责任人员和有效记录，并补充备份岗位。</li><li>多人共同维护功能查清三件事：公共程序由谁解释、变更影响由谁判断、生产操作由谁执行。</li><li>预计离场岗位由接收人员跟随处理实际事项，在共同工作期完成一次独立复现。</li><li>在办事项包括未投产需求、近期补丁、未关闭事件、外部待查结果、已安排未执行的生产操作。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide8" data-title="产品支持与需求管理服务" data-section="第二章 · 2.2" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第二章 · 2.2</div><h2 class="content-title">产品支持与需求管理服务</h2><p class="hx-lead">保留原单号和提出背景，先复现，再区分缺陷、参数、操作路径和业务规则。</p>
+<div class="hx-body"><div class="hx-cols three"><section class="glass-card hx-card"><h3>需求受理与判断</h3><ul><li>产品经理统一整理问题和需求，保留原单号和背景。</li><li>系统表现与预期不一致时先复现，再区分程序缺陷、参数设置、操作路径、规则调整。</li><li>既有功能可解释时直接给操作依据；需要修改软件时形成开发和测试可用的范围说明。</li></ul></section><section class="glass-card hx-card accent"><h3>重签后调整利率生效日</h3><div class="hx-case"><b>产品</b><span>明确适用项目、重签条款和执行起点</span><b>研发</b><span>检查合同变更、租金重算、通知书取值</span><b>测试</b><span>选择应变化合同和不应改变的对照合同</span></div><p>需求说明同时约定期次应变化和应保持原状。</p></section><section class="glass-card hx-card"><h3>跨系统与未决需求</h3><ul><li>整理核心字段、触发事件、预期反馈。</li><li>排期区分可先在本系统验证的工作和必须等待联合验证的工作。</li><li>暂未一致的方案保留功能、工作量和既有数据影响。</li><li>需求调整后标明版本差异，旧开发、测试、联调结果能否复用由相关岗位说明。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide9" data-title="应用开发、接口与专项改进服务" data-section="第二章 · 2.3" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第二章 · 2.3</div><h2 class="content-title">应用开发、接口与专项改进服务</h2><p class="hx-lead">开发、接口与专项改进共用发布和运行保障，历史分支和外部依赖分别管理。</p>
+<div class="hx-body"><div class="hx-cols three"><section class="glass-card hx-card"><h3>应用开发与历史分支</h3><p>开发覆盖核心应用页面、业务逻辑、审批流程、计算规则、数据访问、批处理、报表和接口适配。</p><p>涉及合同、核销等共用程序时，同步检查调用该程序的其他功能，避免只验证一个入口。</p><p>历史版本仍在使用的分支逻辑保留适用依据和回归样本，不为满足新增需求改变既有合同的处理方式。</p><div class="hx-case"><b>专项衔接</b><span>基础设施扩容、外部系统改造、产品许可、新平台服务单列依赖；已有接口、样本和工具优先复用。</span></div></section><section class="glass-card hx-card"><h3>新资产系统接口</h3><p>以合同、租赁物和抵质押物关联关系为重点。先查清哪些对象已推送、哪些变更依赖人工、哪些反馈核心侧无法查明。</p><p>完善字段转换、状态更新、异常记录和补发控制，并配合目标端验证。</p><div class="hx-case"><b>多车辆场景</b><span>一份合同关联多辆车，只变更其中一辆的抵押信息。同时核对合同标识、车辆标识、变更时间和目标端更新范围；接口成功仍需验证其余车辆未被覆盖。</span></div></section><section class="glass-card hx-card"><h3>补发控制与成果判断</h3><div class="hx-flow"><div class="flow "><span>网络中断</span><i>›</i><span>未取得反馈</span><i>›</i><span>先查原请求结果</span><i>›</i><span>再决定是否补发</span></div></div><p>不把未知状态直接当成失败，避免重复推送产生二次变更。</p><ul><li>核心侧完成、联合验证完成和生产启用分别判断。</li><li>接口字段、状态、异常、反馈与补发控制具备可核查记录。</li><li>专项工作与日常发布共用测试、变更和恢复保障。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide10" data-title="测试验证与版本交付服务" data-section="第二章 · 2.4" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第二章 · 2.4</div><h2 class="content-title">测试验证与版本交付服务</h2><p class="hx-lead">以实际修改范围确定测试对象，以同一版本资料支撑发布、验证与恢复。</p>
+<div class="hx-body"><div class="hx-cols three"><section class="glass-card hx-card"><h3>测试范围与预期</h3><ul><li>新增功能验证正常办理和必要异常提示。</li><li>缺陷修复保留原复现条件。</li><li>共用程序改动增加关联模块回归。</li><li>金额、日期、状态变化列明预期值来源。</li><li>记录用例、结果、复测和未验证部分。</li></ul></section><section class="glass-card hx-card"><h3>外部环境受限</h3><div class="hx-states"><b>正常</b><b>超时</b><b>拒绝</b><b>重复返回</b></div><p>模拟测试保留未验证外部条件，并与真实联合验证分别记录。</p></section><section class="glass-card hx-card"><h3>版本交付包</h3><div class="hx-package"><span>程序包</span><span>配置差异</span><span>数据库脚本</span><span>操作顺序</span><span>验证说明</span><span>恢复说明</span></div></section></div><div class="hx-release"><b>发布后</b><span>实际版本 vs 目标版本</span><span>首笔代表性业务</span><span>相关后台任务</span><span>跨日观察时点与人员</span></div><div class="hx-callout amber"><b>跨日内容</b><span>发布当天未触发的内容继续保留观察记录，不随部署完成自动关闭。</span></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide11" data-title="应用运维、生产保障与技术协查服务" data-section="第二章 · 2.5" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第二章 · 2.5</div><h2 class="content-title">应用运维、生产保障与技术协查服务</h2><p class="hx-lead">运行检查既关注服务在线，也关注当天应完成的业务处理是否形成结果。</p>
+<div class="hx-body"><div class="hx-cols three"><section class="glass-card hx-card"><h3>运行支持</h3><div class="pills"><span class="pill ">应用可用性</span><span class="pill ">调度执行</span><span class="pill ">接口处理</span><span class="pill ">文件访问</span><span class="pill ">报表生成</span><span class="pill ">用户咨询</span></div><div class="hx-case"><b>业务已受影响</b><span>先说明涉及岗位和单据、可继续使用的功能、应暂缓的操作。</span></div></section><section class="glass-card hx-card"><h3>财务与资金接口</h3><div class="hx-case"><b>到账与核销</b><span>接收或获取到账数据，完成核心侧核销与对账；差异依据为到账标识、收款计划、核销记录。</span></div><div class="hx-case green"><b>另按需求开发验证</b><span>资金系统应收款标识、结清和逾期提醒，不与银行到账或资产推送混同。</span></div></section><section class="glass-card hx-card"><h3>异常与外部协查</h3><ul><li>单据状态不一致时保留版本、时间、原始关联关系。</li><li>软件缺陷修复回归；已产生业务结果给影响清单、处理办法与核对方式。</li><li>历史影响单独追踪，不随程序修复自动结项。</li><li>平台协查提供调用时间、请求标识、程序状态和脱敏错误。</li><li>外部恢复后验证应用、待处理事项并反馈原受理岗位。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide12" data-title="知识管理、培训与持续服务改进" data-section="第二章 · 2.6" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第二章 · 2.6</div><h2 class="content-title">知识管理、培训与持续服务改进</h2><p class="hx-lead">知识、培训和持续改进形成闭环，五类专项与日常服务共用发布和运行保障。</p>
+<div class="hx-body"><div class="hx-cols two"><section class="glass-card hx-card"><h3>一套知识，四类岗位</h3><div class="hx-roles"><span><b>业务</b>按事项查规则</span><span><b>研发</b>按功能查程序</span><span><b>测试</b>取得输入与预期</span><span><b>运维</b>按异常查记录</span></div><p>不同岗位通过统一功能编号查看权限内资料。</p><div class="hx-case"><b>培训与改进</b><span>业务突出入口、条件、提示和反馈信息；维护采用备份独立操作、原主责复核。重复问题汇总触发条件和人工量，按程序、提示、参数、培训分类处理并跟踪复发。</span></div></section><div class="table-wrap "><table><thead><tr><th>专项</th><th>核心侧承担的工作</th><th>成果判断</th></tr></thead><tbody><tr><td>报表统一</td><td>维护帆软；以 ABI 承接存量迁移与新增报表；整理共用指标和权限</td><td>逐张保留处置结论，迁移报表有比对与切换依据</td></tr><tr><td>资产接口</td><td>完善合同与资产关联、增量推送、回执识别及异常跟踪</td><td>区分核心侧完成、联合验证和生产启用</td></tr><tr><td>信创配套改造</td><td>定位目标环境兼容差异，调整程序、组件和数据访问方式</td><td>提供适配范围、差异说明、复验与恢复结果</td></tr><tr><td>架构优化与渐进式重构</td><td>整理共用规则，验证局部重构与独立部署条件</td><td>对照业务结果、发布范围和恢复方式</td></tr><tr><td>智能体承接与业务应用</td><td>接续火山引擎侧开发运维；按需接入智能辅助</td><td>能复现已有流程；新场景有样本、核验结果和原入口</td></tr></tbody></table></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide13" data-title="过渡期业务连续性与交接保障方案" data-section="第三章 · 3.1" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.1</div><h2 class="content-title">过渡期业务连续性与交接保障方案</h2><p class="hx-lead">业务、任务、版本和异常四条连续性在主页面与三级页签中完整展开。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.1.1 组织与岗位衔接</button><button class="sheet-tab" data-hxtab="1">3.1.2 业务连续性</button><button class="sheet-tab" data-hxtab="2">3.1.3 知识沉淀</button><button class="sheet-tab" data-hxtab="3">3.1.4 文档与独立验证</button><button class="sheet-tab" data-hxtab="4">3.1.5 责任切换与观察</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-flow large"><div class="flow "><span>系统摸底与交接准备</span><i>›</i><span>联合工作与知识转移</span><i>›</i><span>独立操作与交叉验证</span><i>›</i><span>责任切换与运行观察</span></div></div><div class="hx-cols four"><section class="glass-card hx-mini"><b>摸底准备</b><span>梳理功能、程序、工程、环境、接口、调度、在建需求和遗留问题；优先经验依赖高、业务影响大、实现复杂模块。</span></section><section class="glass-card hx-mini"><b>联合工作</b><span>参与真实需求、开发、排查、发布和运维；以租金、合同变更、核销、罚息案例讲解。</span></section><section class="glass-card hx-mini"><b>独立验证</b><span>依据资料和运行记录独立复现、定位、修改、测试和异常处置；多岗位交叉检查。</span></section><section class="glass-card hx-mini"><b>切换观察</b><span>核对在办需求、未完成测试、近期上线、未关闭问题和在跑任务；首次独立事项重点跟踪。</span></section></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-cols three"><section class="glass-card hx-card"><h3>业务窗口</h3><div class="pills"><span class="pill ">集中收租</span><span class="pill ">日终</span><span class="pill ">月末核算</span><span class="pill ">重要出报</span></div><p>梳理运行条件、入口、依赖、时间和异常影响；关键窗口提前核查程序、任务、接口和环境，控制非必要程序、库表与集中发布。</p></section><section class="glass-card hx-card"><h3>后台任务与接口</h3><ul><li>掌握处理对象、执行条件、完成标志、异常判断和恢复限制。</li><li>中断不等于全部未生效，结合日志、单据、批次和程序记录确认已处理范围。</li><li>财务接口保留原请求与反馈，避免重复发起。</li></ul></section><section class="glass-card hx-card"><h3>版本与生产异常</h3><ul><li>保留原编号、背景、设计、分支、测试和发布范围。</li><li>临时补丁同步后续版本，防止发布覆盖。</li><li>新增需求与变更同步记入交接记录。</li><li>异常明确负责人、授权执行人；程序恢复后继续核对资金、合同状态和外部反馈。</li></ul></section></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-cols three"><section class="glass-card hx-card"><h3>租金表</h3><small>报价—签约—收款—调息—核算</small><ul><li>八类规则：方案、期限频率、固定/浮动利率、不规则计划、精度尾差、变更结清、试算/制表/批算、历史/当前计划。</li></ul><div class="hx-case"><b>样本结构</b><span>输入、依据、过程、逐期结果、程序位置</span></div></section><section class="glass-card hx-card"><h3>收款核销</h3><small>到账—合同—计划—业务单据</small><ul><li>八类规则：匹配、三入口、代付主子合同、部分多笔、外币同日同额、预收押金、撤销红冲、重复异常。</li></ul><p>未来优化与当前生产规则分开。</p></section><section class="glass-card hx-card"><h3>罚息与关联场景</h3><ul><li>八类规则：逾期、基数利率、起止宽限、部分收款、跨期历史、撤销变更、预测/实际/调度、历史排查。</li></ul></section></div><div class="hx-flow"><div class="flow "><span>调息</span><i>›</i><span>重算后续租金</span><i>›</i><span>部分收款核销</span><i>›</i><span>剩余应收</span><i>›</i><span>罚息条件</span><i>›</i><span>冲正变化</span></div></div></div><div class="hx-pane" data-hxpane="3"><div class="hx-cols two"><div class="table-wrap nine-table"><table><thead><tr><th>交接类别</th><th>重点内容</th><th>核查与验证</th></tr></thead><tbody><tr><td>业务功能</td><td>用途、流程、条件、特殊规则、历史差异</td><td>解释业务处理和特殊场景</td></tr><tr><td>程序代码</td><td>工程、核心实现、公共组件、调用、版本分支</td><td>独立定位、分析影响、完成构建</td></tr><tr><td>数据关系</td><td>核心表、字段、关联、状态变化</td><td>解释数据来源与流转</td></tr><tr><td>外部接口</td><td>调用、报文、返回、异常、联调</td><td>识别异常、判断结果、组织协查</td></tr><tr><td>调度任务</td><td>时间、范围、依赖、结果、恢复限制</td><td>判断状态与恢复条件</td></tr><tr><td>部署运行</td><td>部署、配置、依赖、发布、恢复</td><td>受控环境部署验证恢复</td></tr><tr><td>历史问题</td><td>故障、缺陷、特殊处理、临时措施</td><td>识别同类问题与适用性</td></tr><tr><td>在建事项</td><td>背景、开发、测试、未决问题、发布计划</td><td>继续完成后续交付</td></tr><tr><td>智能体应用</td><td>流程、提示词、模型、知识库、接口、权限</td><td>脱敏复现、定位异常、恢复版本</td></tr></tbody></table></div><div><div class="table-wrap "><table><thead><tr><th>验证场景</th><th>主要验证内容</th></tr></thead><tbody><tr><td>业务规则验证</td><td>解释典型合同租金、核销、罚息处理依据与结果差异</td></tr><tr><td>功能修改验证</td><td>按历史需求或缺陷独立定位、分析影响并完成受控修改</td></tr><tr><td>测试回归验证</td><td>依据规则和历史样本设计用例并识别关联影响</td></tr><tr><td>接口异常验证</td><td>根据调用和返回判断环节，区分本系统与外部事项</td></tr><tr><td>调度异常验证</td><td>判断进度、已处理范围和后续影响，提出安全恢复</td></tr><tr><td>版本发布验证</td><td>完成构建、部署、配置、上线验证和恢复演练</td></tr><tr><td>生产问题分析</td><td>依据脱敏日志、单据和记录定位问题并说明核查方法</td></tr></tbody></table></div></div></div><div class="hx-levels"><span>可独立使用</span><span>部分覆盖</span><span>未覆盖</span><span>待验证</span><b>产品核规则 · 研发反查依赖 · 测试核样本 · 测试运维核版本配置</b></div></div><div class="hx-pane" data-hxpane="4"><div class="hx-gates"><div class="glass-card"><b>01</b><span>程序/源码/发布版本/配置关系明确</span></div><div class="glass-card"><b>02</b><span>关键规则和特殊处理有依据</span></div><div class="glass-card"><b>03</b><span>能独立修改、测试和排查</span></div><div class="glass-card"><b>04</b><span>重要应用/接口/任务有主备</span></div><div class="glass-card"><b>05</b><span>在建需求/遗留问题/发布可持续</span></div><div class="glass-card"><b>06</b><span>关键风险已处理或有备用保障</span></div></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>缺口与交付</h3><p>关键缺口利用窗口补说明、分析和复验；人员离场后通过代码、版本、配置、样本和记录还原；无依据内容保留待核实标记。6 月交付范围清单、知识库、覆盖结果、验证记录、在建与遗留清单。</p></section><section class="glass-card hx-card"><h3>首次运行观察</h3><p>集中收租、日终、月末、重要出报、独立发布重点跟踪；季度和年度任务在首次实际运行复核；新需求、优化和异常同步更新规则、程序、案例和经验。</p></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide14" data-title="日常开发与应用运维方案" data-section="第三章 · 3.2" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.2</div><h2 class="content-title">日常开发与应用运维方案</h2><p class="hx-lead">以业务事项为线索组织巡检、事件、编码、分支、发布与恢复。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.2.1 巡检与批处理</button><button class="sheet-tab" data-hxtab="1">3.2.2 事件与恢复</button><button class="sheet-tab" data-hxtab="2">3.2.3 分支与评审</button><button class="sheet-tab" data-hxtab="3">3.2.4 上线与恢复</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-cols two"><div class="table-wrap "><table><thead><tr><th>运行现象</th><th>首先查明</th><th>后续处置依据</th></tr></thead><tbody><tr><td>任务显示成功但结果不完整</td><td>业务日期、实际对象、异常明细、下游读取时点</td><td>区分条件排除、局部失败与取数过早</td></tr><tr><td>多个作业同时变慢</td><td>任务时间、数据库等待、连接占用、外部耗时</td><td>资源冲突错峰或分批；前置缺失调整依赖</td></tr><tr><td>外部回执迟到</td><td>用业务单号和原请求核实目标端受理</td><td>确认原处理后再补取反馈或按授权重发</td></tr><tr><td>文件已生成但无法查看</td><td>附件索引、合同版本、访问权限、存储路径</td><td>恢复正确关联和授权，不重复签署或生成原件</td></tr></tbody></table></div><div><div class="hx-case"><b>租金通知书与页面金额不一致</b><span>先查引用计划版本和生成时间；文件早于调息生效则核实更新，同版本差异再进缺陷排查。</span></div><div class="hx-case green"><b>报表取数早于计提完成</b><span>两个任务都成功也可能缺数，先调整前置依赖；单纯推迟几分钟无法应对月末变化。</span></div></div></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-flow large"><div class="flow "><span>发现：时间/现象/单据</span><i>›</i><span>限制影响范围</span><i>›</i><span>恢复处理</span><i>›</i><span>跨岗位接续</span><i>›</i><span>事件结束与复查</span></div></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>处置原则</h3><ul><li>同类问题核实共同原因；有重复单据、重复外部操作、错误下传可能时先限制影响。</li><li>程序可用和原事项办结分别判断。已执行动作、待定结果、下次核查时点、不得重复操作完整记录。</li></ul></section><section class="glass-card hx-card accent"><h3>电子签署恢复</h3><p>服务恢复后，已完成签署但未返回文件的合同逐笔核查。原请求有有效结果的恢复文件与合同关联；状态未明继续追踪，不要求用户重新签署验证服务。</p></section></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-flow"><div class="flow "><span>dev 集成</span><i>›</i><span>feature/* 需求</span><i>›</i><span>release/* 候选</span><i>›</i><span>sit → uat → pre</span><i>›</i><span>投产标签</span></div></div><div class="hx-cols three"><section class="glass-card hx-card"><h3>分支与合并</h3><p>master 为正式基线；bugfix 从受影响版本建立并同步 dev；hotfix 从实际投产标签建立，更新基线并同步 dev 与受影响发布分支。</p></section><section class="glass-card hx-card"><h3>编码与库表</h3><p>明确金额单位、精度、舍入和生效日；库表调整建台账，脚本随评审，注明顺序、旧版兼容和恢复条件，大表另评估。</p></section><section class="glass-card hx-card"><h3>评审与授权</h3><p>公共分支禁止直接推送和改写历史。产品核规则、测试比样本、技术经理核冲突与回归；合并、标签、生产发布分别授权。</p></section></div></div><div class="hx-pane" data-hxpane="3"><div class="hx-flow"><div class="flow "><span>同一变更清单</span><i>›</i><span>候选提交</span><i>›</i><span>构建与校验值</span><i>›</i><span>同制品 sit/uat/pre</span><i>›</i><span>部署已验证标识</span><i>›</i><span>分层验证</span></div></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>切换风险</h3><p>前后端联合发布保留旧浏览器资源兼容；任务入口切换前确认旧实例不再领取任务。</p></section><section class="glass-card hx-card"><h3>上线与恢复</h3><p>执行人员核程序配置，测试核功能，产品对规则。仅影响新功能可隔离暂停；回退前检查旧程序能否读取新数据；外部签署、资金、报送结果独立核实。</p></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide15" data-title="质量保障体系与安全合规保障" data-section="第三章 · 3.3" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.3</div><h2 class="content-title">质量保障体系与安全合规保障</h2><p class="hx-lead">质量覆盖接收、变更和运行，安全覆盖人员、数据和生产操作。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.3.1 测试依据与回归</button><button class="sheet-tab" data-hxtab="1">3.3.2 质量控制与复查</button><button class="sheet-tab" data-hxtab="2">3.3.3 人员数据与操作安全</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-cols two"><div class="table-wrap test-mini"><table><thead><tr><th>变更对象</th><th>重点验证</th><th>保留依据</th></tr></thead><tbody><tr><td>合同与租金计划</td><td>生效日前后、已履行期次、不规则期间、精度</td><td>同合同新旧计划逐期差异及原因</td></tr><tr><td>流程与权限</td><td>暂存、提交、退回重提、代理审批、无权限</td><td>流转节点、记录时点、允许岗位</td></tr><tr><td>接口与批次</td><td>超时、重复反馈、部分成功、跨日、中断续办</td><td>原请求、批次明细、最终状态与下游结果</td></tr><tr><td>报表与导出</td><td>同一时点明细、汇总、机构权限、导出内容</td><td>数据范围、参数、版本、差异结论</td></tr></tbody></table></div><section class="glass-card hx-card"><h3>接管初期从最难判断的业务开始</h3><ul><li>正常、边界、历史异常样本记录输入、规则、计划版本和预期。</li><li>历史结果与规则不一致列为待查，不能直接认定旧程序正确。</li><li>同日同额美元流水保留来源标识，分别核手续费、分配、未核余额，并追溯押金冲抵和红冲。</li><li>稳定规则、接口和复发缺陷转自动化；外部平台保留人工联调。</li></ul></section></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-cols two"><section class="glass-card hx-card"><h3>发布质量控制</h3><ul><li>研发说明变更与自测，测试独立说明已验证和存疑内容。</li><li>金额差异无依据、脚本范围不清、核心交易缺恢复办法时暂缓发布。</li><li>SonarQube 基线、许可证、调用关系；先处理新增问题。</li><li>高频共用长方法先补样本和调用说明，再拆分。</li></ul></section><section class="glass-card hx-card"><h3>投产复查</h3><p>按同一单号记录运行表现；首个调息日、首个出报周期和重复问题触发用例修订。重复问题分析遗漏条件、环境差异或运行新组合。</p></section></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-cols two"><section class="glass-card hx-card"><h3>人员与数据</h3><ul><li>权限对应实际工作，接收和退出分别核查；账号、口令、个人凭据不移交。</li><li>构造或批准脱敏样本保留业务对应；客户身份、账户、征信、批复原件、签署文件不入通用案例库。</li><li>未经授权不向外部模型发送源代码、客户资料、批复原件；智能体按当前用户、岗位和对象校验。</li></ul></section><section class="glass-card hx-card"><h3>生产操作</h3><ul><li>记录授权、执行人、版本、影响范围和复核。</li><li>批量调整对象范围不符则停止扩大，保留已完成记录并重评。</li><li>报表查询、导出、订阅分别验证权限；模型、模板、脚本纳入版本管理。</li></ul></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide16" data-title="目标架构与微服务渐进改造方案" data-section="第三章 · 3.4" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.4</div><h2 class="content-title">目标架构与微服务渐进改造方案</h2><p class="hx-lead">沿用成熟能力，先把规则和边界讲清，再把具备独立价值的部分渐进服务化。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.4.1 软件边界</button><button class="sheet-tab" data-hxtab="1">3.4.2 租金计算重构</button><button class="sheet-tab" data-hxtab="2">3.4.3 微服务试点</button><button class="sheet-tab" data-hxtab="3">3.4.4 资产与报表架构</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-arch"><span>客户与项目</span><span>合同与租金</span><span>收款与核算</span><span>租后与资产</span><b>领域规则与状态 · 公共服务与接口 · 核心业务库/调度/监控</b></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>领域边界</h3><p>“结清”在合同管理中可能指审批完成，在收款中关注分配完毕，在资金接口还要判断外部标识。共同生效的更新先保留在同一事务范围。</p></section><section class="glass-card hx-card"><h3>演进方向</h3><div class="pills"><span class="pill ">职责清晰</span><span class="pill ">故障隔离</span><span class="pill ">独立构建</span><span class="pill ">按需扩容</span><span class="pill ">独立恢复</span></div></section></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-cols two"><div class="table-wrap "><table><thead><tr><th>软件职责</th><th>集中维护</th><th>对外结果</th></tr></thead><tbody><tr><td>客户与项目</td><td>客户引用、参与方、尽调、审批条件和流程状态</td><td>可供签约使用的项目版本及生效条件</td></tr><tr><td>合同与租金</td><td>合同版本、计租条件、调息生效期、租金计划</td><td>明确适用期间的有效计划和试算结果</td></tr><tr><td>收款与核算</td><td>款项分配、核销冲正、计息、罚息、计提</td><td>已核金额、未清范围、可追溯明细</td></tr><tr><td>租后与资产</td><td>租赁物关联、登记、租后、风险、资产变更</td><td>资产变更事件、有效对象、外协依据</td></tr><tr><td>接口与公共服务</td><td>接入、请求关联、文件、消息、任务</td><td>传送、接收、异常状态；业务生效由规则判定</td></tr></tbody></table></div><section class="glass-card hx-card"><h3>利率重定价四入口</h3><div class="pills"><span class="pill ">报价试算</span><span class="pill ">正式制表</span><span class="pill ">合同变更</span><span class="pill ">批量调息</span></div><p>核对利率、日期、生效期次、舍入位置和保存方式；历史专有条件保留版本。原程序与改造程序按期比较本金、利息、起止日、剩余金额；变化注明规则调整、缺陷修正或适配差异。对照程序不写计划、不触发收款/征信/通知。</p></section></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-flow large"><div class="flow "><span>应用内清晰模块</span><i>›</i><span>独立构建验证</span><i>›</i><span>独立部署运行</span><i>›</i><span>按边界扩大试点</span></div></div><div class="hx-cols three"><section class="glass-card hx-card"><h3>试点</h3><p>非阻断提醒：原模块决定何时提醒和对象，通知服务负责发送反馈；通道不可用保留待发送状态。</p></section><section class="glass-card hx-card"><h3>验证</h3><ul><li>旧调用方使用新服务</li><li>服务短时不可用</li><li>重复消息</li><li>单独回退</li><li>不重新发布核心应用完成实际变更</li></ul></section><section class="glass-card hx-card"><h3>保留模块化</h3><p>共同写同一批表、必须同时发布和恢复、不能独立部署的项目优先保留模块化。</p></section></div></div><div class="hx-pane" data-hxpane="3"><div class="hx-cols three"><section class="glass-card hx-card"><h3>资产出口</h3><ul><li>明确变更对象与有效版本。</li><li>保留请求、反馈、待查。</li><li>按对象核实，旧回执不得覆盖新变更。</li><li>独立部署按联调频次、隔离和维护成本决定。</li></ul></section><section class="glass-card hx-card"><h3>ABI 模块</h3><ul><li>统一入口、部署、运行、运维。</li><li>公共指标在语义层，合同资金规则仍归核心。</li><li>只读访问与在线交易负载隔离。</li></ul></section><section class="glass-card hx-card"><h3>迁移顺序</h3><p>报表迁移可在现有框架推进，无需等待核心交易服务拆分。</p></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide17" data-title="信创适配与配套重构方案" data-section="第三章 · 3.5" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.5</div><h2 class="content-title">信创适配与配套重构方案</h2><p class="hx-lead">从现有依赖和目标环境差异出发，分别验证兼容、资源和恢复。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.5.1 环境与依赖</button><button class="sheet-tab" data-hxtab="1">3.5.2 受限资源优化</button><button class="sheet-tab" data-hxtab="2">3.5.3 迁移切换恢复</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-cols two"><div class="table-wrap "><table><thead><tr><th>适配对象</th><th>重点核实</th><th>代表场景</th></tr></thead><tbody><tr><td>处理器与操作系统</td><td>架构、运行时、本地库、字体、文件路径、时间</td><td>启动、合同文件、跨日任务</td></tr><tr><td>数据库与驱动</td><td>金额精度、日期、空值、排序分页、序列、事务、批量写</td><td>重算、同日同额匹配、冲销、日终计提</td></tr><tr><td>中间件与调度</td><td>连接复用、事务边界、消息确认、任务归属、会话、节点重启</td><td>批次中断、消息迟到、节点切换、重复请求</td></tr><tr><td>浏览器与终端</td><td>脚本、控件、签署、上传下载、预览、打印</td><td>审批、上上签、套打、报表导出</td></tr><tr><td>报表与外围</td><td>ABI 连接、模板字体、调度订阅、文件挂载、接口</td><td>同日期出报、权限差异、文件可读性</td></tr></tbody></table></div><section class="glass-card hx-card"><h3>适配原则</h3><p>先确认原程序在目标环境能否运行、结果是否一致，再决定兼容调整和局部改造。数据库查询成功不代表排序结果一致，同日同额记录顺序可能变化。</p></section></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-cols two"><section class="glass-card hx-card"><h3>识别资源限制</h3><div class="pills"><span class="pill ">查询耗时</span><span class="pill ">等待</span><span class="pill ">连接占用</span><span class="pill ">内存峰值</span><span class="pill ">批次完成点</span></div></div><section class="glass-card hx-card"><h3>优化顺序</h3><ul><li>稳定业务键分批取数。</li><li>长外部调用移出事务。</li><li>大报表分段生成、限制并行。</li><li>保护同合同共同生效操作，识别已完成范围。</li><li>不足时提出容量建议。</li></ul></section></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-version"><b>原环境稳定版</b><span>业务与性能参照</span><b>目标适配版</b><span>只含迁移调整</span><b>局部重构版</b><span>验证资源维护收益</span></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>同输入演练</h3><p>相同业务日期、合同组合、输入规模；覆盖部署、配置、数据、任务启停和外部连接。新旧并存时明确写入和发送权限。</p></section><section class="glass-card hx-card"><h3>恢复决策</h3><p>未产生新交易按验证步骤回退；已产生新交易先查明新增结果和关联记录。无法解释金额差异或恢复未验证时继续沿用原方式。</p></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide18" data-title="报表模块统一方案" data-section="第三章 · 3.6" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.6</div><h2 class="content-title">报表模块统一方案</h2><p class="hx-lead">统一模块、数据、规范与迁移节奏，以出报结果完成每张报表验收。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.6.1 现状目标</button><button class="sheet-tab" data-hxtab="1">3.6.2 ABI 能力</button><button class="sheet-tab" data-hxtab="2">3.6.3 存量迁移</button><button class="sheet-tab" data-hxtab="3">3.6.4 新增报表</button><button class="sheet-tab" data-hxtab="4">3.6.5 治理机制</button><button class="sheet-tab" data-hxtab="5">3.6.6 实施安排</button><button class="sheet-tab" data-hxtab="6">3.6.7 预期效果</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-cols two"><section class="glass-card hx-card"><h3>帆软存量资产</h3><div class="pills"><span class="pill ">监管报送</span><span class="pill ">经营分析</span><span class="pill ">财务核算</span><span class="pill ">租后管理</span></div><p>现有模板、取数、发布已形成资产。Q1 逐张盘点数量、频率和依赖形成清册。</p></section><div class="table-wrap "><table><thead><tr><th>目标</th><th>说明</th></tr></thead><tbody><tr><td>统一模块</td><td>ABI 模块化融入核心系统</td></tr><tr><td>平稳承接</td><td>承接帆软存量并迁移，本期不做大规模重构</td></tr><tr><td>统一数据</td><td>主题表、维表、指标构成语义层</td></tr><tr><td>统一规范</td><td>目录、命名、样式、权限、发布、变更、下线统一</td></tr><tr><td>平滑迁移</td><td>分类处置、逐张验证、并行切换</td></tr><tr><td>信创适配</td><td>完成国产数据库、中间件、浏览器验证</td></tr></tbody></table></div></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-cols two"><div class="table-wrap "><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody><tr><td>类 Excel 设计器</td><td>组件式、多表体、选项卡，多布局，在线分析编辑</td></tr><tr><td>中国式复杂报表</td><td>多级表头、多重浮动、分组汇总、合并单元格、斜线表元</td></tr><tr><td>分析表格</td><td>固定、分组、嵌套、交叉、同环比、TopN/Top%、预警</td></tr><tr><td>统计图</td><td>柱线饼、仪表、雷达、气泡、瀑布、桑基、甘特、词云、地图及 ECharts 自定义</td></tr><tr><td>参数交互</td><td>20 余种控件，上钻、下钻、跳转、外链、联动</td></tr><tr><td>导出打印</td><td>Excel、CSV、PDF、PNG，无插件打印、分栏、套打</td></tr><tr><td>脚本扩展</td><td>客户端 JS、服务端 Groovy/Java</td></tr></tbody></table></div><div><div class="table-wrap "><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody><tr><td>多数据源</td><td>关系库、MPP、国产数据库、文件及接口数据源</td></tr><tr><td>语义层</td><td>主题域、主题集、主题表、维表，虚拟与高速主题表</td></tr><tr><td>指标</td><td>原子、派生、复合指标，血缘、版本、预警</td></tr><tr><td>整合调度</td><td>拖拽 ETL、任务流、定时，增量、清洗、脱敏、加解密、变更检测</td></tr></tbody></table></div><div class="table-wrap "><table><thead><tr><th>能力</th><th>说明</th></tr></thead><tbody><tr><td>数据填报</td><td>Excel/Word 导入、在线填报、审核公式、审批流程</td></tr><tr><td>分析报告</td><td>Word/WPS 报告、幻灯片报告，可拾取表格和统计图</td></tr><tr><td>可视化看板</td><td>敏捷看板、酷屏，内置模板和组件库</td></tr></tbody></table></div></div></div><div class="hx-callout"><b>核心范围</b><span>报表设计 · 语义层建模 · 权限调度；填报、报告、看板按需分步启用。原厂深耕 BI 二十余年，2018 年提出 ABI，江苏金融租赁、浦银租赁、招商局租赁、南航租赁、民生金融租赁实践；产品测试覆盖 20 万/150 万行与 50—100 并发。</span></div></div><div class="hx-pane" data-hxpane="2"><div class="table-wrap "><table><thead><tr><th>步骤</th><th>工作内容</th><th>主要成果</th></tr></thead><tbody><tr><td>1 盘点</td><td>按业务域记录名称、用途、来源、逻辑、部门、频率、责任人、依赖</td><td>资产清册</td></tr><tr><td>2 分类</td><td>直接迁移、优化重构、合并下线，确定优先级</td><td>迁移清单</td></tr><tr><td>3 语义层</td><td>主题表、维表、公共指标和口径统一</td><td>模型与指标清单</td></tr><tr><td>4 迁移</td><td>按原表样复刻，Excel 只复用样式，公共取数引用语义层</td><td>核心系统内报表</td></tr><tr><td>5 比对</td><td>新旧并行，按行数、汇总数、抽样明细比对</td><td>比对记录与确认单</td></tr><tr><td>6 切换</td><td>分批切换，完整周期并行，差异回退</td><td>切换记录与回退预案</td></tr></tbody></table></div><div class="hx-callout"><b>迁移控制</b><span>监管高频优先；脚本只处理样式交互；Excel 只复用样式；公共口径统一引用语义层；并行至少一个完整出报周期，旧报表只读备份回退。</span></div></div><div class="hx-pane" data-hxpane="3"><div class="hx-flow"><div class="flow "><span>需求受理</span><i>›</i><span>口径确认</span><i>›</i><span>数据准备</span><i>›</i><span>报表设计</span><i>›</i><span>评审</span><i>›</i><span>测试</span><i>›</i><span>发布</span><i>›</i><span>效果评价</span></div></div><div class="hx-callout green"><b>复用与边界</b><span>优先复用主题表、维表、指标；无模型先建语义层。模板组件、样式和 Excel 导入只减少设计工作，公共取数口径仍归语义层。</span></div></div><div class="hx-pane" data-hxpane="4"><div class="table-wrap "><table><thead><tr><th>治理项</th><th>主要要求</th></tr></thead><tbody><tr><td>归口管理</td><td>统一受理、登记、排期</td></tr><tr><td>目录命名</td><td>按业务域建目录，统一规则与编号</td></tr><tr><td>权限</td><td>按机构角色配置，敏感数据脱敏、水印</td></tr><tr><td>变更发布</td><td>统一版本管理，保留记录和回退</td></tr><tr><td>运行</td><td>调度、订阅、异常提醒、性能跟踪</td></tr><tr><td>生命周期</td><td>新建→评审→发布→运行→评估→下线</td></tr></tbody></table></div></div><div class="hx-pane" data-hxpane="5"><div class="table-wrap "><table><thead><tr><th>阶段</th><th>工作</th><th>成果</th></tr></thead><tbody><tr><td>Q1</td><td>部署、盘点、语义层、试点</td><td>清册与试点上线</td></tr><tr><td>Q2</td><td>批量迁移、比对</td><td>第一批完成</td></tr><tr><td>Q3</td><td>新增统一开发、推广</td><td>规范上线与培训</td></tr><tr><td>Q4</td><td>全量切换、旧表下线、评价</td><td>统一完成与评价报告</td></tr></tbody></table></div><div class="hx-callout amber"><b>启动条件</b><span>Q1 试点依赖授权、许可、环境和发布窗口；Q4 全量切换按进度和逐张核验执行。</span></div></div><div class="hx-pane" data-hxpane="6"><div class="hx-kpis"><div class="glass-card hx-kpi"><b>01</b><span>业务不中断</span><small>存量逐张并行</small></div><div class="glass-card hx-kpi"><b>02</b><span>入口统一</span><small>报表收拢核心</small></div><div class="glass-card hx-kpi"><b>03</b><span>口径统一</span><small>一处定义多处引用</small></div><div class="glass-card hx-kpi"><b>04</b><span>效率提升</span><small>模型复用拖拽设计</small></div><div class="glass-card hx-kpi"><b>05</b><span>成本下降</span><small>旧表与重复表下线</small></div><div class="glass-card hx-kpi"><b>06</b><span>信创基础</span><small>数据库浏览器适配</small></div></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide19" data-title="AI 能力建设与业务智能化改造方案" data-section="第三章 · 3.7" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第三章 · 3.7</div><h2 class="content-title">AI 能力建设与业务智能化改造方案</h2><p class="hx-lead">首批选择重复录入多、核对耗时、结果可独立验证的工作。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">3.7.1 核心业务场景</button><button class="sheet-tab" data-hxtab="1">3.7.2 智能体承接</button><button class="sheet-tab" data-hxtab="2">3.7.3 AI 辅助研发</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-ai4"><section class="glass-card hx-card"><h3>租金表智能试算</h3><p>从已选材料提取融资金额、起租日、期限、支付频率和利率条件。材料只写“按季支付”而首期不足一季时，提示核实首期收租日和计息方式。</p><p>经办人员补齐条件后调用核心已有计租程序。比较调整首期收租日前后方案时保留原方案，只改指定条件，逐期列示计息天数、应收金额和尾差，并支持点选差异期次查看依据。</p><div class="hx-case"><b>控制边界</b><span>正式金额由计租程序计算，试算结果与已生效租金计划分开保存。</span></div></section><section class="glass-card hx-card"><h3>智能核算与差异分析</h3><p>针对“本月计提为何与上月不同”，按合同和核算期间调取有效租金计划、合同变更、核销记录和计提明细。</p><p>当月同时存在调息和部分收款时，分别列示生效日期、计提基数和计息区间，标明各项差异对应单据。核对金额取自核心程序。</p><div class="hx-case"><b>控制边界</b><span>无法解释的差额列为待查项，不据此自动调账，也不替代财务系统记账。</span></div></section><section class="glass-card hx-card"><h3>批复解析与结构化管理</h3><p>在批复登记页面提取项目主体、额度、期限、担保条件、放款前提及放款后落实要求，逐项关联原文。</p><p>补充或变更条款时并列显示新旧依据，保留“除非”“不得”等限制性表述。核实后的字段复用于合同录入及放款核验。</p><div class="hx-case"><b>控制边界</b><span>批复要求每次放款后补资料时，按实际放款批次分别生成待办。</span></div></section><section class="glass-card hx-card"><h3>审批辅助与自动批复</h3><p>对有明确结论的项目按有效模板生成批复草案，逐项核对决议与文本中的金额、期限和附加条件。</p><p>制度允许、授权明确且条件可逐项核验的标准事项，可由规则引擎验条件、流程引擎按权限办理并留存依据。</p><div class="hx-case"><b>控制边界</b><span>材料冲突、条件例外或涉及信用判断转人工；模型文字本身不产生审批效力。</span></div></section></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-flow"><div class="flow "><span>三类资产盘点</span><i>›</i><span>版本与资料核对</span><i>›</i><span>脱敏样本复现</span><i>›</i><span>独立修改</span><i>›</i><span>结果比较与恢复</span></div></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>承接要求</h3><p>核对入口、模型、工作流、提示词、知识库、工具、权限；差异区分资料、模型、流程和程序；更新前复测金额单位、否定条款、例外条件。</p></section><section class="glass-card hx-card"><h3>退路</h3><p>关键遗漏或服务不可用时停用辅助功能，保留原录入、试算、审批路径；恢复前核清影响并复验。</p></section></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-case"><b>第 99765 号代付人子合同核销</b><span>对照自动/手动/手工入口 → 找候选合同差异 → 产品确认范围 → 编码智能体修改 → 边界校验与回归 → 独立测试 → 评审与知识更新</span></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>度量</h3><p>相近复杂度需求对比定位、开发、测试准备用时，同时核查评审返工、遗漏场景、投产后缺陷。</p></section><section class="glass-card hx-card"><h3>沉淀</h3><p>有效检查方法转为项目测试脚本，后续版本复用。</p></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide20" data-title="总体计划" data-section="第四章 · 4.1" data-chart="gantt">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.1</div><h2 class="content-title">总体计划</h2><p class="hx-lead">上半年以服务接续为重点，下半年以真实运行验证交接并按条件分批交付专项。</p>
+<div class="hx-body"><div class="hx-gantt glass-card"><div id="chartHxGantt" class="hx-chart"></div></div><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">上半年 1—6 月</button><button class="sheet-tab" data-hxtab="1">下半年 7—12 月</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="table-wrap hx-table"><table><thead><tr><th>月份</th><th>工作重点</th><th>当月成果及后续用途</th></tr></thead><tbody><tr><td>1 月</td><td>核对现网应用、接口、重要批次、待办事项和实际维护岗位</td><td>维护对象初表；识别提前交接岗位和重要运行时点</td></tr><tr><td>2 月</td><td>核实核心规则、存量报表、资产接口、智能体及已知需求</td><td>估算依据、首批样本、外部依赖，供 3 月立项</td></tr><tr><td>3 月</td><td>配合立项；按专项条件推进 ABI 部署和试点</td><td>立项支撑、交接底表、试点结果；安排 4 月交出接收</td></tr><tr><td>4 月</td><td>集中岗位交接与跟岗；处理知识缺口；启动首批报表迁移</td><td>主备关系、资料覆盖初查、待复现案例</td></tr><tr><td>5 月</td><td>独立修改、恢复演练、验证智能体和报表样本</td><td>交叉核查知识库、版本和验证记录；补正关键缺口</td></tr><tr><td>6 月</td><td>核对增量变更和在办事项；完成切换；检查首批报表</td><td>交接范围、知识库首版、责任生效记录、首次观察安排</td></tr></tbody></table></div><div class="hx-flow"><div class="flow "><span>3 月立项支撑</span><i>›</i><span>4 月岗位交接</span><i>›</i><span>5 月独立验证</span><i>›</i><span>6 月责任切换</span></div></div></div><div class="hx-pane" data-hxpane="1"><div class="table-wrap hx-table"><table><thead><tr><th>月份</th><th>工作重点</th><th>当月成果及后续用途</th></tr></thead><tbody><tr><td>7 月</td><td>跟踪首个完整周期；复核临时补丁、遗留事件和首批独立发布</td><td>核实交接结论，确定可实施改进和需求版本</td></tr><tr><td>8 月</td><td>推进资产接口联合验证、重复异常治理、ABI 新增报表和信创基础适配</td><td>接口差异、目标环境限制、版本验证结果</td></tr><tr><td>9 月</td><td>核查资产增量，比较适配结果，开展报表培训和智能应用验证</td><td>可推广范围、待补测项、Q4 实施建议</td></tr><tr><td>10 月</td><td>安排条件成熟联动需求和报表切换；复核备份；智能辅助试用</td><td>新旧结果、例外清单、后续切换次序</td></tr><tr><td>11 月</td><td>复核剩余报表；目标环境恢复演练；跨年配置和低频任务</td><td>验证后切换、未满足条件处置建议、年终保障计划</td></tr><tr><td>12 月</td><td>保障年终运行，核定报表迁移和全年交付，衔接跨年事项</td><td>年度结果、在途版本、下一年度优先工作</td></tr></tbody></table></div><div class="hx-flow"><div class="flow "><span>7 月首个周期</span><i>›</i><span>8 月资产治理</span><i>›</i><span>9 月推广依据</span><i>›</i><span>Q4 条件切换</span><i>›</i><span>12 月跨年交付</span></div></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide21" data-title="人员配备、分工与储备机制" data-section="第四章 · 4.2" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.2</div><h2 class="content-title">人员配备、分工与储备机制</h2><p class="hx-lead">岗位备份从可以独立完成的一项具体工作开始培养。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">4.2.1 组织与配置</button><button class="sheet-tab" data-hxtab="1">4.2.2 模块分工</button><button class="sheet-tab" data-hxtab="2">4.2.3 备份与专项</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-org"><div class="glass-card hx-count"><b>12</b><span>人 · 含继续参与的本方人员</span><small>原协作方过渡人员不重复计入</small></div><div class="table-wrap org-table"><table><thead><tr><th>岗位</th><th>人数</th><th>主要职责</th><th>备份重点</th></tr></thead><tbody><tr><td>项目经理</td><td>1</td><td>统筹范围、进度、交接窗口、跨方协作，汇总确认意见</td><td>未决事项、风险、协调路径可接续</td></tr><tr><td>技术经理</td><td>1</td><td>架构、技术路线、代码评审、发布风险、疑难故障</td><td>跨模块评审、架构决策与恢复依据</td></tr><tr><td>产品经理</td><td>1</td><td>需求分析、规则梳理、产品方案、业务知识库</td><td>核查退出人员资料与功能、需求对应</td></tr><tr><td>全栈研发</td><td>6</td><td>前后端、公共组件、流程、报表、接口、调度、缺陷</td><td>交叉走查、按模块主备、验证定位能力</td></tr><tr><td>测试岗</td><td>2</td><td>测试分析、用例、功能与接口测试、回归和复测</td><td>独立核结果、维护回归资产和未覆盖场景</td></tr><tr><td>测试运维岗</td><td>1</td><td>巡检、调度告警、部署恢复，并承担环境验证和测试</td><td>生产优先，与测试岗衔接，关键操作复核</td></tr></tbody></table></div></div><div class="hx-callout"><b>产品经理衔接</b><span>拟优先衔接李玲卫，计入 1 名编制；结合本人意愿、协作关系和到岗手续落实。时点不一致时，骨干与测试负责人先整理规则依据，安排代理。</span></div></div><div class="hx-pane" data-hxpane="1"><div class="table-wrap mod-table"><table><thead><tr><th>方向</th><th>人数</th><th>主责</th><th>协作与备份</th></tr></thead><tbody><tr><td>合同与资金核算</td><td>2</td><td>报价、租金表、调息、收款核销、计息罚息</td><td>两人交叉计算与交易路径；技术经理复核关键规则</td></tr><tr><td>客户与项目</td><td>1</td><td>客户、尽调、立项、审批、征信</td><td>与租后方向交叉熟悉流程和权限</td></tr><tr><td>租后与资产</td><td>1</td><td>租赁物、抵质押、登记、预警、资产变化</td><td>与接口方向核对关联对象和反馈</td></tr><tr><td>报表与税务</td><td>1</td><td>发票税务、帆软存量、ABI 模型与模板</td><td>与核算复核指标，与测试核验范围</td></tr><tr><td>接口与公共组件</td><td>1</td><td>外部适配、调度、文件、消息、公共组件</td><td>模块承担业务结果核实；技术经理协调平台备份</td></tr></tbody></table></div><div class="hx-callout amber"><b>月末核销异常 + 同日发布</b><span>测试运维保现场，核算追已处理范围，接口追反馈，两测试分别回归和复现，技术经理判断同程序，项目经理调整发布范围。</span></div></div><div class="hx-pane" data-hxpane="2"><div class="hx-kpis"><div class="glass-card hx-kpi"><b>产品备份</b><span>调息规则</span><small>按资料解释</small></div><div class="glass-card hx-kpi"><b>核算备份</b><span>部分核销</span><small>按单号定位</small></div><div class="glass-card hx-kpi"><b>发布备份</b><span>正确制品</span><small>说明恢复顺序</small></div><div class="glass-card hx-kpi"><b>生产执行</b><span>授权复核</span><small>不沿用个人凭据</small></div></div><div class="hx-callout green"><b>专项支持</b><span>报表迁移、国产数据库、公共组件升级按工作量协调专业支持；提前说明问题、窗口、交还内容。厂商协查由本项目指定人员跟进。</span></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide22" data-title="2027 年第一季度计划" data-section="第四章 · 4.3" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.3</div><h2 class="content-title">2027 年第一季度计划</h2><p class="hx-lead">第一季度围绕 3 月立项准备，核清维护范围、接续岗位、工作量依据和第二季度共同参与事项。</p>
+<div class="hx-body"><div class="table-wrap evidence-table"><table><thead><tr><th>材料</th><th>主要内容</th><th>供立项评审判断</th></tr></thead><tbody><tr><td>服务范围说明</td><td>按已在维护、需正式接收、在建事项、新增专项分列</td><td>项目覆盖应用及外部协作界面</td></tr><tr><td>工作量及资源依据</td><td>岗位投入、日常支持、集中交接、联调与测试</td><td>持续服务与一次性建设是否分清，有无重复投入</td></tr><tr><td>项目实施安排</td><td>关键人员窗口、6 月接续条件、业务时点与专项依赖</td><td>现有服务是否持续，关键岗位变化如何处理</td></tr><tr><td>成果核验建议</td><td>在用版本、规则样本、独立修改、恢复演练、交付记录</td><td>如何判断服务能力已经形成</td></tr><tr><td>专项计划</td><td>ABI 试点迁移、资产对接、信创、智能体接续与应用</td><td>哪些可同步开展，哪些需单独保障窗口</td></tr></tbody></table></div><div class="hx-cols three"><section class="glass-card hx-card"><h3>1 月｜保存现场</h3><p>从近期部署记录核对工程、版本、配置；仓库无语录的补丁先保存制品和发布线索；沿生产工单识别共同维护，形成同一业务日历。</p></section><section class="glass-card hx-card"><h3>2 月｜样本边界</h3><p>逐项核实需求、资产接口、报表清册、目标环境和智能体；样本优先多入口且近期仍变更；个别合同历史结果先核依据和期间。</p></section><section class="glass-card hx-card"><h3>3 月｜投入测算</h3><p>日常服务、交接、增量建设分别估算；不具备条件的范围写明影响因素，不按需求条数折算人月；记录立项期新增版本和差异。</p></section></div><div class="hx-callout green"><b>一季度末转接</b><span>应用岗位清单转 4 月交接底表，现有样本转 5 月验证起点，版本和风险转 6 月复查依据。</span></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide23" data-title="2027 年第二季度计划" data-section="第四章 · 4.4" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.4</div><h2 class="content-title">2027 年第二季度计划</h2><p class="hx-lead">4 月明确窗口和覆盖，5 月独立验证，6 月补验切换，真实运行观察转入 7 月。</p>
+<div class="hx-body"><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">4.4.1 4月覆盖</button><button class="sheet-tab" data-hxtab="1">4.4.2 5月验证</button><button class="sheet-tab" data-hxtab="2">4.4.3 6月切换</button><button class="sheet-tab" data-hxtab="3">4.4.4 首次观察</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="hx-cols two"><div class="table-wrap apr-table"><table><thead><tr><th>覆盖对象</th><th>4 月材料或线索</th><th>5 月验证</th></tr></thead><tbody><tr><td>关键业务规则</td><td>有效依据、历史例外、适用合同、程序入口、维护人</td><td>独立解释并复现计算或状态变化</td></tr><tr><td>应用及公共组件</td><td>投产标签、制品、分支、配置、构建依赖、补丁</td><td>独立构建、受控部署、补丁同步</td></tr><tr><td>接口及批处理</td><td>任务依赖、执行记录、原始关联号、异常和恢复限制</td><td>识别范围，给出恢复复核步骤</td></tr><tr><td>报表及模板</td><td>当前版本、参数、数据时点、调度、使用范围</td><td>按实际样张查取数与权限</td></tr><tr><td>在用智能体</td><td>流程、模型、知识库、接口、权限、脱敏样本</td><td>改一项规则，核对前后结果，恢复版本</td></tr><tr><td>未结事项</td><td>原单号、进度、已执行动作、外部待查内容</td><td>说明下一步和不应重复的操作</td></tr></tbody></table></div><section class="glass-card hx-card"><h3>四月控制</h3><p>按退出日期倒排交付、跟岗、独立操作和补正复验；每对象明确主责、复核、备份；公共实现只登记一次但各入口核对条件；立即影响资金或出报的缺口单列。</p></section></div></div><div class="hx-pane" data-hxpane="1"><div class="hx-cols two"><div class="table-wrap may-table"><table><thead><tr><th>验证环节</th><th>独立操作</th><th>其他岗位核实</th></tr></thead><tbody><tr><td>计划版本</td><td>找调息前后计划，识别生效与保留期次</td><td>适用依据、各期金额、尾差、未变结果</td></tr><tr><td>部分核销</td><td>从一笔收款定位合同、计划和单据</td><td>已核与剩余对应同一对象，重复反馈未再分配</td></tr><tr><td>罚息影响</td><td>定位日期、基数、利率、历史规则，解释计算原因</td><td>预期有依据，不把个别条件扩大</td></tr><tr><td>维护能力</td><td>隔离分支演示条件调整，说明入口并回归</td><td>覆盖应变与不应变合同，可恢复原版</td></tr></tbody></table></div><section class="glass-card hx-card"><h3>重点演练</h3><p>调息后部分核销：保留调息前计划、依据和生效日，判断试算或正式计划，再核分配期次、未收范围和罚息。报表在同数据时点、参数、权限下比较帆软/ABI。演练隔离，不向外部发送真实指令。</p></section></div></div><div class="hx-pane" data-hxpane="2"><div class="table-wrap "><table><thead><tr><th>交接判断</th><th>可供核对的结果</th><th>存在缺口时</th></tr></thead><tbody><tr><td>应用可维护</td><td>运行程序对应维护版本，接收人完成受控修改与构建</td><td>补查临时发布和依赖，未验证关键程序不统计</td></tr><tr><td>知识可使用</td><td>关键规则有来源、样本和复核，非原作者可重复操作</td><td>补遗漏入口；争议注明范围并保留有效方式</td></tr><tr><td>生产有人接续</td><td>告警可达、主备明确，在跑作业和待查有跟踪人</td><td>优先备用支持和授权，避免同一动作两个执行主体</td></tr><tr><td>工作可继续</td><td>在建需求、事件、待发布版本沿用原编号，后续明确</td><td>可办事项由接收人接续，阻断事项专项处理</td></tr></tbody></table></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>增量补验</h3><p>技术经理比较计划接收版本与实际投产版本；5 月后新增急修、配置、接口、智能体工作流、新报表按影响补验。</p></section><section class="glass-card hx-card"><h3>切换结论</h3><p>保留接管范围、生效时点、知识库首版、交叉验证、未结事项；资料取得时间与实际接管时间分开登记。</p></section></div></div><div class="hx-pane" data-hxpane="3"><div class="hx-flow large"><div class="flow "><span>首个工作日</span><i>›</i><span>日终批次</span><i>›</i><span>近期发布</span><i>›</i><span>集中收租/月结/季报</span><i>›</i><span>7 月延续事项</span></div></div><div class="hx-cols two"><section class="glass-card hx-card"><h3>真实触发</h3><p>按真实业务日期观察，不为取得记录提前触发；切换后仍按原流程运行的帆软保留维护安排。</p></section><section class="glass-card hx-card"><h3>7 月接续</h3><p>未到期观察项注明触发条件、应核结果、负责岗位；真实运行与演练不同之处补入知识库并检查同类应用。</p></section></div></div></div></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide24" data-title="2027 年第三季度计划" data-section="第四章 · 4.5" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.5</div><h2 class="content-title">2027 年第三季度计划</h2><p class="hx-lead">用首个完整周期的真实结果检验接管质量，形成可推广范围和下一阶段实施依据。</p>
+<div class="hx-body"><div class="hx-cols three"><section class="glass-card hx-card"><h3>7 月｜首个完整周期</h3><ul><li>统一受理开发运维，优先检查首个周期业务、后台和报表；重点追踪仅模拟验证事项。</li><li>临时依赖个人工作由备份再次操作。</li><li>首个独立版本选规则明确、回归可靠、可恢复需求，试用 AI 编码测试，反查需求、代码、测试、制品、配置和原生产修复。</li></ul></section><section class="glass-card hx-card"><h3>8 月｜资产与治理</h3><ul><li>覆盖新增、多标的物部分变更、反馈迟到、重复推送、失败恢复。</li><li>历史差异先分统计口径、对象关联或信息缺失，不全量重发。</li><li>重复人工事项关联故障、批次、版本找共因；提示培训可解决则不复杂改造。</li></ul></section><section class="glass-card hx-card"><h3>9 月｜推广依据</h3><ul><li>复验信创与局部优化，开发培训新增报表。</li><li>优先验证租金试算和批复结构，抽查限制条款、人工修订和用时。</li><li>季末分别说明运行收益、真实联调与未测范围、报表、信创差异、需求进展，只将可比且可恢复改造纳入建议。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide25" data-title="2027 年第四季度计划" data-section="第四章 · 4.6" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.6</div><h2 class="content-title">2027 年第四季度计划</h2><p class="hx-lead">复核真实收益、安排条件成熟切换、保障年终和跨年交付。</p>
+<div class="hx-body"><div class="hx-cols three"><section class="glass-card hx-card"><h3>10 月｜效果与备份</h3><ul><li>相近日期、负荷、版本对比接管前后。</li><li>查重复问题、下游可用性、关键需求是否仍依赖个人。</li><li>耗时未缩短但减少人工干预也记录收益。</li><li>备份岗位用最新知识库独立判断，资料陈旧则查未同步发布。</li></ul></section><section class="glass-card hx-card"><h3>11 月｜重点切换准备</h3><ul><li>报表按清册逐张处理，低频监管报表提前比对。</li><li>信创和微服务按负荷、独立部署、恢复演练安排。</li><li>智能场景分批开放，验证一致性、遗漏、耗时、差异解释和批复草案。</li><li>专项投产避开年终关键窗口。</li></ul></section><section class="glass-card hx-card"><h3>12 月｜年终与跨年</h3><ul><li>检查年度参数、跨年作业、证书、报表时间取值、外部日历。</li><li>未发生低频场景结合历史样本检验。</li><li>跨年任务保留原批次与跟踪关系。</li><li>成果按已交接、已投产、试点/联调、待验证分列；未结事项保原单号、版本、剩余依赖和建议。</li></ul></section></div></div></div></div></div></section><section class="slide slide-content hx-slide" id="slide26" data-title="已知需求规划" data-section="第四章 · 4.7" data-chart="">
+<div class="slide-wrapper"><div class="slide-inner"><div class="content-wrapper hx-content">
+<div class="hx-kicker">第四章 · 4.7</div><h2 class="content-title">已知需求规划</h2><p class="hx-lead">20 项现有需求逐项保留，建议季度用于组织准备和实施资源。</p>
+<div class="hx-body"><div class="hx-reqnote"><div><b>清单口径</b><span>现有清单 3 项待确认、17 项未开始；20—30 项为整体规模估计，建议季度不是固定上线日期。</span></div><div><b>优先级</b><span>监管或明确业务时点优先；三项待确认仍需提前核规则与影响范围。</span></div><div><b>去重边界</b><span>专项不增加条数；#48146、#49350 不能用资产接口结果替代；跨系统沿用原单号。</span></div></div><div class="hx-tabs"><div class="sheet-tabs hx-tabbar"><button class="sheet-tab active" data-hxtab="0">需求 1—10</button><button class="sheet-tab" data-hxtab="1">需求 11—20</button></div><div class="hx-panes"><div class="hx-pane active" data-hxpane="0"><div class="table-wrap hx-table req"><table><thead><tr><th>编号 / 状态</th><th>原需求标题</th><th>工作计划</th><th>重点核验</th></tr></thead><tbody><tr><td>#105015<br>待确认</td><td>不良项目相关优化需求</td><td>Q2 核实口径，Q3—Q4 分步验证渠道费、月中计提及呆账核销</td><td>不良期间渠道费、结清补提、核销后停计、财务末节点本金余额及减值公式</td></tr><tr><td>#101372<br>待确认</td><td>建立独立逾期上报模块</td><td>Q2 明确范围，Q3 验证独立上报与自动跑批</td><td>原查询保留；报送时点、失败接续及重复上报控制</td></tr><tr><td>#99765<br>待确认</td><td>租金核销逻辑优化</td><td>Q2 准备代付样本，Q3 核实调整子合同关联范围</td><td>对照自动、手动、手工入口；检查 -dc、-bdc 等子合同</td></tr><tr><td>#99921<br>未开始</td><td>征信查询接口改造</td><td>Q2 核角色绑定与中征码字段，Q3 联调</td><td>客户角色、场景和查询原因匹配；承租人必填中征码</td></tr><tr><td>#99416<br>未开始</td><td>租赁业务付款</td><td>Q3 按付款类型调整附言录入与传递</td><td>租赁业务保留原附言；其他类型核对输入限制与接口取值</td></tr><tr><td>#98067<br>未开始</td><td>外币业务核销优化</td><td>Q3 验证美元当月流水与手续费，Q4 条件成熟联测冲抵红冲</td><td>同日同额不合并；押金冲抵超额提示、后续记录范围、冲正关联</td></tr><tr><td>#97667<br>未开始</td><td>合同管理功能需求</td><td>Q3 梳理模板授权与版本，Q4 核对法审统计</td><td>部门和人员下载权限、现行模板、审核类型；经营租赁侧单列</td></tr><tr><td>#94917<br>未开始</td><td>其他收支计划增加税额补偿</td><td>Q3 核实口径，Q4 验证报价明细与凭证联动</td><td>由收支计划追至凭证规则，核对历史方案结果</td></tr><tr><td>#93881<br>未开始</td><td>改进需求提报</td><td>Q2 复现不规则美元调息，Q3 验证租金通知书</td><td>重算有效计划、通知书取值与重复生成控制</td></tr><tr><td>#92924<br>未开始</td><td>国别限额流程优化</td><td>Q3 明确节点，Q4 安排直租签约及放款联调</td><td>已有申请引用、新申请发起与重复审批控制</td></tr></tbody></table></div></div><div class="hx-pane" data-hxpane="1"><div class="table-wrap hx-table req"><table><thead><tr><th>编号 / 状态</th><th>原需求标题</th><th>工作计划</th><th>重点核验</th></tr></thead><tbody><tr><td>#89028<br>未开始</td><td>工作助手舆情提醒重要标签（企业预警通）</td><td>Q3 联调重要等级与舆情提醒</td><td>主体映射、缺值处理、现有风险标签并存方式</td></tr><tr><td>#88841<br>未开始</td><td>利率调整方式</td><td>Q2 核重签条款，Q3 验证指定项目 LPR 生效日期</td><td>兴义市阳光电力投资、贵州金州电力 5 亿元项目按公布日起调整；其他项目不受影响</td></tr><tr><td>#88386<br>未开始</td><td>外部风险查询切换为企查查</td><td>Q2 确认数据授权，Q3 验证替换风报后的查询范围</td><td>报审与变更中承租人、担保人和合作方展示；区分无记录与查询失败</td></tr><tr><td>#67491<br>未开始</td><td>企业查询表增加查询申请发起时间</td><td>Q3 补充申请发起时间与风险预警审批场景</td><td>取提交领导审批的时间；区分暂存、首次提交、退回重提</td></tr><tr><td>#63833<br>未开始</td><td>合同变更与征信更新流程串联</td><td>Q3 核审批节点，Q4 联测变更与征信更新</td><td>以变更完成和有效租金计划为据，防止重复创建子流程</td></tr><tr><td>#55693<br>未开始</td><td>各业务系统调用被授权人手签章</td><td>Q3 核签章授权，Q4 优先联调上上签</td><td>签署人、被授权手签章、文件版本关联；其他系统分别验证</td></tr><tr><td>#49763<br>未开始</td><td>变更客户回访单内容</td><td>Q3 按现有回访单及关联问卷调整</td><td>保存、查看、问卷版本与历史记录展示</td></tr><tr><td>#49350<br>未开始</td><td>分次放款批复落实事项待办提醒</td><td>Q3 核起算规则，Q4 联调提醒与核验</td><td>各批次到期时间、落实状态；租赁物审核系统待办去重</td></tr><tr><td>#48146<br>未开始</td><td>应收租赁款明细增加资金标识及结清提醒</td><td>Q3 整理资金标识与单据号，Q4 联调结清和逾期提醒</td><td>部分/全部结清、审批岗位、逾期通知对象、资金标识与回执</td></tr><tr><td>#20902<br>未开始</td><td>全局：返回或关闭列表页不刷新</td><td>Q3 选取代表页面验证，再分批推广</td><td>放弃操作保留分页筛选；保存成功或权限变化时正确刷新</td></tr></tbody></table></div></div></div></div></div></div></div></div></section><section class="slide slide-end" id="slide27" data-title="结束语" data-section="第五章" data-chart=""><div class="slide-wrapper"><div class="slide-inner"><div class="end-content glass-card hx-end"><div class="end-badge">第五章 · 结束语</div><div class="end-title">让服务调整体现在每天的业务办理中</div><div class="end-line"></div><div class="hx-end-grid"><div><b>集中收租</b><span>一笔款项的处理进度能够查明</span></div><div><b>合同变更</b><span>一期租金的差异能够解释</span></div><div><b>跨系统问题</b><span>原事项有人接续、结果有据可查</span></div><div><b>人员不在现场</b><span>接替人员能从现行版本和维护记录找到办法</span></div></div><div class="end-sub">6 月：关键程序可维护 · 业务规则可验证 · 生产事项有人负责</div><div class="hx-end-rule"><span>报表迁移以出报结果为依据</span><span>资产对接以双方可核实状态为依据</span><span>架构与信创以结果一致、关键时点稳定为依据</span></div><div class="end-contact">北京亿信华辰软件有限责任公司 · 2027 年度</div></div></div></div></section></div><div class="topbar"><div class="hx-brand"><img src="../assets/huaxia.png" alt="华夏金融租赁"><i></i><img src="../assets/logo-esen.svg" alt="亿信华辰"></div><div class="topbar-center"><div class="nav-idx" id="navIdx" onclick="toggleNav()"><b id="navCurr">1</b><span class="sep">/</span><span id="navTotal">27</span><span class="arrow">▼</span></div><div class="topbar-title" id="topbarTitle">封面</div><div class="nav-drop" id="navDrop"></div></div></div><div id="prog"></div><div class="ftr"><div class="ftr-l">华夏金融租赁 × 亿信华辰 · 2027 年度开发与运维承接方案 · V6.0</div><div class="ftr-r"><button onclick="goSlide(cur-1)" id="prevBtn2">‹</button><span class="ftr-page"><span id="ftrCurr">1</span> / 27</span><button onclick="goSlide(cur+1)" id="nextBtn2">›</button></div></div><script>
+(function(){const slides=[...document.querySelectorAll('.slide')];let cur=0;const titles=slides.map(s=>s.dataset.title||'结束语');
+function buildNav(){const d=document.getElementById('navDrop');let h='',last='';slides.forEach((s,i)=>{const raw=s.dataset.section||'结束语';const sec=raw.startsWith('第一章')?'第一章 项目背景与承接目标':raw.startsWith('第二章')?'第二章 乙方服务内容与责任范围':raw.startsWith('第三章')?'第三章 项目承接、运行保障与持续改进方案':raw.startsWith('第四章')?'第四章 项目实施计划与资源保障':raw.startsWith('第五章')?'第五章 结束语':raw;if(sec!==last){h+='<div class="nd-grp">'+sec+'</div>';last=sec}h+='<div class="nd-item" data-goto="'+i+'"><span class="nd-item-num">'+(i+1)+'</span><span class="nd-item-label">'+titles[i]+'</span></div>'});d.innerHTML=h;d.querySelectorAll('[data-goto]').forEach(x=>x.onclick=()=>goSlide(+x.dataset.goto))}
+function scaleChart(){const e=document.getElementById('chartHxScale');if(!e)return null;if(e.__c)return e.__c;const c=echarts.init(e);e.__c=c;c.setOption({grid:{left:90,right:26,top:15,bottom:29},tooltip:{trigger:'axis'},xAxis:{type:'log',axisLabel:{fontSize:10}},yAxis:{type:'category',data:['数据表','Java文件','任务','有效合同','用户'].reverse(),axisLabel:{fontSize:11},axisLine:{show:false},axisTick:{show:false}},series:[{type:'bar',data:[1190,5000,110,350,400].reverse(),barWidth:18,itemStyle:{color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#7fd9ff'},{offset:1,color:'#0066ff'}]),borderRadius:[0,7,7,0]},label:{show:true,position:'right',fontWeight:700}}]});return c}
+function ganttChart(){const e=document.getElementById('chartHxGantt');if(!e)return null;if(e.__c)return e.__c;const c=echarts.init(e);e.__c=c;const tasks=[['立项',0,3,'#77b5f5'],['交接',3,7,'#0066ff'],['资产',4,9,'#0bbf8f'],['报表',0,12,'#7C4DFF'],['信创',5,11,'#ff9f1c'],['智能体',1,11,'#00b3ff'],['需求',2,12,'#ff6b81']];c.setOption({grid:{left:80,right:25,top:12,bottom:26},tooltip:{trigger:'item'},xAxis:{type:'value',min:0,max:12,interval:1,axisLabel:{formatter:v=>v===12?'12月':v+1+'月'}},yAxis:{type:'category',data:tasks.map(x=>x[0]).reverse(),axisLine:{show:false},axisTick:{show:false}},series:[{type:'custom',renderItem:(p,api)=>{const y=api.coord([0,api.value(0)])[1],a=api.coord([api.value(1),api.value(0)]),b=api.coord([api.value(2),api.value(0)]);return{type:'rect',shape:{x:a[0],y:y-8,width:b[0]-a[0],height:16,r:6},style:{fill:api.value(3),opacity:.86}}},encode:{x:[1,2],y:0},data:tasks.map((t,i)=>[6-i,t[1],t[2],t[3]])}]});return c}
+function initCharts(n){const s=slides[n];if(s.dataset.chart==='scale')setTimeout(()=>scaleChart()?.resize(),80);if(s.dataset.chart==='gantt')setTimeout(()=>ganttChart()?.resize(),80)}
+function goSlide(n){if(n<0||n>=slides.length||n===cur&&slides[n].classList.contains('active'))return;if(cur>=0)slides[cur].classList.remove('active');slides[n].classList.add('active');cur=n;navCurr.textContent=n+1;navTotal.textContent=slides.length;ftrCurr.textContent=n+1;topbarTitle.textContent=titles[n];prog.style.width=(n+1)/slides.length*100+'%';prevBtn2.disabled=n===0;nextBtn2.disabled=n===slides.length-1;document.querySelector('.ftr-page').innerHTML='<span id="ftrCurr">'+(n+1)+'</span> / '+slides.length;document.querySelectorAll('.nd-item').forEach(x=>x.classList.toggle('active',+x.dataset.goto===n));closeNav();initCharts(n);try{history.replaceState(null,'','#slide-'+(n+1))}catch(_){}}
+function toggleNav(){navDrop.classList.toggle('open');navIdx.classList.toggle('open')}function closeNav(){navDrop.classList.remove('open');navIdx.classList.remove('open')}
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-idx')&&!e.target.closest('.nav-drop'))closeNav()});document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key)){e.preventDefault();goSlide(cur+1)}if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();goSlide(cur-1)}});
+function activateTab(tab){const root=tab.closest('.hx-tabs');if(!root)return;root.querySelectorAll('.sheet-tab').forEach(b=>b.classList.toggle('active',b===tab));root.querySelectorAll('.hx-pane').forEach(p=>p.classList.toggle('active',p.dataset.hxpane===tab.dataset.hxtab));setTimeout(()=>root.querySelectorAll('.hx-pane.active .hx-chart').forEach(x=>x.__c&&x.__c.resize()),50)}document.querySelectorAll('.hx-tabs .sheet-tab').forEach(tab=>tab.addEventListener('click',e=>{e.preventDefault();activateTab(tab)}));document.addEventListener('click',e=>{const tab=e.target.closest('.hx-tabs .sheet-tab');if(tab){activateTab(tab);return}const nav=e.target.closest('[data-goto]');if(nav){e.preventDefault();e.stopPropagation();goSlide(+nav.dataset.goto)}});
+let sx=0;document.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>60)goSlide(cur+(dx<0?1:-1))},{passive:true});addEventListener('resize',()=>setTimeout(()=>document.querySelectorAll('.hx-chart').forEach(x=>x.__c&&x.__c.resize()),100));
+window.goSlide=goSlide;window.toggleNav=toggleNav;const qtab=Number(new URLSearchParams(location.search).get('tab'));if(Number.isFinite(qtab)&&qtab>=0){setTimeout(()=>{const ts=slides[cur].querySelectorAll('.hx-tabs .sheet-tab');if(ts[qtab])activateTab(ts[qtab])},50)}document.querySelectorAll('[data-goto]').forEach(x=>x.onclick=()=>goSlide(+x.dataset.goto));buildNav();document.querySelectorAll('[data-goto]').forEach(x=>x.onclick=()=>goSlide(+x.dataset.goto));const st=Math.max(0,Math.min(slides.length-1,Number((location.hash.match(/slide-(\d+)/)||[])[1]||1)-1));slides.forEach(x=>x.classList.remove('active'));slides[st].classList.add('active');cur=-1;goSlide(st);if(location.search.includes('clicktest'))setTimeout(()=>{const ts=[...document.querySelectorAll('#slide20 .sheet-tab')];const rr=ts[1].getBoundingClientRect();const hit=document.elementFromPoint(rr.left+rr.width/2,rr.top+rr.height/2);ts[1].click();const out=document.createElement('pre');out.id='clickResult';out.style.display='none';out.textContent='TAB '+document.querySelector('#slide20 .sheet-tab.active').textContent+' | '+[...document.querySelectorAll('#slide20 .hx-pane')].map(x=>getComputedStyle(x).display).join(',');let anc=[];for(let x=ts[1];x&&x!==document.body;x=x.parentElement)anc.push((x.id||x.className||x.tagName)+':'+getComputedStyle(x).pointerEvents);out.textContent+=' | ANC '+anc.join('<');out.textContent+=' | HIT '+(hit?hit.tagName+'#'+hit.id+'.'+hit.className+'<<'+hit.parentElement?.tagName+'#'+hit.parentElement?.id+'.'+hit.parentElement?.className:'null')+' | PE '+getComputedStyle(ts[1]).pointerEvents;document.body.appendChild(out)},100)}());
+</script></body></html>

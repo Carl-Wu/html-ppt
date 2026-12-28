@@ -19,6 +19,8 @@ cd /Users/kris/03_Tech/01_代码仓库/html-ppt && npx vite --host
 | 金融治理方案 · 第二部分      | [`/slides/finance-governance-part2.html`](http://localhost:5173/slides/finance-governance-part2.html) | 整体解决方案，44 页                                                              |
 | 2026 上半年工作汇报           | [`/slides/work-report.html`](http://localhost:5173/slides/work-report.html)                           | 金融业务创新中心上半年工作汇报（内嵌 Agent+Skill 架构页）                        |
 | Agent+Skill 技术体系          | [`/slides/agent-skill-arch.html`](http://localhost:5173/slides/agent-skill-arch.html)                 | 独立架构展示页（被 work-report 内嵌引用）                                        |
+| 华夏金租核心系统承接方案      | [`/slides/huaxia-core-system.html`](http://localhost:5173/slides/huaxia-core-system.html)             | 承接方案 720p 版：28 页，1280×720（16:9），由 1920×1080 画布等比缩放      |
+| 华夏金租承接方案 · 重构版  | [`/slides/huaxia-finance-lease-2027-v6.html`](http://localhost:5173/slides/huaxia-finance-lease-2027-v6.html) | 基于《1226 承接方案》的 28 页客户汇报版（复用 esen-financial 模板框架，双 Logo 顶栏，1920×1080） |
 
 > 注：200 态由 Vite dev server 提供。页面脚本与图表库（ECharts / Chart.js / Tailwind）从 `cdn.jsdelivr.net` 加载，需联网。
 
@@ -74,6 +76,8 @@ node scripts/export-finance-part2.mjs
 node scripts/export-pdf.mjs
 # Web3D 主应用（DAMA 决赛汇报）
 node scripts/export-dama-pdf.mjs
+# 华夏金租核心系统承接方案
+node scripts/export-huaxia-core-system.mjs
 ```
 
 逐页 PDF 输出到 `exports/_slides/`，合并成品输出到 `exports/`。脚本依赖：

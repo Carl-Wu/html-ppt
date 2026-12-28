@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>华夏金融租赁 · 融资租赁核心业务系统开发与运维承接方案（2027年度）</title>
+<script src="../assets/vendor/echarts.min.js"></script>
+<style>
+:root{--bg:#ffffff;--bg2:#f8fbff;--card-bg:rgba(255,255,255,0.92);--card-border:#d0e6ff;--card-border-hover:#0066FF;
+--brand:#0066FF;--brand-dim:rgba(0,102,255,0.08);--brand-light:rgba(0,102,255,0.04);
+--text:#2A3444;--text2:#687488;--text3:#8a94a6;--line:#e8f0fa;
+--shadow:0 2px 12px rgba(0,102,255,0.06);--shadow-hover:0 6px 24px rgba(0,102,255,0.10);
+--f1:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','PingFang SC','Helvetica Neue',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--f1);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ---------- 背景 ---------- */
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,#ffffff 0%,#f0f7ff 40%,#e8f4ff 65%,#e0f2ff 100%);overflow:hidden}
+.bg-shape{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35}
+.bg-shape-1{width:520px;height:520px;background:radial-gradient(circle,rgba(0,102,255,.08),transparent 70%);top:-160px;left:-120px;animation:shapeFloat 18s ease-in-out infinite}
+.bg-shape-2{width:380px;height:380px;background:radial-gradient(circle,rgba(0,102,255,.05),transparent 70%);top:-80px;left:180px;animation:shapeFloat 22s ease-in-out infinite reverse}
+.bg-shape-3{width:280px;height:280px;background:radial-gradient(circle,rgba(0,153,255,.04),transparent 70%);bottom:60px;right:120px;animation:shapeFloat 25s ease-in-out infinite}
+@keyframes shapeFloat{0%,100%{transform:translate(0,0)}33%{transform:translate(20px,-24px)}66%{transform:translate(-12px,18px)}}
+
+#deck{position:fixed;inset:0;z-index:10}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;background:transparent}
+.slide.active{display:flex;animation:slideReveal .6s cubic-bezier(.22,.61,.36,1)}
+@keyframes slideReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.slide-wrapper{position:absolute;inset:0;display:flex;flex-direction:column;z-index:1}
+.slide-inner{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;padding:60px 48px 40px}
+.slide-inner::-webkit-scrollbar{width:6px}
+.slide-inner::-webkit-scrollbar-thumb{background:rgba(0,102,255,.2);border-radius:3px}
+.slide-cover .slide-wrapper,.slide-toc .slide-wrapper,.slide-end .slide-wrapper{justify-content:center;align-items:center}
+.slide-cover .slide-inner,.slide-toc .slide-inner,.slide-end .slide-inner{position:relative;padding:60px 48px 40px;justify-content:center;align-items:center}
+.slide-content .slide-inner{padding:60px 48px 40px;min-height:0}
+#slide0 .slide-inner,#slide27 .slide-inner{background:transparent}
+#slide0 .cover-content,#slide27 .end-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#slide0 .cover-title,#slide27 .end-title{color:var(--text)}
+#slide0 .cover-subtitle,#slide27 .end-sub{color:var(--text2)}
+#slide0 .cover-meta-item{background:rgba(0,102,255,.06);border-color:rgba(0,102,255,.16);color:var(--text2);box-shadow:none}
+#slide0 .cover-divider,#slide27 .end-line{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+
+.glass-card{background:var(--card-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);transition:border-color .35s ease,box-shadow .35s ease}
+.glass-card:hover{border-color:var(--brand);box-shadow:var(--shadow-hover)}
+
+/* ---------- 顶栏（每页固定双 Logo） ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;height:48px;display:flex;align-items:center;padding:0 20px;gap:12px;
+  background:url('../assets/title-bg.png') left top / auto 48px no-repeat,linear-gradient(90deg,#e7f1ff 0%,#ffffff 32%,#f3f8ff 68%,#e7f1ff 100%);
+  backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-bottom:1px solid var(--card-border)}
+.hx-brand{display:flex;align-items:center;gap:14px;flex-shrink:0;padding-left:0}
+.hx-brand img{height:26px;width:auto;display:block}
+img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
+.hx-brand img.esen{height:21px;opacity:.92}
+.hx-brand i{width:1px;height:20px;background:var(--card-border)}
+.topbar-right{margin-left:auto;font-size:12.5px;color:var(--text3);letter-spacing:.5px;flex-shrink:0}
+.nav-idx{display:flex;align-items:center;gap:5px;cursor:pointer;height:30px;padding:0 12px;border:1px solid var(--card-border);border-radius:6px;background:var(--brand-light);transition:all .3s;flex-shrink:0}
+.nav-idx:hover{border-color:var(--brand);background:var(--brand-dim)}
+.nav-idx b{font-size:15px;color:var(--brand);font-weight:600;font-feature-settings:"tnum"}
+.nav-idx .sep{color:var(--text2);font-size:13px}
+.nav-idx .arrow{font-size:9px;color:var(--text3);transition:transform .3s;margin-left:4px}
+.nav-idx.open .arrow{transform:rotate(180deg)}
+.topbar-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;max-width:56%}
+.topbar-title{font-size:15.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-weight:400;letter-spacing:.2px}
+.nav-drop{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:101;
+  background:rgba(255,255,255,.98);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border:1px solid var(--line);border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.06);padding:6px 0;display:none;flex-direction:column;max-height:calc(1080px - 60px);overflow-y:auto;min-width:440px;max-width:860px}
+.nav-drop.open{display:flex}
+.nd-grp{padding:10px 18px 4px;font-size:12.5px;font-weight:600;color:var(--text3);letter-spacing:1px;border-top:1px solid var(--line);margin-top:6px}
+.nd-grp:first-child{border-top:none;margin-top:0}
+.nd-item{display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:6px;cursor:pointer;transition:all .2s;border-left:3px solid transparent;margin:2px 8px}
+.nd-item:hover{background:var(--brand-light)}
+.nd-item.active{background:var(--brand-dim);border-left-color:var(--brand)}
+.nd-item-num{font-size:13.5px;font-weight:500;color:var(--text3);width:22px;text-align:right;flex-shrink:0;font-feature-settings:"tnum"}
+.nd-item-label{font-size:15px;color:var(--text);line-height:1.4;white-space:nowrap}
+.nd-item.active .nd-item-label{color:var(--brand);font-weight:600}
+#prog{position:fixed;top:48px;left:0;z-index:99;height:2px;background:linear-gradient(90deg,#4da3ff,#0066FF);transition:width .5s cubic-bezier(.22,.61,.36,1)}
+.ftr{position:fixed;bottom:0;left:0;right:0;z-index:50;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  background:linear-gradient(90deg,#e7f1ff 0%,#ffffff 32%,#f3f8ff 68%,#e7f1ff 100%);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.06)}
+.ftr-l{font-size:11.5px;color:var(--text2);letter-spacing:1.2px;font-weight:500}
+.ftr-r{display:flex;align-items:center;gap:8px}
+.ftr-r button{background:none;border:none;color:var(--text2);font-size:20px;cursor:pointer;padding:0 4px;transition:color .3s;line-height:1}
+.ftr-r button:hover:not(:disabled){color:var(--brand)}
+.ftr-r button:disabled{opacity:.25;cursor:default}
+.ftr-page{font-size:13px;color:var(--text);font-weight:500;min-width:44px;text-align:center;font-feature-settings:"tnum"}
+
+/* ---------- 封面 / 结束 ---------- */
+.cover-content{text-align:center;padding:52px 60px;max-width:1120px}
+.cover-tagline{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:26px}
+.cover-tagline img{height:40px;width:auto}
+.cover-tagline i{width:1px;height:34px;background:var(--card-border)}
+.cover-tagline img[src*="huaxia.png"]{height:50px}
+.cover-kicker{font-size:13px;letter-spacing:6px;color:var(--brand);font-weight:600;margin-bottom:14px}
+.cover-title{font-size:46px;font-weight:800;color:var(--text);line-height:1.25;margin-bottom:6px;letter-spacing:-.5px}
+.cover-divider{width:40px;height:2px;background:var(--brand);margin:20px auto}
+.cover-subtitle{font-size:19px;color:var(--text2);font-weight:400;margin-bottom:30px;line-height:1.5}
+.cover-meta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+.cover-meta-item{display:flex;align-items:center;gap:7px;font-size:16.5px;color:var(--text2);background:var(--brand-light);padding:7px 18px;border-radius:20px;border:1px solid var(--line)}
+.cover-meta-item strong{color:var(--brand);font-weight:700}
+.cover-bottom{display:flex;justify-content:center;gap:28px;font-size:16.5px;color:var(--text2);padding:14px 20px 0;border-top:1px solid var(--line)}
+.end-content{text-align:center;padding:52px 60px;max-width:1120px}
+.end-badge{font-size:11px;letter-spacing:8px;color:var(--text3);font-weight:500;margin-bottom:20px}
+.end-line{width:40px;height:2px;background:var(--brand);margin:0 auto 18px}
+.end-title{font-size:44px;font-weight:800;color:var(--text);margin-bottom:10px;letter-spacing:-.5px}
+.end-sub{font-size:17.5px;color:var(--text2);font-weight:400;margin-bottom:22px;line-height:1.8}
+.end-divider{width:24px;height:2px;background:var(--brand);margin:0 auto 20px}
+.end-contact{font-size:16px;color:var(--text3);line-height:2;letter-spacing:.2px}
+
+/* ---------- 内容页通用 ---------- */
+.content-wrapper{width:100%;flex:1;display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding-bottom:12px}
+.content-wrapper>*{flex-shrink:0}
+.content-wrapper::-webkit-scrollbar{width:5px}
+.content-wrapper::-webkit-scrollbar-thumb{background:rgba(0,102,255,.18);border-radius:3px}
+.page-kicker{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--brand);font-weight:600;letter-spacing:2px;margin-top:2px}
+.page-kicker .kk-line{width:26px;height:2px;background:var(--brand);opacity:.5}
+.content-title{font-size:31px;font-weight:700;color:var(--text);margin-bottom:2px;letter-spacing:-.2px;line-height:1.3}
+.lead{padding:12px 20px;font-size:16px;line-height:1.85;color:var(--text2);background:linear-gradient(135deg,rgba(0,102,255,.06),rgba(0,102,255,.02));border-left:3px solid var(--brand);border-radius:0 8px 8px 0}
+.lead strong{color:var(--brand);font-weight:600}
+.blk-title{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:var(--text);margin-top:4px}
+.blk-title::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--brand)}
+.blk-title .bt-sub{font-size:13px;color:var(--text3);font-weight:400;margin-left:2px}
+.hint{font-size:13px;color:var(--text3);line-height:1.7}
+.hint strong{color:var(--text2)}
+.hl-num{display:inline-block;color:#0052cc;font-weight:700;font-feature-settings:"tnum";padding:0 1px}
+
+/* ---------- 卡片网格 ---------- */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.card-h{display:flex;align-items:center;gap:9px;font-size:16.5px;font-weight:700;color:var(--text);line-height:1.35}
+.card-h .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);flex-shrink:0;box-shadow:0 0 0 3px var(--brand-light)}
+.card-h .num{font-size:13px;color:#fff;background:var(--brand);border-radius:6px;padding:2px 8px;font-weight:600;flex-shrink:0}
+.card p,.card li{font-size:14.5px;line-height:1.78;color:var(--text2)}
+.card strong{color:var(--brand);font-weight:600}
+.card .ex{margin-top:auto;padding:8px 12px;background:rgba(0,102,255,.05);border-radius:8px;font-size:13.5px;line-height:1.7;color:var(--text2)}
+.card .ex b{color:var(--brand)}
+.clean-list{list-style:none;padding:0}
+.clean-list li{padding:2px 0 2px 16px;position:relative;font-size:14.5px;line-height:1.75;color:var(--text2)}
+.clean-list li::before{content:"";position:absolute;left:0;top:11px;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.3}
+
+/* ---------- KPI ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.kpi{padding:10px 12px;text-align:center}
+.kpi .kv{font-size:24px;font-weight:800;color:#0052cc;font-feature-settings:"tnum";line-height:1.15}
+.kpi .kv small{font-size:13px;font-weight:600;color:var(--text3)}
+.kpi .kl{font-size:12.5px;color:var(--text2);margin-top:3px;line-height:1.4}
+
+/* ---------- 表格 ---------- */
+.tbl-wrap{padding:12px 14px;overflow:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.65}
+.tbl th{background:var(--brand-light);color:var(--brand);padding:8px 10px;text-align:left;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);color:var(--text2);vertical-align:top}
+.tbl tbody tr:nth-child(even){background:rgba(0,102,255,.02)}
+.tbl tbody tr:hover{background:var(--brand-dim)}
+.tbl td strong{color:var(--brand);font-weight:600}
+.tbl .st{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.st.wait{background:rgba(255,171,0,.14);color:#b26a00}
+.st.todo{background:rgba(0,102,255,.09);color:#0052cc}
+.tbl-sm{font-size:13px}
+.tbl-sm th,.tbl-sm td{padding:5px 8px}
+
+/* ---------- 页签 ---------- */
+.sheet-tabs{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.sheet-tab{padding:6px 16px;border-radius:20px;font-size:14.5px;font-weight:600;cursor:pointer;color:var(--text2);background:var(--card-bg);border:1px solid var(--card-border);transition:all .25s}
+.sheet-tab:hover{color:var(--brand);border-color:var(--brand)}
+.sheet-tab.active{color:#fff;background:var(--brand);border-color:var(--brand);box-shadow:0 4px 16px rgba(0,102,255,.3)}
+.sheet{display:none}
+.sheet.active{display:flex;flex-direction:column;flex:1;min-height:0;gap:10px}
+
+/* ---------- 流程 / 阶段 ---------- */
+.flow{display:flex;align-items:stretch;gap:0}
+.flow .fstep{flex:1;padding:12px 14px;position:relative;display:flex;flex-direction:column;gap:6px}
+.flow .fstep:not(:last-child){margin-right:26px}
+.flow .fstep:not(:last-child)::after{content:'';position:absolute;right:-22px;top:50%;transform:translateY(-50%);border:7px solid transparent;border-left-color:#9dc4f5}
+.flow .fs-tag{font-size:12px;color:var(--brand);font-weight:700;letter-spacing:1px}
+.flow .fs-t{font-size:15.5px;font-weight:700;color:var(--text)}
+.flow .fs-d{font-size:13px;line-height:1.7;color:var(--text2)}
+.vstack{display:flex;flex-direction:column;gap:10px}
+.vs-item{display:flex;gap:12px;align-items:flex-start;padding:10px 14px}
+.vs-badge{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.vs-body{flex:1}
+.vs-t{font-size:15.5px;font-weight:700;color:var(--text);margin-bottom:3px}
+.vs-d{font-size:13.5px;line-height:1.7;color:var(--text2)}
+.vs-d strong{color:var(--brand)}
+
+/* ---------- 问题矩阵 ---------- */
+.prob-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;flex:1;min-height:0}
+.prob-grid .card .card-h{font-size:17px}
+
+/* ---------- 架构分层 ---------- */
+.arch{display:flex;flex-direction:column;gap:8px}
+.arch-row{display:flex;gap:8px;align-items:stretch}
+.arch-side{flex-shrink:0;width:92px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--brand);background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;padding:6px;text-align:center;line-height:1.4}
+.arch-cells{flex:1;display:flex;gap:8px;flex-wrap:wrap}
+.arch-cell{flex:1;min-width:110px;text-align:center;padding:8px 10px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;font-size:13.5px;color:var(--text);font-weight:600;line-height:1.4}
+.arch-cell small{display:block;font-size:11.5px;color:var(--text3);font-weight:400;margin-top:2px}
+.arch-arrow{text-align:center;color:#9dc4f5;font-size:14px;line-height:.8;margin:-3px 0}
+
+/* ---------- 组织架构 ---------- */
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org-top{padding:10px 26px;border-radius:10px;background:linear-gradient(90deg,#0066FF,#4da3ff);color:#fff;font-size:17px;font-weight:700;box-shadow:0 6px 18px rgba(0,102,255,.25)}
+.org-stem{width:2px;height:16px;background:#9dc4f5}
+.org-line{width:72%;height:2px;background:#9dc4f5;border-radius:2px}
+.org-row{display:grid;grid-template-columns:1.15fr 1.15fr 1fr;gap:14px;width:100%;margin-top:0}
+.org-cell{display:flex;flex-direction:column;align-items:center}
+.org-cell .org-stem{height:14px}
+.org-box{width:100%;text-align:center;padding:9px 10px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:10px}
+.org-box .ob-t{font-size:15px;font-weight:700;color:var(--text)}
+.org-box .ob-n{font-size:12.5px;color:var(--brand);font-weight:600;margin-top:2px}
+.org-box .ob-d{font-size:12px;color:var(--text3);margin-top:3px;line-height:1.5}
+.org-sub{width:100%;text-align:center;font-size:12px;color:var(--text2);margin-top:6px;line-height:1.6}
+
+/* ---------- 季度月历三栏 ---------- */
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0}
+.q-col{display:flex;flex-direction:column;gap:8px;padding:12px 14px}
+.q-head{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--text)}
+.q-head .qm{font-size:12px;color:#fff;background:var(--brand);border-radius:6px;padding:2px 9px;font-weight:600}
+.q-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.q-col li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.72;color:var(--text2)}
+.q-col li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--brand);opacity:.35}
+.q-col li strong{color:var(--brand)}
+.q-col .q-out{margin-top:auto;padding:7px 10px;background:rgba(0,150,90,.07);border-radius:8px;font-size:12.5px;color:#0b7a4b;line-height:1.6}
+.q-col .q-out b{color:#0b7a4b}
+
+/* ---------- 模块结构（图1-1） ---------- */
+.mod-wrap{display:flex;flex-direction:column;gap:7px}
+.mod-group{display:flex;gap:8px;align-items:stretch}
+.mod-lbl{flex-shrink:0;width:86px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;padding:4px;text-align:center;line-height:1.4}
+.mod-cells{flex:1;display:flex;gap:6px;flex-wrap:wrap}
+.mod-cell{flex:1;min-width:76px;text-align:center;padding:6px 6px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:7px;font-size:12.5px;font-weight:600;color:var(--text);line-height:1.35}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:5px 14px;border-radius:16px;background:var(--card-bg);border:1px solid var(--card-border);font-size:13.5px;color:var(--text2);font-weight:500}
+.chip b{color:var(--brand)}
+
+/* ---------- 图容器 ---------- */
+.fig{padding:10px 12px 8px;display:flex;flex-direction:column;gap:6px}
+.fig-cap{font-size:12.5px;color:var(--text3);text-align:center}
+.chart{width:100%;height:100%;min-height:0}
+.fig .chart{height:300px}
+
+/* ---------- 对比条 ---------- */
+.vs-grid{display:grid;grid-template-columns:1fr 44px 1fr;gap:0;align-items:stretch}
+.vs-col{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.vs-mid{display:flex;align-items:center;justify-content:center}
+.vs-mid span{width:30px;height:30px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 0 5px var(--brand-light)}
+.vs-col .vst{font-size:15.5px;font-weight:700;color:var(--text);padding-bottom:6px;border-bottom:2px solid var(--card-border);margin-bottom:2px}
+.vs-col.now .vst{color:var(--text2)}
+.vs-col.next .vst{color:var(--brand)}
+
+/* ---------- 目录 ---------- */
+.toc-container{max-width:1340px;width:100%}
+.toc-header{text-align:center;margin-bottom:14px}
+.toc-header h2{font-size:32px;font-weight:800;color:var(--text)}
+.toc-line{width:46px;height:3px;background:linear-gradient(90deg,#0a84ff,#7C4DFF);border-radius:2px;margin:10px auto 0}
+.toc-parts{display:flex;flex-direction:column;gap:10px}
+.toc-part{padding:10px 16px 12px;background:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.46));border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow)}
+.toc-part-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.toc-badge{flex-shrink:0;font-size:12px;font-weight:700;color:#fff;background:var(--brand);border-radius:8px;padding:4px 10px;letter-spacing:1px}
+.toc-part-title{font-size:17.5px;font-weight:700;color:var(--text)}
+.toc-part-sub{font-size:13px;color:var(--text3);margin-left:auto;white-space:nowrap}
+.toc-grid{display:grid;gap:8px}
+.toc-grid.g4{grid-template-columns:repeat(4,1fr)}
+.toc-grid.g6{grid-template-columns:repeat(6,1fr)}
+.toc-card{padding:9px 12px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:10px;cursor:pointer;transition:all .25s;display:flex;flex-direction:column;gap:3px}
+.toc-card:hover{border-color:var(--brand);box-shadow:var(--shadow-hover);transform:translateY(-2px)}
+.toc-card-num{font-size:19px;font-weight:800;color:var(--brand);opacity:.85;font-feature-settings:"tnum"}
+.toc-card-title{font-size:15px;font-weight:700;color:var(--text);line-height:1.3}
+.toc-card-desc{font-size:12px;color:var(--text3);line-height:1.5}
+.yearline{display:flex;align-items:center;gap:0;margin-top:12px;padding:10px 14px}
+.yl-item{flex:1;display:flex;align-items:center;gap:8px}
+.yl-dot{width:11px;height:11px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--brand-light);flex-shrink:0}
+.yl-body .yt{font-size:14px;font-weight:700;color:var(--text)}
+.yl-body .yd{font-size:11.5px;color:var(--text3);line-height:1.45}
+.yl-link{flex:0 0 34px;height:2px;background:linear-gradient(90deg,#9dc4f5,var(--brand));opacity:.55;margin:0 4px}
+
+@media(min-width:1920px){
+  .slide-inner{padding:66px 56px 44px}
+}
+@media print{
+  .topbar,.ftr,#prog,.nav-drop{display:none!important}
+  #bg-canvas{display:none!important}
+  html,body{overflow:visible;height:auto}
+  .slide{position:relative;display:flex!important;page-break-after:always;animation:none!important}
+  #deck{position:relative}
+  .slide-wrapper,.slide-inner{position:relative;overflow:visible}
+}
+
+/* ---------- 图 1-1 现有核心应用主要功能结构（原文重绘） ---------- */
+.f11{display:flex;flex-direction:column;gap:6px}
+.f11-g{display:flex;gap:8px;align-items:stretch}
+.f11-lbl{flex:0 0 104px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;line-height:1.35;padding:4px}
+.f11-mods{flex:1;display:flex;gap:6px;min-width:0}
+.f11-mod{flex:1;min-width:0;padding:5px 9px 4px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px}
+.f11-mt{font-size:12.5px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:1px}
+.f11-mod ul{list-style:none;display:flex;flex-direction:column;gap:0}
+.f11-mod li{position:relative;padding-left:10px;font-size:11.5px;color:var(--text2);line-height:1.5}
+.f11-mod li::before{content:'';position:absolute;left:1px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--brand);opacity:.45}
+
+/* ---------- 图 1-2 上下游协作（原文重绘） ---------- */
+.f12{display:flex;flex-direction:column;gap:8px}
+.f12-mid{display:grid;grid-template-columns:1fr 240px 1fr;gap:12px;align-items:center}
+.f12-col{display:flex;flex-direction:column;gap:8px}
+.f12-g{border:1px solid var(--card-border);border-radius:9px;padding:6px 9px;background:var(--card-bg)}
+.f12-gh{font-size:12.5px;font-weight:700;color:var(--brand);margin-bottom:4px;line-height:1.3}
+.f12-row{display:flex;gap:6px}
+.f12-b{flex:1;text-align:center;font-size:12.5px;font-weight:600;color:var(--text);padding:5px 6px;border:1px solid var(--card-border);border-radius:6px;background:rgba(0,102,255,.03);line-height:1.35}
+.f12-b small{display:block;font-weight:400;font-size:11px;color:var(--text3);margin-top:1px}
+.f12-core{align-self:center;text-align:center;padding:14px 10px;border-radius:12px;background:linear-gradient(180deg,#0066FF,#3d8bff);color:#fff;font-size:16px;font-weight:800;line-height:1.25;box-shadow:0 8px 20px rgba(0,102,255,.22)}
+.f12-core span{display:block;font-size:11.5px;font-weight:500;opacity:.92;margin-top:4px}
+.f12-band{border:1px dashed #9dc4f5;border-radius:9px;padding:6px 10px;display:flex;align-items:center;gap:8px;background:rgba(0,102,255,.02)}
+.f12-band .f12-gh{margin:0;white-space:nowrap}
+.f12-band .f12-b{flex:1}
+
+/* ---------- 图 3-1 阶段要点（原文图重绘） ---------- */
+.f31 .fstep{padding:16px 18px;gap:5px}
+.f31 .fs-tag{font-size:12.5px}
+.f31 .fs-t{font-size:18px}
+.fs-ul{list-style:none;display:flex;flex-direction:column;gap:5px;margin:4px 0 2px}
+.fs-ul li{position:relative;padding-left:14px;font-size:14px;color:var(--text2);line-height:1.55}
+.fs-ul li::before{content:'';position:absolute;left:1px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--brand);opacity:.5}
+.fs-note{font-size:11.5px;line-height:1.55;color:var(--text3);border-top:1px dashed var(--card-border);padding-top:5px}
+.fig-band{margin-top:4px;text-align:center;font-size:13px;letter-spacing:.5px;color:var(--brand);background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;padding:6px 10px}
+
+/* ---------- 图 3-2 核心业务知识库（原文图重绘） ---------- */
+.f32{gap:8px}
+.f32-top{text-align:center;font-size:13.5px;font-weight:700;color:var(--brand);background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;padding:6px 8px}
+.f32-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f32-col{border:1px solid var(--card-border);border-radius:9px;padding:7px 8px;background:var(--card-bg);display:flex;flex-direction:column;gap:5px}
+.f32-h{font-size:15px;font-weight:700;color:var(--text);text-align:center}
+.f32-i{font-size:12px;color:var(--text2);text-align:center;line-height:1.4;padding:4px 6px;border-radius:6px;background:rgba(0,102,255,.05)}
+.f32-band{text-align:center;font-size:12.5px;color:var(--brand);font-weight:600}
+.f32-note{text-align:center;font-size:11.5px;color:var(--text3);line-height:1.5}
+
+/* ---------- 图 3-3 代码分支与候选版本（原文图重绘） ---------- */
+.f33{gap:7px}
+.f33-row{display:flex;gap:8px;align-items:stretch}
+.f33-side{flex:0 0 74px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:var(--brand);background:var(--brand-light);border:1px solid var(--card-border);border-radius:8px;text-align:center}
+.f33-track{flex:1;display:flex;align-items:stretch;gap:4px;min-width:0}
+.f33-node{flex:1;text-align:center;padding:7px 4px;border:1px solid var(--card-border);border-radius:8px;background:var(--card-bg)}
+.f33-node b{display:block;font-size:14.5px;color:var(--text);line-height:1.3}
+.f33-node span{display:block;font-size:11.5px;color:var(--text3);margin-top:2px;line-height:1.3}
+.f33-ar{display:flex;align-items:center;color:#9dc4f5;font-size:16px}
+.f33-note{font-size:12.5px;color:var(--text2);line-height:1.5;padding:4px 10px;border-radius:6px;background:rgba(0,102,255,.04)}
+.f33-note.f33-hot{background:rgba(255,150,0,.08);color:#8a5a00}
+
+/* ---------- 图 3-4 版本发布和结果验证（原文图重绘） ---------- */
+.f34{gap:8px}
+.f34-flow .fstep{padding:12px 12px}
+.f34-flow .fs-t{font-size:15.5px;text-align:center;color:var(--brand)}
+.f34-flow .fs-ul{margin-top:3px}
+.f34-flow .fs-ul li{font-size:12.5px;text-align:center;padding-left:0}
+.f34-flow .fs-ul li::before{display:none}
+.f34-warn{text-align:center;font-size:13.5px;font-weight:600;color:#8a5a00;background:#fff4e2;border:1px solid #f5d9a8;border-radius:8px;padding:7px 10px}
+
+/* ---------- 图 3-5 目标逻辑架构（原文图重绘） ---------- */
+.f35{gap:7px}
+.f35-top{text-align:center;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(90deg,#0066FF,#4da3ff);border-radius:8px;padding:6px 8px}
+.f35-domains{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.f35-d{border:1px solid var(--card-border);border-radius:8px;text-align:center;padding:7px 6px;background:var(--card-bg)}
+.f35-d b{display:block;font-size:14px;color:var(--text)}
+.f35-d span{font-size:11.5px;color:var(--text3)}
+.f35-mid{text-align:center;font-size:12px;color:var(--text3);letter-spacing:.5px}
+.f35-svc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f35-ext{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.f35-b{border:1px solid var(--card-border);border-radius:8px;text-align:center;padding:7px 8px;background:var(--card-bg)}
+.f35-b b{display:block;font-size:13.5px;color:var(--text)}
+.f35-b span{display:block;font-size:11.5px;color:var(--text3);line-height:1.45}
+.f35-env{text-align:center;font-size:13px;background:rgba(0,102,255,.05);border:1px dashed #9dc4f5;border-radius:8px;padding:6px 8px}
+.f35-env b{color:var(--brand)}
+.f35-env span{font-size:12px;color:var(--text2);margin-left:8px}
+
+/* ---------- 图 3-6 从应用内模块到独立服务（原文图重绘） ---------- */
+.f36{gap:8px}
+.f36-flow .fstep{padding:10px 12px}
+.f36-flow .fs-t{font-size:15px}
+#fit-wrap{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+</style>
+</head>
+<body>
+<div id="fit-wrap">
+<div id="bg-canvas">
+<div class="bg-shape bg-shape-1"></div>
+<div class="bg-shape bg-shape-2"></div>
+<div class="bg-shape bg-shape-3"></div>
+</div>
+<div id="deck">
+<!-- P0 封面 -->
+<div class="slide slide-cover" id="slide0">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="cover-content glass-card">
+<div class="cover-tagline">
+<img src="../assets/huaxia.png" alt="华夏金融租赁">
+<i></i>
+<img class="esen" src="../assets/logo-esen.svg" alt="亿信华辰">
+</div>
+<div class="cover-kicker">客户汇报 · 2027 年度</div>
+<h1 class="cover-title">融资租赁核心业务系统<br>开发与运维承接方案</h1>
+<div class="cover-divider"></div>
+<div class="cover-subtitle">以现有项目人员为基础 · 项目制承接 · 保障业务连续运行</div>
+<div class="cover-meta">
+<div class="cover-meta-item"><span class="meta-text">服务对象：<strong>华夏金融租赁有限公司</strong></span></div>
+<div class="cover-meta-item"><span class="meta-text">承接方：<strong>北京亿信华辰软件有限责任公司</strong></span></div>
+<div class="cover-meta-item"><span class="meta-text">日期：<strong>2026 年 12 月 26 日</strong></span></div>
+</div>
+<div class="cover-bottom"><div>汇报单位：北京亿信华辰软件有限责任公司</div><div>2026 年 12 月</div></div>
+</div>
+</div></div>
+</div>
+
+<!-- P1 目录与年度主线 -->
+<div class="slide slide-toc" id="slide1">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="toc-container">
+<div class="toc-header"><h2>目录 · 五章结构与年度实施主线</h2><div class="toc-line"></div></div>
+<div class="toc-parts">
+<div class="toc-part">
+<div class="toc-part-head"><span class="toc-badge">第一章</span><div class="toc-part-title">项目背景与承接目标</div><div class="toc-part-sub">P3 – P7</div></div>
+<div class="toc-grid g4">
+<div class="toc-card" onclick="goSlide(2)"><div class="toc-card-num">1.1</div><div class="toc-card-title">项目背景与本次承接缘起</div><div class="toc-card-desc">多方协作现状 · 项目制承接</div></div>
+<div class="toc-card" onclick="goSlide(3)"><div class="toc-card-num">1.2</div><div class="toc-card-title">系统运行与服务现状</div><div class="toc-card-desc">使用规模 · 工程与数据基础 · 功能结构与上下游</div></div>
+<div class="toc-card" onclick="goSlide(5)"><div class="toc-card-num">1.3</div><div class="toc-card-title">主要问题及其对承接的影响</div><div class="toc-card-desc">四类问题 · 优先解决与逐步改进</div></div>
+<div class="toc-card" onclick="goSlide(6)"><div class="toc-card-num">1.4</div><div class="toc-card-title">承接目标与实施原则</div><div class="toc-card-desc">不换系统 · 6 月以一项需求和一个异常验证</div></div>
+</div>
+</div>
+<div class="toc-part">
+<div class="toc-part-head"><span class="toc-badge">第二章</span><div class="toc-part-title">乙方服务内容与责任范围</div><div class="toc-part-sub">P8 – P13</div></div>
+<div class="toc-grid g6">
+<div class="toc-card" onclick="goSlide(7)"><div class="toc-card-num">2.1</div><div class="toc-card-title">过渡与交接服务</div><div class="toc-card-desc">两类接收</div></div>
+<div class="toc-card" onclick="goSlide(8)"><div class="toc-card-num">2.2</div><div class="toc-card-title">产品支持与需求管理</div><div class="toc-card-desc">复现定界</div></div>
+<div class="toc-card" onclick="goSlide(9)"><div class="toc-card-num">2.3</div><div class="toc-card-title">开发、接口与专项改进</div><div class="toc-card-desc">五大专项</div></div>
+<div class="toc-card" onclick="goSlide(10)"><div class="toc-card-num">2.4</div><div class="toc-card-title">测试验证与版本交付</div><div class="toc-card-desc">按修改范围定测试</div></div>
+<div class="toc-card" onclick="goSlide(11)"><div class="toc-card-num">2.5</div><div class="toc-card-title">运维、保障与技术协查</div><div class="toc-card-desc">边界清晰</div></div>
+<div class="toc-card" onclick="goSlide(12)"><div class="toc-card-num">2.6</div><div class="toc-card-title">知识管理、培训与改进</div><div class="toc-card-desc">同一功能编号</div></div>
+</div>
+</div>
+<div class="toc-part">
+<div class="toc-part-head"><span class="toc-badge">第三章</span><div class="toc-part-title">项目承接、运行保障与持续改进方案</div><div class="toc-part-sub">P14 – P20 · 三级标题在页内页签切换</div></div>
+<div class="toc-grid g4" style="grid-template-columns:repeat(4,1fr)">
+<div class="toc-card" onclick="goSlide(13)"><div class="toc-card-num">3.1</div><div class="toc-card-title">过渡期业务连续性与交接保障</div><div class="toc-card-desc">四阶段 · 知识库 · 文档核查</div></div>
+<div class="toc-card" onclick="goSlide(14)"><div class="toc-card-num">3.2</div><div class="toc-card-title">日常开发与应用运维方案</div><div class="toc-card-desc">巡检 · 事件 · 分支与上线</div></div>
+<div class="toc-card" onclick="goSlide(15)"><div class="toc-card-num">3.3</div><div class="toc-card-title">质量保障体系与安全合规</div><div class="toc-card-desc">测试依据 · SonarQube · 安全</div></div>
+<div class="toc-card" onclick="goSlide(16)"><div class="toc-card-num">3.4</div><div class="toc-card-title">目标架构与微服务渐进改造</div><div class="toc-card-desc">软件边界 · 局部重构 · 试点</div></div>
+<div class="toc-card" onclick="goSlide(17)"><div class="toc-card-num">3.5</div><div class="toc-card-title">信创适配与配套重构方案</div><div class="toc-card-desc">五类适配 · 资源优化 · 切换恢复</div></div>
+<div class="toc-card" onclick="goSlide(18)"><div class="toc-card-num">3.6</div><div class="toc-card-title">报表模块统一方案（ABI）</div><div class="toc-card-desc">迁移六步 · 治理 · 案例</div></div>
+<div class="toc-card" onclick="goSlide(19)"><div class="toc-card-num">3.7</div><div class="toc-card-title">AI 能力建设与业务智能化</div><div class="toc-card-desc">四场景 · 智能体承接 · AI 研发</div></div>
+</div>
+</div>
+<div class="toc-part">
+<div class="toc-part-head"><span class="toc-badge">第四章</span><div class="toc-part-title">项目实施计划与资源保障</div><div class="toc-part-sub">P21 – P27</div></div>
+<div class="toc-grid g4">
+<div class="toc-card" onclick="goSlide(20)"><div class="toc-card-num">4.1</div><div class="toc-card-title">总体计划</div><div class="toc-card-desc">2027 全年甘特与月度安排</div></div>
+<div class="toc-card" onclick="goSlide(21)"><div class="toc-card-num">4.2</div><div class="toc-card-title">人员配备、分工与储备</div><div class="toc-card-desc">12 人编制 · 模块分工 · 备份</div></div>
+<div class="toc-card" onclick="goSlide(22)"><div class="toc-card-num">4.3</div><div class="toc-card-title">第一季度计划</div><div class="toc-card-desc">1–3 月 · 3 月立项支撑材料</div></div>
+<div class="toc-card" onclick="goSlide(23)"><div class="toc-card-num">4.4</div><div class="toc-card-title">第二季度计划</div><div class="toc-card-desc">4–6 月 · 交接验证与责任切换</div></div>
+<div class="toc-card" onclick="goSlide(24)"><div class="toc-card-num">4.5</div><div class="toc-card-title">第三季度计划</div><div class="toc-card-desc">7–9 月 · 联调治理与实施依据</div></div>
+<div class="toc-card" onclick="goSlide(25)"><div class="toc-card-num">4.6</div><div class="toc-card-title">第四季度计划</div><div class="toc-card-desc">10–12 月 · 专项切换与年终</div></div>
+<div class="toc-card" onclick="goSlide(26)"><div class="toc-card-num">4.7</div><div class="toc-card-title">已知需求规划</div><div class="toc-card-desc">20 项需求 · 3 待确认 17 未开始</div></div>
+</div>
+</div>
+</div>
+<div class="yearline glass-card">
+<div class="yl-item"><span class="yl-dot"></span><div class="yl-body"><div class="yt">3 月 · 立项准备</div><div class="yd">形成支持立项评审的范围、资源与实施依据</div></div></div>
+<div class="yl-link"></div>
+<div class="yl-item"><span class="yl-dot"></span><div class="yl-body"><div class="yt">6 月 · 交接完成</div><div class="yd">完成约定范围内开发与运维责任切换</div></div></div>
+<div class="yl-link"></div>
+<div class="yl-item"><span class="yl-dot"></span><div class="yl-body"><div class="yt">Q3 · 运行检验</div><div class="yd">以首个完整运行周期的实际结果检验交接质量</div></div></div>
+<div class="yl-link"></div>
+<div class="yl-item"><span class="yl-dot"></span><div class="yl-body"><div class="yt">Q4 · 专项切换</div><div class="yd">报表全量切换、信创配套与年终保障</div></div></div>
+</div>
+</div>
+</div></div>
+</div>
+<!-- P2 1.1 项目背景与本次承接缘起 -->
+<div class="slide slide-content" id="slide2">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第一章 · 项目背景与承接目标</div>
+<div class="content-title">1.1 项目背景与本次承接缘起</div>
+<div class="lead">华夏金融租赁有限公司（以下简称<strong>华夏金租</strong>）拟以<strong>项目制方式</strong>组织融资租赁核心业务系统后续开发与运维。北京亿信华辰软件有限责任公司（以下简称<strong>我方</strong>）现有项目人员将继续承担在用模块的维护工作，并以此为基础，接续其他协作岗位负责的应用开发、版本交付和生产支持。</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>一份租赁合同的维护周期，往往跨越多次软件升级</div>
+<div class="clean-list">
+<li>签约时确定的计租条件，可能在数年后的<strong>调息、提前结清或合同变更</strong>中再次使用；</li>
+<li>今天受理的一笔收款，既要找到对应合同及<strong>有效租金计划</strong>，也要保留可供后续核算、查询和报表取数的<strong>处理记录</strong>；</li>
+<li>维护人员既要了解当前版本的实现，还要能解释<strong>历史合同为什么按当时的条件处理</strong>。</li>
+</div>
+</div>
+<div class="blk-title">从多方协作到项目制承接<span class="bt-sub">按正文 1.1 与图 1-2 相关描述整理</span></div>
+<div class="vs-grid">
+<div class="glass-card vs-col now">
+<div class="vst">现状 · 多家协作单位分别参与</div>
+<div class="clean-list">
+<li>华夏金租负责项目管理，<strong>用友软件、亿信华辰、法本信息</strong>等协作单位分别参与产品、研发、测试和运维；</li>
+<li>一项需求从业务讨论到正式投产，可能由<strong>不同人员分别完成页面设计、程序修改、批量处理和发布验证</strong>；</li>
+<li>熟悉前因后果的人员在场时细节可通过沟通解决；职责调整后，单靠需求标题和源代码目录很难还原这些判断。</li>
+</div>
+</div>
+<div class="vs-mid"><span>→</span></div>
+<div class="glass-card vs-col next">
+<div class="vst">项目制承接后 · 同一事项跟踪至结果明确</div>
+<div class="clean-list">
+<li>我方现有<strong>技术经理和全栈研发人员</strong>参与了系统实际开发维护，从正在处理的需求、故障和版本入手先核清已掌握部分，再安排跨岗位交接；</li>
+<li>同一项工作由<strong>项目经理跟踪至结果明确</strong>：无论修改程序、核实参数还是联系外部平台，均沿用原受理记录；</li>
+<li>项目组协调后续处理，减少业务人员在不同维护岗位之间<strong>重复说明情况</strong>的负担。</li>
+</div>
+</div>
+</div>
+<div class="hint">2027 年节点：3 月配合华夏金租准备立项材料 → 6 月完成约定范围内的开发与运维交接；服务过渡期间现有业务照常办理，在建版本按原进度接续；资产系统对接、报表迁移和信创适配分别安排验证与切换窗口，<strong>避免多项变更同时影响核心业务</strong>。</div>
+</div>
+</div></div>
+</div>
+
+<!-- P3 1.2 系统运行与服务现状 · 使用规模与功能结构 -->
+<div class="slide slide-content" id="slide3">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第一章 · 项目背景与承接目标</div>
+<div class="content-title">1.2 系统运行与服务现状 · 使用规模与功能结构</div>
+<div class="lead">核心系统支撑<strong>客户准入、项目审批、合同与租金测算、放款、收款核销、租后检查及资产处置</strong>等工作。除通用租赁业务外，系统还保留<strong>车辆、船只、储能设备</strong>等不同标的物处理入口，以及与<strong>保理业务</strong>衔接的相关功能。</div>
+<div class="blk-title">使用规模与后台负荷<span class="bt-sub">项目经理、客户主办、财务及管理等岗位 · 平时并发操作相对有限</span></div>
+<div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+<div class="glass-card kpi"><div class="kv">400<small> 余名</small></div><div class="kl">用户<br>项目经理、客户主办、财务及管理等岗位</div></div>
+<div class="glass-card kpi"><div class="kv">350<small> 余笔/年</small></div><div class="kl">年均有效合同<br>月均不足 30 笔</div></div>
+<div class="glass-card kpi"><div class="kv">110<small> 余项</small></div><div class="kl">调度任务<br>平均执行时间 20 分钟以上</div></div>
+</div>
+<div class="hint">与日间页面操作相比，后台运行具有明显的时间集中性：部分执行时段重叠，异常处理较为频繁。</div>
+<div class="blk-title">现有融资租赁核心系统主要功能结构（图 1-1）<span class="bt-sub">13 个主要模块按使用场景分组</span></div>
+<div class="glass-card fig" style="padding:10px 12px 8px">
+<div class="f11">
+<div class="f11-g"><div class="f11-lbl">客户准入与<br>项目审批</div><div class="f11-mods">
+<div class="f11-mod"><div class="f11-mt">客户与征信管理</div><ul>
+<li>客户档案与关联关系</li>
+<li>客户资产与负债信息</li>
+<li>征信查询与客户评级</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">项目立项管理</div><ul>
+<li>项目资料与参与方</li>
+<li>项目审批与变更</li>
+<li>储能等专项业务</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">风控合规与审批流</div><ul>
+<li>反洗钱与合规审查</li>
+<li>尽职调查与现场核查</li>
+<li>审批配置与待办处理</li>
+</ul></div>
+</div></div>
+<div class="f11-g"><div class="f11-lbl">合同管理与<br>资金收付</div><div class="f11-mods">
+<div class="f11-mod"><div class="f11-mt">合同与租金测算</div><ul>
+<li>合同签订、生效与归档</li>
+<li>租金方案测算与罚息预测</li>
+<li>合同结算与提前结清</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">利率调整与合同变更</div><ul>
+<li>利率重定价与自动调息</li>
+<li>合同主体与租金类型变更</li>
+<li>收款方式变更</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">放款与收款归集</div><ul>
+<li>放款申请与收款计划</li>
+<li>预收款与保证金管理</li>
+<li>票据流水与收款核销</li>
+</ul></div>
+</div></div>
+<div class="f11-g"><div class="f11-lbl">租后管理与<br>资产风险</div><div class="f11-mods">
+<div class="f11-mod"><div class="f11-mt">租后管理与风险预警</div><ul>
+<li>租后检查与整改督办</li>
+<li>风险提醒与消息推送</li>
+<li>预警监测与催收台账</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">逾期、不良与资产处置</div><ul>
+<li>逾期与不良认定、资产质量分类</li>
+<li>资产登记与抵质押物管理</li>
+<li>资产处置、重整与债权申报</li>
+</ul></div>
+</div></div>
+<div class="f11-g"><div class="f11-lbl">财务核算与<br>报表管理</div><div class="f11-mods">
+<div class="f11-mod"><div class="f11-mt">计息摊销与财务核算</div><ul>
+<li>租金计息、计提与预收摊销</li>
+<li>凭证配置与收入确认</li>
+<li>账龄、现金流与指标分析</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">发票、税务与报表</div><ul>
+<li>发票申请与红冲管理</li>
+<li>税务信息维护与税费调整</li>
+<li>经营报表与客户报表</li>
+</ul></div>
+</div></div>
+<div class="f11-g"><div class="f11-lbl">系统支撑与<br>业务衔接</div><div class="f11-mods">
+<div class="f11-mod"><div class="f11-mt">基础数据与系统管理</div><ul>
+<li>基础参数与组织权限</li>
+<li>单据模板与导入导出</li>
+<li>系统任务与运行检查</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">平台技术底座</div><ul>
+<li>服务注册与数据访问</li>
+<li>流程引擎与异步消息</li>
+<li>文件与办公集成</li>
+</ul></div>
+<div class="f11-mod"><div class="f11-mt">外围业务衔接</div><ul>
+<li>标准租赁业务衔接</li>
+<li>保理合同与债权衔接</li>
+<li>车辆、船只与储能设备</li>
+</ul></div>
+</div></div>
+</div>
+<div class="fig-cap">图 1-1 · 现有融资租赁核心系统主要功能结构图（依据原文图重绘）· 交接范围还包括图中未逐项列出的后台作业、流程定义、共用计算程序和外部接口</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P4 1.2 系统运行与服务现状 · 数据基础与上下游协作 -->
+<div class="slide slide-content" id="slide4">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第一章 · 项目背景与承接目标</div>
+<div class="content-title">1.2 系统运行与服务现状 · 数据基础与上下游协作</div>
+<div class="blk-title">应用工程与数据基础<span class="bt-sub">2026 年 11 月 1 日业务库样本 · 两类统计存在交叉</span></div>
+<div class="grid-2" style="grid-template-columns:1fr 1.1fr">
+<div class="kpi-grid" style="grid-template-columns:repeat(2,1fr)">
+<div class="glass-card kpi"><div class="kv">5,000<small> 余个</small></div><div class="kl">Java 文件 · 约 200 万行<br>个别方法超 5,000 行</div></div>
+<div class="glass-card kpi"><div class="kv">30,103<small> MB</small></div><div class="kl">业务库库容量<br>（2026-11-01 样本）</div></div>
+<div class="glass-card kpi"><div class="kv">1,190<small> 张</small></div><div class="kl">库内表数量<br>其中 31 张超 100 MB</div></div>
+<div class="glass-card kpi"><div class="kv">148<small> 张</small></div><div class="kl">字段数超 100 的表<br>与超 100MB 表存在交叉</div></div>
+</div>
+<div class="glass-card fig" style="padding:8px 10px 6px">
+<div class="chart" data-chart="dbstat"></div>
+<div class="fig-cap">业务库样本结构 · 全部 1,190 张表 / 超 100 字段 148 张 / 超 100MB 31 张</div>
+</div>
+</div>
+<div class="blk-title">上下游协作关系<span class="bt-sub">按用途归类（图 1-2）· 中登网等服务可能经华夏网关访问，不区分实际路由</span></div>
+<div class="glass-card fig" style="padding:10px 12px 6px">
+<div class="f12">
+<div class="f12-mid">
+<div class="f12-col">
+<div class="f12-g"><div class="f12-gh">客户与风险核验</div><div class="f12-row"><div class="f12-b">客商、征信、反洗钱<small>客户同步、征信与合规查询</small></div></div></div>
+<div class="f12-g"><div class="f12-gh">收款与对账</div><div class="f12-row"><div class="f12-b">财务系统<small>到账数据接收、核销配合</small></div></div></div>
+</div>
+<div class="f12-core">融资租赁<br>核心系统<span>应用与接口程序</span></div>
+<div class="f12-col">
+<div class="f12-g"><div class="f12-gh">登记与在线签署</div><div class="f12-row"><div class="f12-b">中登网、交科所</div><div class="f12-b">上上签、OCR 核验</div></div></div>
+<div class="f12-g"><div class="f12-gh">报送与资产协作</div><div class="f12-row"><div class="f12-b">报送、新资产、网约车系统<small>数据抽取、业务推送及反馈</small></div></div></div>
+</div>
+</div>
+<div class="f12-band"><div class="f12-gh">公共通道与文件服务</div><div class="f12-b">华夏网关：短信、邮件及中登网等出口</div><div class="f12-b">NAS 系统：文件存取</div></div>
+</div>
+<div class="fig-cap">图 1-2 · 现有核心系统上下游协作关系（按用途归类，依据原文图重绘）</div>
+</div>
+<div class="hint">用户在核心系统发起一次操作，办理结果有时需要从多个系统取得：文件暂时无法下载、回调尚未到达和签署未完成，对业务人员可能表现为<strong>同一条提示</strong>，实际处理方式各不相同。现有新资产系统对接涉及合同、租赁物和抵质押物等信息推送；核心报表以<strong>帆软</strong>为主要工具，迁移前按现有方式维护，具体数量、使用频率及依赖关系在第一季度逐张盘点。</div>
+</div>
+</div></div>
+</div>
+
+<!-- P5 1.3 主要问题及其对承接的影响 -->
+<div class="slide slide-content" id="slide5">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第一章 · 项目背景与承接目标</div>
+<div class="content-title">1.3 主要问题及其对承接的影响</div>
+<div class="prob-grid">
+<div class="glass-card card">
+<div class="card-h"><span class="num">问题一</span>部分规则缺少能够直接复用的维护依据</div>
+<div class="clean-list">
+<li>2023 年 6 月以前的原始需求未见留存，数据库设计资料也未完整反映后续新增表和字段调整；知识主要依靠实际经办人员积累，尚未形成供产品、研发、测试、运维共用的知识库。</li>
+<li class="ex">例：某类报价方案允许调整首期计租天数，程序只保留计算分支，资料缺少适用产品及生效日期——后续开发人员难以判断该分支是历史合同特殊约定，还是同类业务通用规则。关键人员退出前最需核实<b>适用范围、例外原因和可复现样本</b>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">问题二</span>局部改动的影响不易从需求表面判断</div>
+<div class="clean-list">
+<li>核销涉及<strong>到账识别、合同匹配、收款计划和多个操作入口</strong>：代付人自动匹配已可查到子合同，但手动匹配或手工核销仍可能使用不同候选范围，只验证提出需求的页面易遗漏其他岗位的实际办理路径。</li>
+<li class="ex">测试主要依靠人工操作，<b>无完整自动化测试、覆盖率数据和可反复执行的回归用例集</b>；低频合同变更、跨期冲正等情形难以在一个交接窗口内全部遇到。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">问题三</span>运行异常与后续人工处理相互牵连</div>
+<div class="clean-list">
+<li>部分维护人员每周约有 <strong>15 至 20 个工时</strong>用于运维支持，人员间负担不均；程序异常和操作偏差均可能产生需要继续核实的数据。</li>
+<li class="ex">一次上游任务中断，可能引出<b>多项下游告警和业务咨询</b>；逐笔处理可暂时恢复办理，却容易遗漏同一原因影响的其他记录。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">问题四</span>交接窗口内样本与验证资源有限</div>
+<div class="clean-list">
+<li>能够判断结果对错的<strong>业务样本</strong>分散在历史运行记录中，需要在交接前集中保留；</li>
+<li class="ex">我方会把需在交接前排除的问题与可持续改进事项分开：<b>优先解决</b>资金处理结果无法查明、重要任务无人接续、生产版本缺少可用维护路径；<b>逐步改进</b>已具备稳定替代方法的重复查询、批次耗时和代码整理。</li>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P6 1.4 承接目标与实施原则 -->
+<div class="slide slide-content" id="slide6">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第一章 · 项目背景与承接目标</div>
+<div class="content-title">1.4 承接目标与实施原则</div>
+<div class="grid-3">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>承接边界</div>
+<div class="clean-list">
+<li>本次调整对象是<strong>应用软件开发与运维服务</strong>；</li>
+<li>业务审批权限、会计判断、资金操作及数据管理职责<strong>保持原有安排</strong>；</li>
+<li>接管不以更换整套系统、重做历史业务或全面迁移生产环境为前提。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>6 月验收标准</div>
+<div class="clean-list">
+<li>项目组应以<strong>一项实际需求</strong>说明接管结果：从当前投产版本找到修改位置，完成受控构建、测试并说明发布和恢复方法；</li>
+<li>以<strong>一个典型异常</strong>说明接管结果：根据运行记录分清已处理范围，说明哪些业务可继续、哪些操作需暂缓，并组织恢复后的结果核查。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>下半年工作起点</div>
+<div class="clean-list">
+<li>已验证的合同样本用于<strong>业务回归和信创对照</strong>；</li>
+<li>实际运行记录用于<strong>调度优化</strong>；稳定的接口边界用于<strong>后续服务改造</strong>；</li>
+<li>每项改进保留<strong>实施前后的可比结果</strong>，便于华夏金租判断后续投入方向。</li>
+</div>
+</div>
+</div>
+<div class="blk-title">实施原则<span class="bt-sub">服务过渡期间业务照常办理、在建版本按原进度接续</span></div>
+<div class="flow">
+<div class="glass-card fstep"><div class="fs-tag">原则一</div><div class="fs-t">先核清、再交接</div><div class="fs-d">从正在处理的需求、故障和版本入手，先核清已经掌握的部分，再安排跨岗位交接，减少重复学习与信息传递损失。</div></div>
+<div class="glass-card fstep"><div class="fs-tag">原则二</div><div class="fs-t">保留有效经验</div><div class="fs-d">最值得保留的是经实际运行验证的处理方法、历史例外的来由和各系统间有效的协作渠道。</div></div>
+<div class="glass-card fstep"><div class="fs-tag">原则三</div><div class="fs-t">变更错峰安排</div><div class="fs-d">资产系统对接、报表迁移和信创适配分别安排验证与切换窗口，避免多项变更同时影响核心业务。</div></div>
+<div class="glass-card fstep"><div class="fs-tag">原则四</div><div class="fs-t">可比结果留痕</div><div class="fs-d">每项改进保留实施前后的可比结果，使华夏金租能逐项检查承接质量与投入方向。</div></div>
+</div>
+<div class="hint">对华夏金租而言，服务调整能否顺利完成，最终体现在每天的业务办理中：集中收租时一笔款项的处理进度能够查明，合同变更后一期租金的差异能够解释，跨系统问题原事项有人接续、处理结果有据可查。</div>
+</div>
+</div></div>
+</div>
+<!-- P7 2.1 项目过渡与交接服务 -->
+<div class="slide slide-content" id="slide7">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第二章 · 乙方服务内容与责任范围</div>
+<div class="content-title">2.1 项目过渡与交接服务</div>
+<div class="lead">我方从<strong>正在运行的程序</strong>和<strong>正在办理的事项</strong>两方面接收工作，过渡期投入主要用于接续人员职责、核实软件资产和验证维护能力。</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="num">接收一</span>在用软件</div>
+<p>应用工程、已发布制品、配置、接口、调度及必要的操作说明，按运行版本逐一核对，形成<strong>按应用可查的版本关系及重建说明</strong>。</p>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">接收二</span>正在办理的事项</div>
+<p>尚未投产的需求、近期补丁、未关闭事件、外部待查结果，以及已安排但尚未执行的生产操作，逐项核实当前状态，形成<strong>原编号下的进度、联系人与下次检查安排</strong>。</p>
+</div>
+</div>
+<div class="glass-card tbl-wrap">
+<table class="tbl">
+<thead><tr><th style="width:16%">服务对象</th><th>我方接续的内容</th><th>形成的维护依据</th></tr></thead>
+<tbody>
+<tr><td><strong>在用软件</strong></td><td>从运行版本核对源代码、构建条件、关键配置与依赖。</td><td>按应用可查的版本关系及重建说明。</td></tr>
+<tr><td><strong>正在办理的事项</strong></td><td>逐项核实当前状态、已采取动作、剩余依赖和接替岗位。</td><td>原编号下的进度、联系人与下次检查安排。</td></tr>
+<tr><td><strong>关键业务规则</strong></td><td>核实规则来源、适用版本、计算入口和历史例外。</td><td>可重现的业务样本和对应知识条目。</td></tr>
+<tr><td><strong>运行支持</strong></td><td>接续告警、例行作业、故障处置及必要协查路径。</td><td>主备岗位、恢复方法与待观察事项。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="blk-title">不同维护情形的衔接方式</div>
+<div class="grid-3">
+<div class="glass-card card"><p><strong>我方原已维护</strong>的功能：保留原责任人员及有效记录，补充备份岗位。</p></div>
+<div class="glass-card card"><p><strong>多人共同维护</strong>的功能：重点查清公共程序由谁解释、变更影响由谁判断、生产操作由谁执行。</p></div>
+<div class="glass-card card"><p><strong>预计离场</strong>的岗位：安排接收人员跟随处理实际事项，并在共同工作期内完成<strong>一次独立复现</strong>。</p></div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P8 2.2 产品支持与需求管理服务 -->
+<div class="slide slide-content" id="slide8">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第二章 · 乙方服务内容与责任范围</div>
+<div class="content-title">2.2 产品支持与需求管理服务</div>
+<div class="lead">产品经理统一整理业务部门提出的问题和需求，<strong>保留原始单号及提出背景</strong>；对系统表现与预期不一致的事项先组织复现，再区分程序缺陷、参数设置、操作路径和业务规则调整。</div>
+<div class="flow">
+<div class="glass-card fstep"><div class="fs-tag">STEP 1</div><div class="fs-t">受理与登记</div><div class="fs-d">保留原始单号及提出背景，统一整理业务部门的问题和需求。</div></div>
+<div class="glass-card fstep"><div class="fs-tag">STEP 2</div><div class="fs-t">组织复现</div><div class="fs-d">对系统表现与预期不一致的事项先复现，再定位问题类别。</div></div>
+<div class="glass-card fstep"><div class="fs-tag">STEP 3</div><div class="fs-t">区分定界</div><div class="fs-d">程序缺陷 / 参数设置 / 操作路径 / 业务规则调整，逐项归位。</div></div>
+<div class="glass-card fstep"><div class="fs-tag">STEP 4</div><div class="fs-t">分类处理</div><div class="fs-d">能通过解释既有功能解决的直接提供操作依据；需修改软件的形成可供开发和测试使用的范围说明。</div></div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>示例 · 合同重签后调整利率生效日</div>
+<div class="grid-3" style="gap:8px">
+<p><strong>产品：</strong>先明确适用项目、重签条款及执行起点。</p>
+<p><strong>研发：</strong>检查合同变更、租金重算和通知书生成分别从何处取值。</p>
+<p><strong>测试：</strong>选取适用合同和不应改变的对照合同。</p>
+</div>
+<p class="ex">由此形成的需求说明同时约定<b>哪些结果应变化、哪些历史期次应保持原状</b>，便于业务人员在交付时核实。</p>
+</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>跨系统需求管理</div>
+<div class="clean-list">
+<li>由我方整理核心侧字段、触发事件和预期反馈，提前识别需要外部接口、测试环境或业务材料的部分；</li>
+<li>排期说明区分<strong>可以先行的工作</strong>与<strong>必须等待联合验证的工作</strong>：申请页面增加字段可在本系统验证，查询能否被征信端正确受理则需以实际联调结果为依据。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>暂未形成一致意见的需求</div>
+<div class="clean-list">
+<li>保留不同处理方式及其对功能、工作量和既有数据的影响；</li>
+<li>需求调整后标明与前一版的差异；</li>
+<li>已完成的开发、测试或联调结果能否继续使用，由相关岗位逐项说明。</li>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P9 2.3 应用开发、接口与专项改进服务 -->
+<div class="slide slide-content" id="slide9">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第二章 · 乙方服务内容与责任范围</div>
+<div class="content-title">2.3 应用开发、接口与专项改进服务</div>
+<div class="lead">开发工作覆盖核心应用页面、业务逻辑、审批流程、计算规则、数据访问、批处理、报表和接口适配。涉及合同、核销等共用程序时<strong>同步检查调用该程序的其他功能</strong>；对历史版本仍在使用的分支逻辑，保留适用依据和回归样本，避免为满足新增需求改变既有合同的处理方式。</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>新资产系统对接重点</div>
+<div class="clean-list">
+<li>以<strong>合同、租赁物和抵质押物</strong>的关联关系为重点；</li>
+<li>先核实哪些对象已在推送、哪些变更仍依赖人工补充、哪些反馈尚不能从核心侧查明结果；</li>
+<li>完善字段转换、状态更新、异常记录及<strong>补发控制</strong>，并配合目标端验证。</li>
+<li class="ex">例：一份合同关联多辆车，后续只变更其中一辆的抵押信息——联调时同时核对<b>合同标识、车辆标识、变更时间及目标端更新范围</b>；即使接口返回成功，也要从目标端结果验证其余车辆没有被覆盖；因网络中断未取得反馈的，先查明原请求处理结果，再决定是否补发。</li>
+</div>
+</div>
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:17%">专项</th><th>核心侧承担的工作</th><th>成果判断</th></tr></thead>
+<tbody>
+<tr><td><strong>报表统一</strong></td><td>维护现有帆软报表，以 ABI 承接存量迁移和新增报表，整理共用指标及权限。</td><td>逐张保留处置结论，迁移报表有比对及切换依据。</td></tr>
+<tr><td><strong>资产接口</strong></td><td>完善合同与资产关联、增量推送、回执识别及异常跟踪。</td><td>区分核心侧完成、联合验证与生产启用。</td></tr>
+<tr><td><strong>信创配套改造</strong></td><td>定位目标环境兼容差异，调整受影响的程序、组件及数据访问方式。</td><td>提供适配范围、差异说明、复验与恢复结果。</td></tr>
+<tr><td><strong>架构优化与渐进式重构</strong></td><td>结合需求整理共用规则，验证局部重构及独立部署条件。</td><td>对照改造前后的业务结果、发布范围及恢复方式。</td></tr>
+<tr><td><strong>智能体承接与业务应用</strong></td><td>接续火山引擎侧已有开发维护工作，按业务需要将智能辅助功能接入核心系统。</td><td>能复现已有流程；新增场景有样本、核验结果和原操作入口。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="hint">涉及基础设施扩容、外部系统内部改造、产品许可或新的平台服务时，项目组<strong>单独列出依赖及其对实施安排的影响</strong>；已在既有工作中完成的接口、样本和工具优先复用，避免同一工作分散到多个专项重复安排。</div>
+</div>
+</div></div>
+</div>
+
+<!-- P10 2.4 测试验证与版本交付服务 -->
+<div class="slide slide-content" id="slide10">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第二章 · 乙方服务内容与责任范围</div>
+<div class="content-title">2.4 测试验证与版本交付服务</div>
+<div class="lead">每次交付均以<strong>本次实际修改范围</strong>确定测试对象；测试人员负责整理用例、执行结果、缺陷复测及尚未具备验证条件的部分。</div>
+<div class="grid-3">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>测试范围确定</div>
+<div class="clean-list">
+<li>新增功能：验证正常办理和必要的异常提示；</li>
+<li>缺陷修复：保留原问题的复现条件；</li>
+<li>共用程序改动：增加关联模块回归；</li>
+<li>涉及金额、日期及状态变化时，测试资料中<strong>列出预期值的来源</strong>，便于出现差异后复查。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>外部受限时的验证边界</div>
+<div class="clean-list">
+<li>跨系统调用受外部环境限制时，可先验证核心应用处理<strong>正常、超时、拒绝或重复返回</strong>的方式；</li>
+<li>对仅完成模拟测试的功能，交付说明中保留<strong>未验证的外部条件</strong>；强依赖外部平台的场景保留人工联调与业务复核。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>版本交付与发布跟踪</div>
+<div class="clean-list">
+<li>按版本准备程序包、配置差异、必要的数据库脚本、操作顺序、验证及恢复说明；</li>
+<li>生产发布按现有授权组织，发布后核对实际版本与目标版本，<strong>跟踪首笔代表性业务及相关后台任务</strong>；</li>
+<li>跨日生效的改动注明后续观察时点和跟踪人员，发布当天未触发的内容继续保留在观察记录中。</li>
+</div>
+</div>
+</div>
+<div class="flow" style="margin-top:2px">
+<div class="glass-card fstep"><div class="fs-tag">发布前</div><div class="fs-t">以修改范围定测试对象</div><div class="fs-d">预期值来源可查 · 缺陷保留复现条件 · 共用改动关联回归</div></div>
+<div class="glass-card fstep"><div class="fs-tag">发布中</div><div class="fs-t">按现有授权组织</div><div class="fs-d">程序包 / 配置差异 / 数据库脚本 / 操作顺序 / 恢复说明齐备</div></div>
+<div class="glass-card fstep"><div class="fs-tag">发布后</div><div class="fs-t">版本核对与业务跟踪</div><div class="fs-d">实际版本 = 目标版本 · 跟踪首笔代表性业务与后台任务 · 跨日改动持续观察</div></div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P11 2.5 应用运维、生产保障与技术协查服务 -->
+<div class="slide slide-content" id="slide11">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第二章 · 乙方服务内容与责任范围</div>
+<div class="content-title">2.5 应用运维、生产保障与技术协查服务</div>
+<div class="lead">日常支持覆盖应用可用性、调度执行、接口处理、文件访问、报表生成及用户操作咨询。运行检查<strong>既关注服务是否在线，也检查当天应完成的处理是否已有结果</strong>。</div>
+<div class="chip-row">
+<span class="chip">应用可用性</span><span class="chip">调度执行</span><span class="chip">接口处理</span><span class="chip">文件访问</span><span class="chip">报表生成</span><span class="chip">用户操作咨询</span>
+</div>
+<div class="hint">对已经影响业务的事项，先说明<strong>涉及哪些岗位和单据、目前可继续使用的功能以及应暂缓的操作</strong>，随后跟踪至结果明确。</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>财务与资金相关接口 · 边界清晰</div>
+<div class="clean-list">
+<li><strong>财务接口：</strong>负责接收或获取已提供的到账数据，完成本系统核销与对账配合；出现差异时，按到账标识、收款计划和核销记录提供核心侧的处理依据；</li>
+<li><strong>资金系统：</strong>应收款标识及结清、逾期提醒，另按对应需求组织开发和验证，<strong>不与银行到账数据获取或资产推送混同</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>异常数据与外部协查</div>
+<div class="clean-list">
+<li>单据状态不一致时，先保留相关版本、处理时间和原始关联关系，分析可能受影响的范围；</li>
+<li>软件缺陷安排程序修复和回归；已产生的业务结果说明<strong>影响清单、可选处理办法和核对方式</strong>，按授权提供技术支持；历史影响的处理情况单独追踪，<strong>不随程序修复自动结项</strong>；</li>
+<li>网络、主机、存储、数据库平台或外部产品问题沿用现有平台维护分工，我方提供核心侧调用时间、请求标识、程序状态和脱敏错误信息，跟踪协查结论；外部恢复后验证应用功能、核对中断期间待处理事项并反馈原受理岗位。</li>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P12 2.6 知识管理、培训与持续服务改进 -->
+<div class="slide slide-content" id="slide12">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper">
+<div class="page-kicker"><span class="kk-line"></span>第二章 · 乙方服务内容与责任范围</div>
+<div class="content-title">2.6 知识管理、培训与持续服务改进</div>
+<div class="lead">交接形成的知识库由项目组持续维护，<strong>不同岗位通过同一功能编号查阅各自权限范围内的资料</strong>。</div>
+<div class="grid-4">
+<div class="glass-card card"><div class="card-h"><span class="dot"></span>业务人员</div><p>按办理事项查找规则和操作说明。</p></div>
+<div class="glass-card card"><div class="card-h"><span class="dot"></span>研发人员</div><p>按功能定位程序和依赖。</p></div>
+<div class="glass-card card"><div class="card-h"><span class="dot"></span>测试人员</div><p>取得已核实的输入与预期。</p></div>
+<div class="glass-card card"><div class="card-h"><span class="dot"></span>运维人员</div><p>按异常现象查找处理记录。</p></div>
+</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>培训安排</div>
+<div class="clean-list">
+<li>结合近期上线和实际案例安排；</li>
+<li><strong>业务使用人员：</strong>突出入口变化、办理条件、常见提示及异常反馈时需要保留的信息；</li>
+<li><strong>维护人员：</strong>采用备份岗位独立操作、原主责人员复核的方式，检查资料能否支持下一次工作；</li>
+<li>涉及敏感业务样本的内容在受控范围内使用。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>重复问题的持续治理</div>
+<div class="clean-list">
+<li>项目经理定期汇总多次出现问题的触发条件及人工处理工作量；</li>
+<li>选择适合通过<strong>程序修复、提示调整、参数规范或培训</strong>解决的事项；</li>
+<li>实施后跟踪相同条件下的再次发生情况，向项目管理人员说明哪些重复工作已经减少、哪些问题仍受外部条件限制。</li>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+<!-- P13 3.1 过渡期业务连续性与交接保障方案 -->
+<div class="slide slide-content" id="slide13">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.1 过渡期业务连续性与交接保障方案</div>
+<div class="lead" style="padding:9px 18px">以<strong>保障业务系统连续运行为首要目标</strong>，采取现有人员持续参与、关键岗位有效衔接、业务知识集中沉淀、开发运维工作分步接续的方式，于 <strong>2027 年 6 月</strong>完成约定范围内的开发与运维交接；避免人员调整、系统交接与重大技术变更相互叠加。</div>
+<div class="sheet-tabs" data-pane="p31">
+<div class="sheet-tab active" data-sheet="t1">3.1.1 组织与四阶段交接</div>
+<div class="sheet-tab" data-sheet="t2">3.1.2 关键业务连续性</div>
+<div class="sheet-tab" data-sheet="t3">3.1.3 知识库建设</div>
+<div class="sheet-tab" data-sheet="t4">3.1.4 交接文档核查</div>
+<div class="sheet-tab" data-sheet="t5">3.1.5 能力验证与责任切换</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="fig glass-card" style="padding:16px 18px 8px">
+<div class="flow f31">
+<div class="fstep"><div class="fs-tag">第一阶段</div><div class="fs-t">范围摸底</div><ul class="fs-ul"><li>核对程序和岗位</li><li>倒排交接窗口</li></ul><div class="fs-note">梳理功能、程序、代码工程、运行环境、外部接口、调度任务、在建需求及历史遗留问题，建立交接基础清单；识别经验依赖高、影响大、实现复杂的模块；可能提前退出的人员优先组织业务说明、资料整理与重点场景演示。</div></div>
+<div class="fstep"><div class="fs-tag">第二阶段</div><div class="fs-t">跟岗接续</div><ul class="fs-ul"><li>办理在途事项</li><li>留存历史例外</li></ul><div class="fs-note">承接人员参与实际需求分析、功能开发、问题排查、版本发布及日常运维；租金计算、合同变更、收款核销、罚息处理等复杂规则结合真实事项与典型历史案例讲解。</div></div>
+<div class="fstep"><div class="fs-tag">第三阶段</div><div class="fs-t">独立验证</div><ul class="fs-ul"><li>复现、修改、恢复</li><li>缺口补正再验证</li></ul><div class="fs-note">承接人员独立完成典型场景复现、程序定位、功能修改、测试验证及异常处置演练；其他岗位从业务规则、程序实现、测试结果和运行维护多角度交叉检查；无法独立完成的查明原因、补充内容并重新验证。</div></div>
+<div class="fstep"><div class="fs-tag">第四阶段</div><div class="fs-t">责任切换</div><ul class="fs-ul"><li>核清增量及授权</li><li>跟踪首次运行</li></ul><div class="fs-note">按实际范围逐步切换开发与运维职责，统一安排需求受理、问题处理、版本管理及生产支持；切换前核对在建需求、未完测试、近期上线、未关闭问题及运行中调度；切换后重点跟踪首次独立处理的关键业务场景。</div></div>
+</div>
+<div class="fig-band">● 全过程保留现有生产支持　｜　同一操作由一个授权岗位执行</div>
+<div class="fig-cap">图 3-1 · 项目过渡与交接实施流程（依据原文图重绘）· 过渡阶段按实际维护范围组织，不以原供应商或人员所属单位作为交接划分依据；多人共同开发、多模块调用的程序进一步明确公共组件、业务规则、接口处理及后台任务的维护关系</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>关键业务运行保障</div>
+<div class="clean-list">
+<li>围绕项目审批、合同签订、租金测算、合同放款、收款核销、利率调整、罚息计算、月末核算及监管报送配合，梳理运行条件、程序入口、前后置依赖、执行时间及异常影响范围；</li>
+<li>集中收租、日终处理、月末核算及重要报表出具等时点，结合业务日历提前检查程序、调度、外部接口及环境可用情况；</li>
+<li>重要窗口内优先保障在用功能稳定运行，<strong>控制非必要的程序调整、库表变更和集中版本发布</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>后台任务及接口运行保障</div>
+<div class="clean-list">
+<li>掌握任务名称、执行时间、运行入口之外，重点了解处理对象、执行条件、正常完成标志、异常判断方式及恢复执行限制；</li>
+<li class="ex">例：收款处理任务中断 ≠ 全部业务未生效——部分收款记录可能已完成匹配、部分合同已生成核销记录。需结合任务日志、业务单据、处理批次核实已完成与未完成范围，明确恢复执行条件，恢复后核对业务结果，避免重复处理。</li>
+<li>财务接口保留原有请求及反馈记录，提供核心侧技术分析依据，避免重复发起请求或重复处理。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>在建需求及版本接续保障</div>
+<div class="clean-list">
+<li>对处于不同实施阶段的事项分类梳理，保留原有需求编号、业务背景、设计资料、代码分支、测试进度及计划发布范围；</li>
+<li>已完成开发未上线的核实代码完整性、关联修改、测试完成情况及上线依赖；已上线处于观察期的明确后续跟踪事项；</li>
+<li>临时补丁进一步检查是否已同步至后续开发版本，<strong>防止后续发布覆盖已生效的修复内容</strong>；新增需求、修改及生产变更同步纳入交接记录。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>生产异常及应急处置保障</div>
+<div class="clean-list">
+<li>沿用现有有效生产支持和问题处理渠道，逐步纳入统一管理；发生异常时优先查明受影响功能、业务范围及当前处理状态，采取恢复原程序、调整运行安排、隔离异常功能或协调外部系统等措施；</li>
+<li>多方共同处理时明确<strong>当次技术负责人及实际执行人员</strong>，生产发布、任务补跑及数据处理由具备授权的岗位统一执行，避免多方同时操作；</li>
+<li>已产生资金处理结果、合同状态变化或外部反馈的事项，程序恢复后仍需核实业务结果——<strong>应用恢复 ≠ 所有受影响业务已恢复</strong>。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-2" style="grid-template-columns:1fr 1.6fr;flex:1;min-height:0">
+<div class="glass-card fig f32" style="padding:12px 14px 8px">
+<div class="f32-top">规则来源、有效版本及脱敏合同样本</div>
+<div class="f32-cols">
+<div class="f32-col"><div class="f32-h">租金表</div><div class="f32-i">调息条件与生效期次</div><div class="f32-i">计划版本、精度与尾差</div></div>
+<div class="f32-col"><div class="f32-h">收款核销</div><div class="f32-i">到账、分配与待核余额</div><div class="f32-i">代付、冲正与原单据</div></div>
+<div class="f32-col"><div class="f32-h">罚息</div><div class="f32-i">起止日与分段依据</div><div class="f32-i">核销前后计息影响</div></div>
+</div>
+<div class="f32-band">跨岗位复验：产品解释规则 · 研发定位程序 · 测试核对结果 · 运维验证恢复</div>
+<div class="f32-note">结果用于版本回归、异常排查与备份人员培训，随规则或程序变更同步修订</div>
+<div class="fig-cap">图 3-2 · 核心业务知识库建设与应用（依据原文图重绘）</div>
+</div>
+<div class="grid-2" style="grid-template-columns:1fr 1fr;gap:10px">
+<div class="glass-card card">
+<div class="card-h"><span class="num">①</span>租金表</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>计算方案适用条件与计算依据；期限、起租日、支付频率及期次确定；</li>
+<li>固定 / 浮动利率及调整逻辑；不规则计划与特殊支付安排；</li>
+<li>精度、舍入与尾差；变更、调息、提前结清对原计划影响；</li>
+<li>试算、正式制表与批量计算的程序关联；历史与有效计划识别。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">②</span>收款核销</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>到账与客户、合同、计划的匹配关系；自动 / 手动 / 手工核销适用条件；</li>
+<li>代付人与主合同、子合同关联；部分 / 多笔收款分配规则；</li>
+<li>外币、手续费及同日同额流水；预收款、押金冲抵；</li>
+<li>撤销、红冲状态变化；异常、重复反馈的排查方法。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">③</span>罚息</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>逾期认定与计算适用条件；基数与适用利率确定依据；</li>
+<li>起息日、截止日及宽限条件；部分收款后剩余应收计算；</li>
+<li>跨期、多段及历史期间计算；撤销、红冲、变更对结果影响；</li>
+<li>罚息预测、实际计算与调度任务关系；历史结果核查方法。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">④</span>关联场景整合</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>选取脱敏合同模拟：<strong>利率调整 → 重新生成计划 → 部分收款核销 →（如发生）核销冲正</strong>；</li>
+<li>依次核实调息生效期次、新旧计划关系、收款对应应收项目、部分核销后剩余金额、剩余款项罚息条件及冲正后变化范围；</li>
+<li>知识库同时保留业务依据、程序入口、关键数据关系、处理结果及异常排查方法，供产品分析影响、研发定位程序、测试复用回归、运维排查异常。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="hint">不同合同约定、不同历史时期存在差异的处理方式分别记录适用范围和生效条件，<strong>不以单一历史业务结果推定全部合同的处理规则</strong>。</div>
+</div>
+<div class="sheet" data-sheet="t4">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:12%">交接类别</th><th>重点交接内容</th><th>我方核查与验证重点</th></tr></thead>
+<tbody>
+<tr><td><strong>业务功能</strong></td><td>功能用途、业务流程、适用条件、特殊规则及历史差异</td><td>能否解释现有功能的业务处理过程及特殊场景</td></tr>
+<tr><td><strong>程序代码</strong></td><td>工程结构、核心实现、公共组件、调用关系及版本分支</td><td>能否独立定位程序、分析修改影响并完成构建</td></tr>
+<tr><td><strong>数据关系</strong></td><td>核心业务表、主要字段、关联关系及状态变化</td><td>能否结合业务过程解释数据来源及流转关系</td></tr>
+<tr><td><strong>外部接口</strong></td><td>调用方式、报文内容、返回结果、异常处理及联调情况</td><td>能否识别接口异常、判断处理结果并组织协查</td></tr>
+<tr><td><strong>调度任务</strong></td><td>运行时间、处理范围、依赖条件、执行结果及恢复限制</td><td>能否判断任务运行状态及恢复执行条件</td></tr>
+<tr><td><strong>部署运行</strong></td><td>应用部署、环境配置、运行依赖、发布及恢复方式</td><td>能否在受控环境完成部署、验证及恢复演练</td></tr>
+<tr><td><strong>历史问题</strong></td><td>典型故障、历史缺陷、特殊处理及临时解决措施</td><td>能否识别同类问题并判断既有处理方式是否仍然适用</td></tr>
+<tr><td><strong>在建事项</strong></td><td>需求背景、开发进度、测试情况、未决问题及发布计划</td><td>能否在当前工作基础上继续完成后续交付</td></tr>
+<tr><td><strong>智能体应用</strong></td><td>现有工作流、提示词、模型配置、知识库版本、调用接口及权限范围</td><td>能否用脱敏样本复现结果，定位异常环节并恢复原版本</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>覆盖程度核查</div>
+<p style="font-size:13px">以第一季度形成的功能结构、应用清单、接口清单及调度任务清单为基础逐项核对，按<strong>可独立使用、部分覆盖、未覆盖、待验证</strong>分类记录；以实际需要维护的对象为依据统计缺口，<strong>不以文档数量作为交接质量标准</strong>。</p>
+<p class="ex" style="font-size:12.5px">例：某租金计算功能已有完整页面操作说明，但未说明后台自动调息程序是否使用相同计算方法，也未记录历史合同特殊计算条件——可支持业务操作，<b>不足以支撑功能开发和异常排查</b>，列入需补充内容。</p>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>交接成果交叉检查</div>
+<p style="font-size:13px"><strong>产品经理</strong>核实业务规则、功能边界及特殊场景；<strong>研发</strong>从程序实现及调用关系反查资料完整性；<strong>测试</strong>依据历史样本及预期检查规则准确性；<strong>测试运维</strong>核对部署版本、运行配置、任务执行及恢复条件。涉及多模块的公共功能组织相关人员共同检查。</p>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t5">
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:15%">验证场景</th><th>主要验证内容</th></tr></thead>
+<tbody>
+<tr><td><strong>业务规则验证</strong></td><td>能够说明典型合同的租金计算、核销及罚息处理依据，解释不同业务条件下的结果差异</td></tr>
+<tr><td><strong>功能修改验证</strong></td><td>能够根据一项历史需求或缺陷，独立定位程序、分析影响范围并完成受控修改</td></tr>
+<tr><td><strong>测试回归验证</strong></td><td>能够依据业务规则及历史样本设计测试用例，识别修改对关联功能的影响</td></tr>
+<tr><td><strong>接口异常验证</strong></td><td>能够根据调用记录及返回结果判断异常环节，区分本系统问题和外部协作事项</td></tr>
+<tr><td><strong>调度异常验证</strong></td><td>能够判断任务执行进度、已处理范围及后续任务影响，提出安全恢复方式</td></tr>
+<tr><td><strong>版本发布验证</strong></td><td>能够完成代码构建、部署准备、配置核对、上线验证及必要的恢复演练</td></tr>
+<tr><td><strong>生产问题分析</strong></td><td>能够依据脱敏日志、业务单据及运行记录定位典型问题，说明处理措施和结果核查方法</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid-2">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>责任切换前复核要点（6 项）</div>
+<div class="clean-list" style="font-size:13px">
+<li>运行程序与源代码、发布版本及环境配置的关系明确；</li>
+<li>关键规则及特殊处理具备可用的依据；</li>
+<li>承接人员能独立完成典型修改、测试验证及异常排查；</li>
+<li>重要应用、接口及调度明确主责与备份人员；</li>
+<li>在建需求、遗留问题及近期发布具备推进条件；</li>
+<li>关键风险已处理或具备经验证的备用保障。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>切换后运行观察</div>
+<div class="clean-list" style="font-size:13px">
+<li>对首次<strong>集中收租、日终处理、月末核算、重要报表出具及独立版本发布</strong>重点跟踪；</li>
+<li>未达执行时间的季度性、年度性任务保留验证依据，首次实际运行时复核；</li>
+<li>尚不具备安全切换条件的关键事项提前专项协调、落实临时保障；一般性资料缺口纳入持续完善并明确责任人与复核安排。</li>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P14 3.2 日常开发与应用运维方案 -->
+<div class="slide slide-content" id="slide14">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.2 日常开发与应用运维方案</div>
+<div class="lead" style="padding:9px 18px">日常维护以<strong>业务事项</strong>为线索组织工作。收到「租金通知书金额与页面不一致」的反馈：先查两者引用的计划版本和生成时间——文件生成早于调息生效的，核实通知书是否需要更新；同一版本取值仍有差异的，进入缺陷排查。业务人员沿原事项查询进度，<strong>不需要先判断问题属于报表、合同还是后台任务</strong>。</div>
+<div class="sheet-tabs" data-pane="p32">
+<div class="sheet-tab active" data-sheet="t1">3.2.1 巡检与批处理</div>
+<div class="sheet-tab" data-sheet="t2">3.2.2 事件处置与恢复</div>
+<div class="sheet-tab" data-sheet="t3">3.2.3 编码规范、分支管理与代码评审</div>
+<div class="sheet-tab" data-sheet="t4">3.2.4 上线组织与版本恢复</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="grid-2" style="flex:1;min-height:0;grid-template-columns:1fr 1.45fr">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>应用巡检与批处理保障</div>
+<div class="clean-list">
+<li>测试运维岗按<strong>业务日历</strong>核对当期应运行程序：前一批次是否完成、应生成结果是否齐备、外部反馈是否积压；</li>
+<li>日间关注业务入口和接口可用，日终关注批次先后及异常记录；<strong>集中收租和月末出报前</strong>增加对相关服务、数据准备和共享资源的核查；</li>
+<li class="ex">任务时段重叠例：报表取数在计提结果生成前启动——两个任务都显示成功，报表仍缺当期数据。应<b>优先调整前置条件</b>，单纯推迟取数时间，遇到月末处理量变化仍可能出现同一问题。</li>
+</div>
+</div>
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:24%">运行现象</th><th>首先查明</th><th>后续处置依据</th></tr></thead>
+<tbody>
+<tr><td><strong>任务显示成功，结果不完整</strong></td><td>核对业务日期、实际处理对象、异常明细及下游读取时点。</td><td>区分条件排除、局部失败与取数过早，明确需补充的范围。</td></tr>
+<tr><td><strong>多个作业同时变慢</strong></td><td>对照任务时间、数据库等待、连接占用和外部访问耗时。</td><td>对共用资源冲突安排错峰或分批；前置条件缺失则调整依赖。</td></tr>
+<tr><td><strong>外部回执迟到</strong></td><td>以业务单号和原请求核实目标端受理情况，保留待查记录。</td><td>确认原处理结果后再选择补取反馈或按授权重发。</td></tr>
+<tr><td><strong>文件已生成但无法查看</strong></td><td>核对附件索引、合同版本、访问权限及存储路径。</td><td>先恢复正确关联和授权访问，不重复签署或重复生成原件。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>生产事件处置</div>
+<div class="clean-list">
+<li>测试运维岗记录<strong>发现时间、业务现象及可定位的单据标识</strong>；</li>
+<li>集中出现的同类问题，由技术经理组织相关模块人员核实是否存在共同原因；</li>
+<li>存在重复生成单据、重复发起外部操作或错误结果继续向下传递的可能时，<strong>优先提出限制影响范围的措施</strong>，保留不受影响功能的使用条件。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>恢复核查 · 电子签署服务示例</div>
+<div class="clean-list">
+<li>恢复处理需区分<strong>程序是否可用、原事项是否办结</strong>；</li>
+<li class="ex">电子签署服务恢复后：已完成签署但未返回文件的合同逐笔核查——原请求存在有效签署结果的，<b>优先恢复文件获取和合同关联</b>；状态未明的继续追踪，<b>不要求用户重新签署来验证服务</b>。</li>
+<li>跨岗位接续时记录已执行动作、尚未确定的结果、下一次核查时点和<strong>不得重复执行的操作</strong>。</li>
+<li>事件结束后将临时恢复措施和后续程序修复分开管理；条件可重现的补入测试用例，暂不能复现的保留日志线索和下次采集方法。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-2" style="flex:1;min-height:0;grid-template-columns:1.15fr 1fr">
+<div class="glass-card fig f33" style="padding:12px 14px 8px">
+<div class="f33-row"><div class="f33-side">代码管理</div><div class="f33-track"><div class="f33-node"><b>feature/*</b><span>分项开发</span></div><div class="f33-ar">→</div><div class="f33-node"><b>dev</b><span>评审后集成</span></div><div class="f33-ar">→</div><div class="f33-node"><b>release/*</b><span>确定本批范围</span></div><div class="f33-ar">→</div><div class="f33-node"><b>master</b><span>验证后归档</span></div></div></div>
+<div class="f33-row"><div class="f33-side">制品验证</div><div class="f33-track"><div class="f33-node"><b>候选制品</b><span>构建并标识</span></div><div class="f33-ar">→</div><div class="f33-node"><b>SIT</b><span>系统集成测试</span></div><div class="f33-ar">→</div><div class="f33-node"><b>UAT</b><span>用户验收测试</span></div><div class="f33-ar">→</div><div class="f33-node"><b>PRE</b><span>预生产验证</span></div></div></div>
+<div class="f33-note">候选制品取自 release/*，验证通过后按原制品标识发布，关联 master 正式标签。</div>
+<div class="f33-note f33-hot">紧急修复：从实际投产标签建立 hotfix/*，验证发布后同步至 dev 及受影响发布分支。</div>
+<div class="fig-cap">图 3-3 · 代码分支与候选版本流转（依据原文图重绘）· 交接时先核对各工程实际投产版本、未合并代码及待发布需求，保留原有分支与新规范的对应关系</div>
+</div>
+</div>
+<div class="vstack">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>编码规范与评审</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>明确金额单位、精度和舍入时点，区分业务生效日与程序执行日；共用规则集中维护；</li>
+<li>库表调整先建台账、规范变更、避开高峰，脚本随代码评审；</li>
+<li>公共分支限制直接推送和历史改写；合并申请关联原单号与自测结果，构建通过后由熟悉模块的其他人员复核；租金重算、核销等变更由产品核实规则、测试比对样本、技术经理复核；分支合并、标签创建、生产发布分别授权。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>分支管理与版本控制</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>日常以 <b>dev</b> 作为开发集成分支，<b>master</b> 维护正式发布基线；需求从 dev 建立 feature/*，按需求单独开发评审；</li>
+<li>本批需求从范围明确的提交建立 release/*；sit / uat / pre 分别对应系统集成测试、用户验收测试和预生产验证；</li>
+<li>测试缺陷从受影响版本建立 bugfix/*，修复后合回并同步 dev；生产急修从实际投产标签建立 hotfix/*；</li>
+<li>一个批次进入测试后，下一批仍可在 dev 上继续集成；延期需求先核查依赖，再调整候选范围并复测。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t4">
+<div class="glass-card fig f34" style="padding:14px 16px 8px">
+<div class="flow f34-flow">
+<div class="fstep"><div class="fs-t">变更申请</div><ul class="fs-ul"><li>范围与依赖</li><li>关联单号</li></ul></div>
+<div class="fstep"><div class="fs-t">制品构建</div><ul class="fs-ul"><li>代码版本</li><li>程序包标识</li></ul></div>
+<div class="fstep"><div class="fs-t">逐级验证</div><ul class="fs-ul"><li>集成与验收</li><li>预生产验证</li></ul></div>
+<div class="fstep"><div class="fs-t">上线评审</div><ul class="fs-ul"><li>窗口与顺序</li><li>恢复路径</li></ul></div>
+<div class="fstep"><div class="fs-t">生产发布</div><ul class="fs-ul"><li>按标识部署</li><li>核实实例</li></ul></div>
+<div class="fstep"><div class="fs-t">结果核验</div><ul class="fs-ul"><li>功能与批次</li><li>后续观察</li></ul></div>
+</div>
+<div class="f34-warn">发现关键差异：暂停扩大发布，核清已生效结果，选择隔离、修复或恢复原版本</div>
+<div class="fig-cap">图 3-4 · 版本发布和结果验证（依据原文图重绘）</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>上线组织与版本恢复</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>同一份变更清单组织开发、测试和部署，列明<strong>包含与明确排除的事项</strong>；</li>
+<li>从选定候选提交构建程序包或镜像（记录版本、制品标识及校验值），集成 / UAT / 预生产<strong>沿用同一制品</strong>；上线评审通过后按已验证制品标识部署，不从分支重新打包；</li>
+<li>前后端联合发布考虑旧页面资源兼容；任务入口切换核实旧实例不再领取新任务；</li>
+<li>上线后异常：新启用功能且可隔离的先暂停；恢复旧程序先检查能否读取变更后数据；<strong>已生效的外部签署、资金处理和报送结果不随程序版本撤销</strong>。</li>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P15 3.3 质量保障体系与安全合规保障 -->
+<div class="slide slide-content" id="slide15">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.3 质量保障体系与安全合规保障</div>
+<div class="lead" style="padding:9px 18px">质量管理贯穿<strong>接收、变更和运行</strong>三个阶段；安全控制同时覆盖<strong>人员授权、资料使用和生产操作</strong>。</div>
+<div class="grid-3" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="num">3.3.1</span>测试依据与回归范围</div>
+<div class="clean-list" style="font-size:13px">
+<li>从最难判断结果的业务开始：租金表、收款核销、罚息分别选择<strong>正常、边界和历史异常样本</strong>，记录输入、有效规则、计划版本及预期明细；</li>
+<li>现网历史结果可用于比较，但与有效规则不一致时列为待查事项，<strong>不直接认定旧程序结果正确</strong>；</li>
+<li class="ex">同日两笔同额美元流水：保留两笔来源标识，分别检查候选流水、手续费、实际分配和未核余额——仅比较核销总额可能掩盖两笔流水被错误合并。</li>
+<li>初期整理可重复执行的人工用例，优先将输入输出稳定的计算规则、接口处理和反复出现的缺陷转为自动化检查；不以单元测试覆盖率代替实际结果。</li>
+</div>
+<div class="tbl-wrap glass-card" style="box-shadow:none;padding:8px 10px;margin-top:auto">
+<table class="tbl tbl-sm">
+<thead><tr><th>变更对象</th><th>保留依据</th></tr></thead>
+<tbody>
+<tr><td><strong>合同与租金计划</strong></td><td>同一合同新旧计划逐期差异及其原因。</td></tr>
+<tr><td><strong>流程与权限</strong></td><td>实际流转节点、记录时点及允许执行的岗位。</td></tr>
+<tr><td><strong>接口与批次</strong></td><td>原请求、批次明细、最终状态与下游读取结果。</td></tr>
+<tr><td><strong>报表与导出</strong></td><td>数据范围、参数、报表版本和差异处理结论。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">3.3.2</span>版本质量控制与问题复查</div>
+<div class="clean-list" style="font-size:13px">
+<li>候选版本由研发说明变更范围与自测情况，测试岗独立说明已验证与仍有疑问的内容；</li>
+<li><strong>暂缓发布</strong>情形：关键金额差异无依据、生产脚本适用范围不清、核心交易缺少可行恢复办法；可独立剔除的未成熟功能移出本批；</li>
+<li><strong>SonarQube 基线</strong>：在取得完整工程及可用环境后，建立重复代码、复杂度和可维护性问题基线，结合组件依赖及许可证清单、模块调用关系确定优先改进范围——先处理本次新增，再治理存量；高频长方法先补样本和调用说明再拆分；</li>
+<li>投产后按同一单号记录实际运行表现；首个调息日、首个出报周期的功能在相应时点复核；重复问题时分析遗漏条件、环境差异或新组合情形，修订用例和操作说明。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">3.3.3</span>人员、数据与生产操作安全</div>
+<div class="clean-list" style="font-size:13px">
+<li>权限申请以实际工作需要为限；交接时核查接收岗位履职能力与退出岗位权限清理；<strong>账号、口令及个人授权凭据不作为移交资料</strong>；</li>
+<li>测试采用构造样本或经批准的脱敏资料；客户身份、账户、征信报告、批复原件及签署文件<strong>不进入通用案例库</strong>；</li>
+<li>生产操作记录关联授权事项、执行人、实际版本、影响范围及复核结果；批量调整先核明对象范围和预期数量，不一致时<strong>停止扩大处理</strong>；</li>
+<li>报表迁移同时检查查询、导出、订阅等入口权限，防止页面收窄而导出或推送沿用原权限；</li>
+<li>智能体按当前用户、岗位及业务对象校验权限；<strong>未经授权不向外部模型发送源代码、客户资料及批复原件</strong>。</li>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+<!-- P16 3.4 目标架构与微服务渐进改造方案 -->
+<div class="slide slide-content" id="slide16">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.4 目标架构与微服务渐进改造方案</div>
+<div class="lead" style="padding:9px 18px">现有系统已具备<strong>服务注册、配置管理、工作流和异步处理</strong>等基础。改造优先解决「一处规则变化牵动多套程序、一个接口异常影响其他功能、局部修改需要整套应用一起发布」等问题；目标架构沿用成熟能力，在现有工程内先明确模块职责，再将具备独立运行价值的部分逐步建设为微服务。</div>
+<div class="sheet-tabs" data-pane="p34">
+<div class="sheet-tab active" data-sheet="t1">3.4.1 规则与软件边界</div>
+<div class="sheet-tab" data-sheet="t2">3.4.2 租金计算局部重构</div>
+<div class="sheet-tab" data-sheet="t3">3.4.3 / 3.4.4 微服务试点与架构安排</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="glass-card fig f35" style="padding:12px 16px 8px">
+<div class="f35-top">核心业务系统统一入口｜业务办理、审批、报表与授权访问</div>
+<div class="f35-domains">
+<div class="f35-d"><b>客户与项目</b><span>客户、尽调、审批</span></div>
+<div class="f35-d"><b>合同与租金</b><span>计租、计划、调息</span></div>
+<div class="f35-d"><b>收款与核算</b><span>核销、计息、罚息</span></div>
+<div class="f35-d"><b>租后与资产</b><span>检查、登记、预警</span></div>
+</div>
+<div class="f35-mid">保留现有应用框架，按规则职责逐步整理</div>
+<div class="f35-svc">
+<div class="f35-b"><b>接口与公共服务</b><span>调度、文件、消息、访问控制</span></div>
+<div class="f35-b"><b>核心内置 ABI 报表模块</b><span>授权取数、统一指标、模板与发布</span></div>
+</div>
+<div class="f35-ext">
+<div class="f35-b"><b>外部协作</b><span>资产、征信、财务等<br>按业务标识追踪反馈</span></div>
+<div class="f35-b"><b>独立服务候选</b><span>非阻断性通知等<br>接口兼容、单独发布</span></div>
+<div class="f35-b"><b>智能应用接入</b><span>火山引擎智能体<br>受控调用、人工复核</span></div>
+</div>
+<div class="f35-env"><b>信创运行环境与运维保障</b><span>处理器、操作系统、数据库、中间件、浏览器　｜　监测、审计与恢复</span></div>
+<div class="fig-cap">图 3-5 · 目标逻辑架构（规划示意，依据原文图重绘）· 图 1-1 反映用户视角的功能组成，图 3-5 反映程序组织的建议，两者允许一对多或多对一关系</div>
+</div>
+<div class="grid-2" style="grid-template-columns:1fr 1.4fr">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>用领域驱动设计「解释同名不同义」</div>
+<p style="font-size:13px">「结清」在三处含义不同：合同管理中指<strong>提前结清审批完成</strong>；收款处理中关注<strong>款项是否分配完毕</strong>；资金系统接口中还要判断<strong>外部标识是否已更新</strong>。若不同程序共用含义不明的「完成」状态，容易把审批通过误当成资金处理完毕。必须在一次处理内共同生效的更新，先保留在同一事务范围内。</p>
+</div>
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:16%">软件职责</th><th>集中维护的规则与状态</th><th>向其他模块提供的结果</th></tr></thead>
+<tbody>
+<tr><td><strong>客户与项目</strong></td><td>客户引用、参与方、尽调、审批条件及流程状态。</td><td>可供签约使用的项目版本及生效条件。</td></tr>
+<tr><td><strong>合同与租金</strong></td><td>合同版本、计租条件、调息生效期及租金计划。</td><td>明确适用期间的有效计划和试算结果。</td></tr>
+<tr><td><strong>收款与核算</strong></td><td>款项分配、核销及冲正、计息、罚息和计提。</td><td>已核金额、未清范围及可追溯的计算明细。</td></tr>
+<tr><td><strong>租后与资产</strong></td><td>租赁物关联、登记、租后检查、风险事项和资产变更。</td><td>资产变更事件、有效对象及外部协作依据。</td></tr>
+<tr><td><strong>接口与公共服务</strong></td><td>通道接入、请求关联、文件、消息和任务执行。</td><td>传送、接收和异常状态，业务生效由相应规则判定。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>四个入口逐项核对</div>
+<div class="clean-list">
+<li>以<strong>利率重定价</strong>为例，梳理<strong>报价试算、正式制表、合同变更、批量调息</strong>四个入口；</li>
+<li>逐项核对所取利率、业务日期、适用期次、舍入位置和计划保存方式；</li>
+<li>业务依据一致、实现分散的计算步骤，先在现有核心工程中<strong>提取为可独立验证的模块</strong>；历史合同仍需执行的专有条件保留相应版本。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>隔离环境对比验证</div>
+<div class="clean-list">
+<li>同一脱敏输入分别运行原程序和改造程序，<strong>按期比较本金、利息、起止日及剩余金额</strong>；</li>
+<li>对任何变化说明属于<strong>获准规则调整、既有缺陷修正还是适配差异</strong>；</li>
+<li>对照程序只产生比较结果：<strong>不重复写入有效计划，不触发收款、征信更新或外部通知</strong>；</li>
+<li>保留试算与正式制表的差异层：试算结果可重复生成，正式计划启用还要核实合同版本和已履行期次——计算规则一处维护，不改变原有审批和生效控制。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-2" style="flex:1;min-height:0;grid-template-columns:1.25fr 1fr">
+<div class="vstack">
+<div class="glass-card fig f36" style="padding:12px 14px 8px">
+<div class="flow f36-flow">
+<div class="fstep"><div class="fs-tag">1</div><div class="fs-t">原工程内整理</div><ul class="fs-ul"><li>梳理不同入口</li><li>补齐对照样本</li></ul></div>
+<div class="fstep"><div class="fs-tag">2</div><div class="fs-t">统一调用入口</div><ul class="fs-ul"><li>规则与状态归属</li><li>兼容历史调用</li></ul></div>
+<div class="fstep"><div class="fs-tag">3</div><div class="fs-t">有限范围试点</div><ul class="fs-ul"><li>独立部署和监测</li><li>验证故障隔离</li></ul></div>
+<div class="fstep"><div class="fs-tag">4</div><div class="fs-t">按收益扩展</div><ul class="fs-ul"><li>评估发布影响</li><li>复核运行成本</li></ul></div>
+</div>
+<div class="fig-band">仍需共同生效交易保留原事务边界　｜　不能独立恢复的模块暂不拆分</div>
+<div class="fig-cap">图 3-6 · 从应用内模块到独立服务的演进路径（依据原文图重绘）</div>
+</div>
+
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>微服务试点与独立运行</div>
+<div class="clean-list" style="font-size:13px">
+<li>首批候选：业务边界清楚、变更较频繁、外部依赖相对独立；</li>
+<li class="ex">非阻断性提醒例：原模块决定何时产生提醒、提醒对象是谁，通知服务负责接收、发送及反馈；通道短时不可用时待发送状态可核查，主业务不必反复办理。<b>必须取得回执后才能生效的交易不适用</b>。</li>
+<li>候选服务条件：明确的接口版本、所维护的数据范围、独立构建制品、日志告警及对应维护岗位；</li>
+<li>试点验证：旧调用方使用新服务、新服务短时不可用、同一消息重复送达、服务单独回退；扩大范围前验证<strong>不重发核心应用</strong>能否完成一次实际变更；</li>
+<li>仍需共同写入同一批表、必须同时发布和恢复的功能<strong>优先保留模块化实现</strong>。</li>
+</div>
+</div>
+</div>
+<div class="vstack">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>资产对接的架构安排</div>
+<div class="clean-list" style="font-size:13px">
+<li>核心侧建立<strong>稳定的资产变更出口</strong>：明确应发送对象和有效版本，保留请求、反馈及待查记录；</li>
+<li>多标的物合同分批反馈、旧回执晚于新回执到达等情况<strong>按对象核实</strong>，防止早期结果覆盖后续变更；接口适配能否独立部署结合联调频次、异常隔离和维护成本决定。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>报表模块的架构安排</div>
+<div class="clean-list" style="font-size:13px">
+<li>ABI 作为核心系统内的报表模块，沿用统一入口和运维安排；公共指标在<strong>报表语义层</strong>定义，合同和资金处理规则仍由核心应用维护；</li>
+<li>只读账号及视图控制访问范围；报表查询对在线交易的影响通过并发限制、错峰调度、数据准备或独立查询资源验证；</li>
+<li><strong>报表迁移可在现有框架上推进，无需等待核心交易服务拆分</strong>。</li>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P17 3.5 信创适配与配套重构方案 -->
+<div class="slide slide-content" id="slide17">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.5 信创适配与配套重构方案</div>
+<div class="lead" style="padding:9px 18px">从现有运行依赖和目标环境差异入手：同一业务场景先核实原程序在目标环境下<strong>能否运行、结果是否一致</strong>，再确定哪些兼容性调整和局部代码改造值得一并完成；目标设备配置、软件组合和可用资源以实际环境为准。</div>
+<div class="sheet-tabs" data-pane="p35">
+<div class="sheet-tab active" data-sheet="t1">3.5.1 基础环境及应用依赖适配</div>
+<div class="sheet-tab" data-sheet="t2">3.5.2 受限资源下的应用优化</div>
+<div class="sheet-tab" data-sheet="t3">3.5.3 迁移验证、切换与恢复</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:17%">适配对象</th><th>重点核实</th><th>代表性验证场景</th></tr></thead>
+<tbody>
+<tr><td><strong>国产处理器和操作系统</strong></td><td>处理器架构、运行时、本地库、字体、文件路径及时间设置。</td><td>启动应用、生成合同文件与通知书、跨日执行任务。</td></tr>
+<tr><td><strong>国产数据库及驱动</strong></td><td>金额精度、日期运算、空值、排序分页、序列、事务及批量写入。</td><td>计划重算、同额流水匹配、核销冲正、日终计提。</td></tr>
+<tr><td><strong>中间件与调度</strong></td><td>连接复用、事务边界、消息确认、任务归属、会话及节点重启。</td><td>批次执行中断、消息迟到、节点切换和重复请求。</td></tr>
+<tr><td><strong>国产浏览器及终端</strong></td><td>前端脚本、控件、签署组件、附件上传下载、预览和打印。</td><td>审批提交、上上签调用、合同套打及报表导出。</td></tr>
+<tr><td><strong>报表与外围依赖</strong></td><td>ABI 数据连接、模板字体、调度订阅、文件挂载和外部接口。</td><td>同一业务日期的出报结果、权限差异与文件可读性。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="hint">厂商已提供兼容说明的组件，仍按<strong>实际版本组合</strong>验证业务场景。以数据库迁移为例：查询语句执行成功只说明基本兼容；若排序条件不足，<strong>同日同额收款记录的先后顺序仍可能变化</strong>——核验时保留原业务标识和明细，避免总额相同掩盖匹配对象变化。</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-3" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>先看集中负载</div>
+<div class="clean-list" style="font-size:13px">
+<li>优先分析<strong>集中调息、日终计提、大批量导出与在线办理</strong>同时发生时的表现；</li>
+<li>分别记录查询耗时、等待、连接占用、内存峰值及批次完成时点，确认主要限制后安排调整。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>优化手段</div>
+<div class="clean-list" style="font-size:13px">
+<li>一次读取大量合同再逐笔查询的程序：评估按<strong>稳定的业务键分批取数</strong>，减少重复读取；</li>
+<li>长时间占用数据库连接的外部调用：核查哪些等待可<strong>移出事务</strong>；</li>
+<li>大报表导出：评估<strong>分段生成和限制并行任务数量</strong>；</li>
+<li>分批方案首先保护同一合同应共同生效的操作，能识别中断前已完成的范围。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>资源缺口的处理</div>
+<div class="clean-list" style="font-size:13px">
+<li>保留现有资源下可支撑的业务组合、首先受影响的环节和<strong>扩容前后对照依据</strong>；</li>
+<li>软件调整仍不满足关键窗口业务负荷的，另行提出<strong>容量和部署建议</strong>；</li>
+<li>不依靠长期延后任务维持运行。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>三个可比较版本</div>
+<div class="clean-list">
+<li><strong>原环境稳定版</strong>：提供业务结果和性能参照；</li>
+<li><strong>目标环境适配版</strong>：只包含迁移所需调整，便于识别兼容性差异；</li>
+<li><strong>局部重构版</strong>：在相同目标环境下验证资源消耗和维护收益；</li>
+<li>测试采用相同业务日期、合同组合及输入规模，分别记录差异。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>切换与恢复</div>
+<div class="clean-list">
+<li>演练覆盖程序部署、配置切换、数据核对、任务启停和外部连接；</li>
+<li>新旧并存时明确<strong>哪一侧具备写入和对外发送权限</strong>；</li>
+<li>恢复分两种路径：<strong>未产生新交易</strong>可直接切回；<strong>已发生新增交易</strong>的先查明新增结果及关联记录，防止简单切回造成遗漏；</li>
+<li>金额结果存在未解释差异、重要外部组件无法正常使用或恢复路径未验证时，<strong>继续沿用既有运行方式</strong>；已验证的局部优化按独立版本评估交付，不与环境切换绑定。</li>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P18 3.6 报表模块统一方案 -->
+<div class="slide slide-content" id="slide18">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.6 报表模块统一方案（ABI 承接帆软存量）</div>
+<div class="lead" style="padding:9px 18px">现有报表基于<strong>帆软（FineReport）</strong>建设；本期以 <strong>ABI 报表工具</strong>承接存量迁移和新增报表，数量与使用情况在 2027 年第一季度盘点中核实并形成报表资产清册。迁移期间<strong>不影响业务使用</strong>，结果可验证、可回退。</div>
+<div class="sheet-tabs" data-pane="p36">
+<div class="sheet-tab active" data-sheet="t1">3.6.1–3.6.2 承接目标与 ABI 能力</div>
+<div class="sheet-tab" data-sheet="t2">3.6.3 存量迁移六步</div>
+<div class="sheet-tab" data-sheet="t3">3.6.4–3.6.7 治理、实施与预期效果</div>
+<div class="sheet-tab" data-sheet="t4">原厂优势与金融租赁客户案例</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="grid-2" style="flex:1;min-height:0;grid-template-columns:1fr 1.35fr">
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:20%">目标</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td><strong>统一模块</strong></td><td>以 ABI 为技术支撑，报表能力以模块化方式融入核心业务系统。</td></tr>
+<tr><td><strong>平稳承接</strong></td><td>整体承接现有帆软报表，存量全部迁移；本期不做核心系统大规模重构。</td></tr>
+<tr><td><strong>统一数据</strong></td><td>以主题表、维表和指标管理构建语义层，报表统一从语义层取数。</td></tr>
+<tr><td><strong>统一规范</strong></td><td>统一目录、命名、模板样式、权限、发布、变更和下线流程。</td></tr>
+<tr><td><strong>平滑迁移</strong></td><td>分类处置、逐张验证、并行切换，迁移期间不影响业务使用。</td></tr>
+<tr><td><strong>信创适配</strong></td><td>按信创要求完成国产数据库、中间件和浏览器环境适配验证。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>ABI 报表模块四方面核心能力</div>
+<div class="clean-list" style="font-size:12.5px">
+<li><strong>中国式复杂报表：</strong>类 Excel 设计器、多级表头、多重浮动、分组汇总、斜线表元、纯 Web 无插件打印与精准套打；统计图与 20 余种参数控件；</li>
+<li><strong>语义层建模：</strong>主题域 / 主题集 / 主题表 / 维表组织数据；原子、派生、复合指标，指标血缘、版本与预警；拖拽式 ETL 与定时调度（增量抽取、清洗、脱敏）；</li>
+<li><strong>国产适配：</strong>已适配达梦、GaussDB、人大金仓、OceanBase、TiDB 等国产数据库；支持云原生、微服务、容器化与多节点分布式部署；</li>
+<li><strong>填报与分析：</strong>数据填报、分析报告、可视化看板等能力<strong>按业务需要分步启用</strong>。</li>
+<li class="ex">数据流：核心业务库经<b>只读账号或视图</b>接入 → 语义层定义取数口径 → 设计器引用语义层完成绑定与样式 → 页面浏览、导出打印、订阅推送、看板展现。公共口径在语义层<b>定义一次、多表引用</b>，不在报表内重复编写取数 SQL。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:13%">步骤</th><th>工作内容</th><th style="width:17%">主要成果</th></tr></thead>
+<tbody>
+<tr><td><strong>1 报表盘点</strong></td><td>按业务域梳理在用报表，记录名称、用途、数据来源、取数逻辑、使用部门、使用频率、责任人和依赖接口。</td><td>报表资产清册</td></tr>
+<tr><td><strong>2 分类处置</strong></td><td>逐张判定：直接迁移、优化重构或合并下线，并确定迁移优先级。</td><td>报表迁移清单</td></tr>
+<tr><td><strong>3 语义层建设</strong></td><td>梳理主题表、维表、公共指标及计算口径，统一报表取数基础。</td><td>主题表、维表、指标清单</td></tr>
+<tr><td><strong>4 报表迁移</strong></td><td>ABI 设计器按原表样复刻，复杂表样通过 Excel 模板导入复用原样式，公共取数逻辑统一引用语义层。</td><td>核心业务系统内报表</td></tr>
+<tr><td><strong>5 数据比对</strong></td><td>新旧报表并行运行，按行数、汇总数、抽样明细逐张比对。</td><td>比对记录与确认单</td></tr>
+<tr><td><strong>6 切换与回退</strong></td><td>分批切换，设置并行观察期；发现差异时回退旧报表。</td><td>切换记录、回退预案</td></tr>
+</tbody>
+</table>
+</div>
+<div class="grid-3">
+<div class="glass-card card"><p style="font-size:12.5px"><strong>分类原则：</strong>取数清晰、样式稳定 → 直接迁移；重复取数、口径不一致或性能问题 → 迁移时一并梳理优化；长期不用、功能重复 → 业务确认后合并下线。监管报送类、高频使用类和影响面大的报表优先。</p></div>
+<div class="glass-card card"><p style="font-size:12.5px"><strong>边界约束：</strong>特殊样式通过自定义组件或脚本扩展实现，脚本扩展<strong>仅用于样式与交互，不承载公共取数口径</strong>；Excel 导入的报表只复用样式，取数仍统一引用语义层。</p></div>
+<div class="glass-card card"><p style="font-size:12.5px"><strong>并行与回退：</strong>并行期间保留旧报表只读访问，观察期<strong>至少覆盖一个完整出报周期</strong>；数据比对通过后停用，停用前保留旧报表备份以备回退。</p></div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-2" style="grid-template-columns:1fr 1fr;gap:10px">
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:20%">治理项</th><th>主要要求</th></tr></thead>
+<tbody>
+<tr><td><strong>归口管理</strong></td><td>报表需求统一受理、登记、排期，避免多头开发。</td></tr>
+<tr><td><strong>目录与命名</strong></td><td>按业务域建立目录，统一命名规则与编号。</td></tr>
+<tr><td><strong>权限管理</strong></td><td>按机构、角色配置访问权限，敏感数据按需脱敏、加水印。</td></tr>
+<tr><td><strong>变更与发布</strong></td><td>纳入统一版本管理与发布流程，保留变更记录和回退方式。</td></tr>
+<tr><td><strong>运行管理</strong></td><td>定时调度、结果订阅、异常提醒、性能跟踪。</td></tr>
+<tr><td><strong>生命周期</strong></td><td>新建 → 评审 → 发布 → 运行 → 评估 → 下线，定期清理。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:22%">2027 年阶段</th><th>主要工作 → 阶段成果</th></tr></thead>
+<tbody>
+<tr><td><strong>第一季度</strong></td><td>ABI 部署、报表盘点、语义层梳理、试点报表迁移 → <strong>报表资产清册、试点报表上线</strong></td></tr>
+<tr><td><strong>第二季度</strong></td><td>存量报表批量迁移、比对验证 → <strong>第一批存量报表完成迁移</strong></td></tr>
+<tr><td><strong>第三季度</strong></td><td>新增报表统一开发、推广使用 → <strong>按统一规范上线、培训交付</strong></td></tr>
+<tr><td><strong>第四季度</strong></td><td>全量切换、旧报表下线、效果评价 → <strong>报表统一完成、效果评价报告</strong></td></tr>
+</tbody>
+</table>
+<div class="card" style="padding:8px 4px 0"><p style="font-size:12.5px"><strong>预期效果：</strong>迁移期间报表业务不中断；报表入口统一收拢到核心业务系统；公共指标语义层一处定义、多处引用，减少口径争议与重复核对；模板化、拖拽式开发缩短新报表交付周期；旧报表和重复报表逐步下线，维护成本下降；同时为信创改造提供适配基础。</p></div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t4">
+<div class="grid-3" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>产品能力完整</div>
+<p style="font-size:13px">报表设计、数据准备、数据填报、分析报告、可视化与权限管理在<strong>同一产品体系</strong>内实现，减少多产品拼装带来的整合和维护成本。</p>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>复杂报表适配能力强</div>
+<p style="font-size:13px">类 Excel 设计器与多级表头、斜线表元、套打等能力，适用于租赁行业<strong>监管报送和经营分析</strong>报表。</p>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>实施与迁移经验丰富</div>
+<p style="font-size:13px">具备报表盘点、分类迁移、结果比对、并行切换的<strong>完整方法论和实施团队</strong>，提供培训、知识转移和后续技术支持。</p>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>金融租赁客户落地情况与性能口径</div>
+<div class="chip-row">
+<span class="chip"><b>江苏金融租赁</b></span><span class="chip"><b>浦银租赁</b></span><span class="chip"><b>招商局租赁</b></span><span class="chip"><b>南航租赁</b></span><span class="chip"><b>民生金融租赁</b></span>
+</div>
+<p style="font-size:13px">产品性能测试覆盖 <span class="hl-num">20 万行</span>、<span class="hl-num">150 万行</span>数据量及 <span class="hl-num">50～100 并发用户</span>等场景；亿信华辰深耕 BI 领域二十余年，2018 年提出 ABI 概念。</p>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P19 3.7 AI能力建设与业务智能化改造方案 -->
+<div class="slide slide-content" id="slide19">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第三章 · 项目承接、运行保障与持续改进方案</div>
+<div class="content-title">3.7 AI 能力建设与业务智能化改造方案</div>
+<div class="lead" style="padding:9px 18px">智能应用接入现有<strong>报价、核算查询和批复办理</strong>页面，办理当前项目时即可提取材料要素、调用试算程序或核查条件；首批场景优先选择<strong>重复录入多、核对耗时长且结果可独立验证</strong>的工作，试用时对照原办理过程核查节省操作与仍需人工修订的内容。</div>
+<div class="sheet-tabs" data-pane="p37">
+<div class="sheet-tab active" data-sheet="t1">3.7.1 核心系统智能化四场景</div>
+<div class="sheet-tab" data-sheet="t2">3.7.2 火山引擎智能体承接</div>
+<div class="sheet-tab" data-sheet="t3">3.7.3 AI 辅助研发</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="num">①</span>租金表智能试算与方案比较</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>从已选材料提取融资金额、起租日、租赁期限、支付频率及利率条件；仅注明「按季支付」而首期不足一季时，<strong>提示核实首期收租日及计息方式</strong>，避免直接按整季计息；</li>
+<li>由智能体调用核心系统<strong>已有租金试算程序</strong>；方案比较保留原方案、只变更指定条件，逐期列出计息天数、应收金额及尾差变化，可点选差异期次查看计算依据；</li>
+<li>正式金额由计租程序计算，<strong>试算结果与已生效的租金计划分开保存</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">②</span>智能核算与差异分析</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>针对「本月计提金额为何与上月不同」：按合同和核算期间调取有效租金计划、合同变更、核销记录与计提明细；</li>
+<li>当月既有调息又有部分收款时，分别列示生效日期、计提基数和计息区间，标明各项差异对应的单据；</li>
+<li>核对所用金额<strong>取自核心程序</strong>；无法解释的差额列为待查项，<strong>不据此自动调账或替代财务系统记账</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">③</span>批复解析与结构化管理</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>在批复登记页面提取项目主体、额度、期限、担保条件、放款前提及放款后落实要求，<strong>逐项关联原文</strong>；</li>
+<li>补充批复变更部分条款时并列显示新旧依据，保留「除非」「不得」等限制性表述；核实字段可复用于合同录入及放款核验；</li>
+<li class="ex">例：批复要求每次放款后补交资料——按实际放款批次分别生成待办，避免仅在首笔放款后提醒一次。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="num">④</span>智能审批辅助与自动批复</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>对有明确审批结论的项目，按有效模板编制批复草案，逐项核对金额、期限和附加条件；</li>
+<li>制度允许、授权明确且判断条件可逐项核验的标准事项：规则引擎核验条件、流程引擎按权限自动办理并留存依据；</li>
+<li>材料冲突、条件例外或涉及信用判断时转交相应审批岗位；<strong>模型生成的文字本身不产生审批效力</strong>。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-3" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>梳理与核对</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>按<strong>已投用、在建、演示验证</strong>三类梳理火山引擎侧智能体；</li>
+<li>核对业务入口、模型配置、工作流、提示词、知识库、工具接口及权限；</li>
+<li>已投用功能从一笔脱敏样本出发，沿业务页面追查输入、检索依据、接口返回和页面展示，核实运行版本与交接资料一致。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>受控验证与差异归因</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>接收人员在受控环境中<strong>独立调整一项提取规则或接口映射</strong>，比较修改前后样本结果，再恢复原版本；</li>
+<li>差异区分资料版本、模型理解、流程编排和业务程序等原因；</li>
+<li>已接收的配置、依赖和测试样本随版本维护，新增场景<strong>优先复用已验证的查询和试算接口</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>更新管控与降级兜底</div>
+<div class="clean-list" style="font-size:12.5px">
+<li>模型或知识库更新前，<strong>复测历史样本和反例</strong>，重点检查金额单位、否定条款及例外条件；</li>
+<li>关键内容遗漏或服务不可用时，可<strong>单独停用相应辅助功能</strong>，保留原有录入、试算和审批路径；</li>
+<li>恢复前核清影响范围，复验问题样本及同类材料。</li>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>应用方式与示例（第 99765 号需求）</div>
+<div class="clean-list" style="font-size:13px">
+<li>AI 编程助手用于<strong>工程检索、代码编写、自动化测试和缺陷定位</strong>；</li>
+<li class="ex">以待确认的第 99765 号代付人子合同核销需求为例：先对照自动核销、手动匹配与手工核销三个入口，找出候选合同筛选条件的差异；产品经理核实纳入/排除范围后，编码智能体修改查询条件及调用代码，补边界校验与回归用例，运行构建与测试并处理失败项。</li>
+<li>代码按 3.2.3 要求提交评审；测试岗依据<strong>独立核实的合同样本</strong>检查应匹配与不应匹配的两组结果，并复测原有单据，避免三个入口同时沿用同一错误判断；投产后按实际页面更新操作说明及核销知识库。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>效果度量与沉淀</div>
+<div class="clean-list" style="font-size:13px">
+<li>选取复杂度相近的需求，对比<strong>代码定位、开发和测试准备所用时间</strong>；</li>
+<li>同时核查评审返工、遗漏场景和投产后缺陷；</li>
+<li>重复使用且验证有效的检查方法整理为<strong>项目测试脚本</strong>，后续版本直接复用。</li>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+<!-- P20 4.1 总体计划 -->
+<div class="slide slide-content" id="slide20">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.1 总体计划（2027 年 1 月 – 12 月）</div>
+<div class="lead" style="padding:9px 18px">上半年以<strong>服务接续</strong>为重点：3 月形成能够支持立项评审的范围、资源和实施依据，6 月完成约定范围的维护责任切换；下半年以<strong>首个完整运行周期的实际结果</strong>检验交接质量，按业务需要分批交付需求，并安排资产对接、报表切换及信创配套改造。</div>
+<div class="sheet-tabs" data-pane="p41">
+<div class="sheet-tab active" data-sheet="t1">图 4-1 · 主要工作安排</div>
+<div class="sheet-tab" data-sheet="t2">月度安排表（1–12 月）</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="glass-card fig" style="flex:1;min-height:0">
+<div class="chart" data-chart="gantt"></div>
+<div class="fig-cap">图 4-1 · 2027 年主要工作安排（色块表示重点实施时段，依据原文图重绘）· 3 月立项材料 · 6 月服务交接 · 四季度报表切换及年终保障 · 立项前依托现有项目人员和已获授权范围开展梳理，正式服务起点按项目生效安排执行</div>
+</div>
+<div class="hint">报表专项以第一季度部署及试点上线为计划目标，前提是实施授权、产品许可、环境和发布窗口已具备；尚未齐备时先完成报表清册、口径梳理和受控样本验证，再据实调整上线窗口。6 月交接包括当时仍在使用的帆软报表和已启用 ABI 报表的维护，第四季度全量切换另按专项进度和逐张核验结果执行。<strong>生产异常与发布窗口冲突时优先恢复业务</strong>；已进入窗口的版本由项目经理会同技术经理判断继续、缩小范围或延后发布。</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:9%">月份</th><th>工作重点</th><th style="width:34%">当月成果及后续用途</th></tr></thead>
+<tbody>
+<tr><td><strong>1月</strong></td><td>核对现网应用、接口、重要批次、待办事项和实际维护岗位。</td><td>形成维护对象初表，识别须提前交接的岗位和重要运行时点。</td></tr>
+<tr><td><strong>2月</strong></td><td>核实核心规则、存量报表、资产接口、智能体及已知需求。</td><td>形成估算依据、首批样本及外部依赖，供 3 月立项。</td></tr>
+<tr><td><strong>3月</strong></td><td>配合立项，确定交接及资源安排；按专项条件推进 ABI 部署和试点。</td><td>提交立项支撑材料、交接底表及试点结果，安排 4 月交出与接收岗位。</td></tr>
+<tr><td><strong>4月</strong></td><td>集中开展岗位交接和实际跟岗，先处理关键知识缺口，启动首批存量报表迁移。</td><td>形成主备关系、资料覆盖初查和待复现案例。</td></tr>
+<tr><td><strong>5月</strong></td><td>独立修改程序，演练故障恢复，验证智能体及报表迁移样本。</td><td>交叉核查知识库、版本与验证记录，补正影响接续的缺口。</td></tr>
+<tr><td><strong>6月</strong></td><td>核对增量变更及在办事项，完成服务切换，检查第一批报表迁移结果。</td><td>提交交接范围、知识库首版、责任生效记录和首次运行观察安排。</td></tr>
+<tr><td><strong>7月</strong></td><td>跟踪首个完整运行周期，复核临时补丁、遗留事件及首批独立发布。</td><td>核实交接结论，确定可实施的改进和需求版本。</td></tr>
+<tr><td><strong>8月</strong></td><td>推进资产接口联合验证、重复异常治理、ABI 新增报表和信创基础适配。</td><td>整理接口差异、目标环境限制和版本验证结果。</td></tr>
+<tr><td><strong>9月</strong></td><td>核查资产增量，比较适配结果，开展报表培训和智能应用验证。</td><td>提出可推广范围、待补测项目及第四季度实施建议。</td></tr>
+<tr><td><strong>10月</strong></td><td>安排条件成熟的联动需求及报表切换，复核备份岗位能力，开展智能辅助试用。</td><td>形成新旧运行结果及例外清单，确定后续切换次序。</td></tr>
+<tr><td><strong>11月</strong></td><td>复核剩余报表、组织目标环境恢复演练，检查跨年配置和低频任务。</td><td>安排已验证的切换，提交未满足条件的处置建议及年终保障计划。</td></tr>
+<tr><td><strong>12月</strong></td><td>保障年终运行，核定报表迁移结果和全年交付情况，衔接跨年事项。</td><td>形成年度服务结果、在途版本及下一年度优先工作。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P21 4.2 人员配备、分工与储备机制 -->
+<div class="slide slide-content" id="slide21">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.2 人员配备、分工与储备机制</div>
+<div class="sheet-tabs" data-pane="p42">
+<div class="sheet-tab active" data-sheet="t1">4.2.1 项目组织与人员配置</div>
+<div class="sheet-tab" data-sheet="t2">4.2.2 模块分工与生产支持</div>
+<div class="sheet-tab" data-sheet="t3">4.2.3 关键岗位备份与专项支持</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="glass-card fig" style="padding:14px 20px 8px">
+<div class="org f42">
+<div class="org-top">项目经理 1 人</div>
+<div class="org-stem"></div>
+<div class="org-line"></div>
+<div class="org-row">
+<div class="org-cell"><div class="org-stem"></div><div class="org-box glass-card" style="box-shadow:none"><div class="ob-t">产品经理 1 人</div><div class="ob-d">需求与规则维护<br>知识库及业务说明</div></div></div>
+<div class="org-cell"><div class="org-stem"></div><div class="org-box glass-card" style="box-shadow:none"><div class="ob-t">技术经理 1 人</div><div class="ob-d">兼任架构设计<br>统筹全栈研发 6 人</div></div></div>
+<div class="org-cell"><div class="org-stem"></div><div class="org-box glass-card" style="box-shadow:none"><div class="ob-t">测试与运维 3 人</div><div class="ob-d">测试岗 2 人<br>测试运维岗 1 人</div></div></div>
+</div>
+<div class="org-sub">常态编制 <b style="color:#0052cc">12 人</b>　｜　技术经理兼任架构职责，测试运维岗同时承担测试任务</div>
+</div>
+<div class="fig-cap">图 4-2 · 项目组织与人员分工（依据原文图重绘）· 产品、研发、测试和测试运维按同一版本计划协同开展工作</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>产品经理岗位衔接安排</div>
+<p style="font-size:13px">拟将现协作方产品经理<strong>李玲卫</strong>保留并衔接至北京亿信华辰软件有限责任公司，担任本项目产品经理，计入上述 1 名产品经理编制；优先衔接历史需求、在建版本及租金表、核销、罚息等规则背景。人员安排结合本人意愿、协作关系及实际到岗手续落实。衔接时间与交接窗口存在差异时，由项目经理先组织当前项目骨干和测试负责人整理规则依据及未决事项，安排具备相应经验的人员代理产品协调，共同工作时间优先用于核实特殊条件和原始设计原因。</p>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-2" style="flex:1;min-height:0;grid-template-columns:1.3fr 1fr">
+<div class="glass-card tbl-wrap">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:17%">主要方向</th><th style="width:9%">人数</th><th>主责范围</th><th>协作及备份</th></tr></thead>
+<tbody>
+<tr><td><strong>合同与资金核算</strong></td><td>2</td><td>报价、租金表、调息、收款核销、计息及罚息。</td><td>两人交叉掌握计算与交易路径，技术经理组织关键规则复核。</td></tr>
+<tr><td><strong>客户与项目</strong></td><td>1</td><td>客户、尽调、立项、审批和征信。</td><td>与租后方向交叉熟悉流程和权限。</td></tr>
+<tr><td><strong>租后与资产</strong></td><td>1</td><td>租赁物、抵质押、登记、预警和资产变化。</td><td>与接口方向共同核对关联对象和反馈。</td></tr>
+<tr><td><strong>报表与税务</strong></td><td>1</td><td>发票税务、帆软存量维护、ABI 模型和模板。</td><td>与核算方向复核指标，与测试岗核验范围。</td></tr>
+<tr><td><strong>接口与公共组件</strong></td><td>1</td><td>外部适配、调度、文件、消息及公共组件。</td><td>对应模块承担业务结果核实，技术经理协调平台备份。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="vstack">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>分工原则</div>
+<p style="font-size:13px">六名全栈研发按方向确定主要维护范围，<strong>每一方向均有交叉熟悉的人员</strong>，备份关系在实际交接中用修改和排查任务检验；人员分工与部署单元可以不同，一个岗位可以维护多个边界清楚的模块。</p>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>协同示例 · 月末核销异常且当日另有需求待发布</div>
+<p style="font-size:12.5px">测试运维岗优先保留批次与应用现场；核算方向研发核实已处理范围；接口方向研发追踪到账或反馈；两名测试人员分别承接原版本回归和故障复现；技术经理判断两项工作是否涉及同一程序，项目经理据此决定是否调整发布范围。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="grid-3" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>备份从具体工作开始</div>
+<div class="clean-list" style="font-size:13px">
+<li>产品备份人员应能根据有效资料<strong>解释一项调息规则</strong>；</li>
+<li>核算备份人员应能根据单号<strong>定位一次部分核销</strong>；</li>
+<li>发布替代人员应能从版本记录<strong>找到正确制品并说明恢复顺序</strong>；</li>
+<li>涉及生产执行时另核实当次授权和复核安排，<strong>备份人员不沿用原岗位个人凭据</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>专项支持协调</div>
+<div class="clean-list" style="font-size:13px">
+<li>报表集中迁移、国产数据库适配或公共组件升级时，项目经理按实际工作量确定是否协调<strong>产品、数据库及基础平台专业支持</strong>；</li>
+<li>专项支持提前说明需解决的问题、投入窗口和交还内容；</li>
+<li>厂商协查由项目指定人员跟进并接收说明，<strong>不列为固定在岗人力</strong>。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>人员变化时的移交</div>
+<div class="clean-list" style="font-size:13px">
+<li>移交正在处理的事件、尚未合并的代码、待核实的外部结果和临近的生产窗口；</li>
+<li>原主责人员恢复工作后，按相同范围核对<strong>代理期间已作出的修改和未结事项</strong>。</li>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P22 4.3 第一季度计划 -->
+<div class="slide slide-content" id="slide22">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.3 2027 年第一季度计划 · 围绕 3 月立项准备</div>
+<div class="lead" style="padding:9px 18px">核清软件维护范围、接续岗位、工作量依据和第二季度需要共同参与的事项；已能由我方独立维护的部分直接保留有效记录，<strong>有限的交接时间优先安排给尚无人能够替代的工作</strong>。</div>
+<div class="q-grid">
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">1 月</span>确定在用对象与接收范围</div>
+<ul>
+<li>从近期部署记录选取<strong>正在运行的前端、后端、独立作业及报表</strong>，核对程序所在工程、实际版本和有效配置；</li>
+<li>仓库中找不到记录的补丁：先保存现有制品及发布线索，核实其是否已进入后续开发版本；仅部署产品组件的，核实产品支持与应用维护的分工；</li>
+<li>沿近期生产工单回查实际维护关系，注意共同负责同一功能的情况；</li>
+<li>把合同生效、收款核销、日终计提、征信更新及监管出报等窗口标在同一<strong>业务日历</strong>上，登记前置程序、维护岗位和已知例外。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>在用对象与接收范围初表、业务日历窗口清单</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">2 月</span>建立工作量依据和业务样本</div>
+<ul>
+<li>逐项核实需求单据、实际进度和已有开发成果，整理资产接口范围、报表清册和目标环境条件；</li>
+<li>按业务入口盘点火山引擎侧智能体，标明在用版本、维护人员和接口依赖，<strong>待接收事项与新增应用建议分列</strong>；</li>
+<li>首批知识样本优先选择<strong>涉及多个入口且近期仍有变更需求</strong>的场景，产品和测试岗整理预期结果，技术岗查明对应程序与版本；</li>
+<li>只在个别合同中出现的历史结果，先核实依据和适用期间，<strong>不直接转为统一测试标准</strong>。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>估算依据、首批样本与外部依赖清单</div>
+</div>
+<div class="glass-card q-col" style="padding:12px 14px">
+<div class="q-head"><span class="qm">3 月</span>提交立项支撑材料</div>
+<div class="tbl-wrap glass-card" style="box-shadow:none;padding:6px 8px;flex:1">
+<table class="tbl tbl-sm">
+<thead><tr><th>材料</th><th>供立项评审判断</th></tr></thead>
+<tbody>
+<tr><td><strong>服务范围说明</strong></td><td>按已在维护、需正式接收、在建事项及新增专项分列；覆盖的应用及外部协作界面。</td></tr>
+<tr><td><strong>工作量及资源依据</strong></td><td>岗位投入、日常支持、集中交接、联调与测试工作量；持续服务与一次性建设分清。</td></tr>
+<tr><td><strong>项目实施安排</strong></td><td>关键人员窗口、6 月接续条件、主要业务时点与专项依赖。</td></tr>
+<tr><td><strong>成果核验建议</strong></td><td>以在用版本、规则样本、独立修改、恢复演练和需求交付记录为依据。</td></tr>
+<tr><td><strong>专项计划</strong></td><td>ABI 试点与迁移、资产对接、信创适配、智能体接续及应用建议。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="hint">投入测算：日常服务参考实际应用范围、工作记录和重要业务窗口；交接工作考虑资料缺口、岗位变化及验证难度；增量建设结合需求复杂度和外部依赖评估；已用于交接的样本进入后续回归时<strong>只计新增验证工作</strong>；尚不具备估算条件的范围列明影响因素，<strong>不按需求条数简单折算人月</strong>。季度末：应用和岗位清单转为 4 月交接底表，样本作为 5 月独立验证起点，版本及风险记录作为 6 月切换前复查依据。</div>
+</div>
+</div></div>
+</div>
+
+<!-- P23 4.4 第二季度计划 -->
+<div class="slide slide-content" id="slide23">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.4 2027 年第二季度计划 · 交接验证与责任切换</div>
+<div class="sheet-tabs" data-pane="p44">
+<div class="sheet-tab active" data-sheet="t1">4.4.1 4 月 · 交接窗口与文档覆盖</div>
+<div class="sheet-tab" data-sheet="t2">4.4.2 5 月 · 交叉检查与独立验证</div>
+<div class="sheet-tab" data-sheet="t3">4.4.3 6 月 · 核对增量并完成切换</div>
+<div class="sheet-tab" data-sheet="t4">4.4.4 首次运行观察与跨季接续</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:16%">覆盖核查对象</th><th>4 月应查到的材料或线索</th><th>5 月安排的验证</th></tr></thead>
+<tbody>
+<tr><td><strong>关键业务规则</strong></td><td>有效依据、历史例外、适用合同、程序入口与维护人。</td><td>独立解释一个结果，并复现对应计算或状态变化。</td></tr>
+<tr><td><strong>应用及公共组件</strong></td><td>投产标签、对应制品、分支、配置、构建依赖与补丁。</td><td>独立构建和受控部署，核对补丁是否已同步至在途版本。</td></tr>
+<tr><td><strong>接口及批处理</strong></td><td>任务依赖、实际执行记录、原始关联号、异常及恢复限制。</td><td>由接收人识别处理范围，给出恢复和复核步骤。</td></tr>
+<tr><td><strong>报表及模板</strong></td><td>当前有效版本、运行参数、数据时点、调度及使用范围。</td><td>对照一张实际出报样本，查清取数和使用权限。</td></tr>
+<tr><td><strong>在用智能体</strong></td><td>工作流、模型与知识库版本、接口、权限及脱敏样本。</td><td>修改一项规则，核对变更前后结果，演示版本恢复。</td></tr>
+<tr><td><strong>未结事项</strong></td><td>原单号、当前进度、已执行动作、外部待查内容。</td><td>由接收人独立说明下一步工作和不应重复的操作。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="hint">按岗位变化、在办事项和业务日历确定共同工作时间，按实际退出日期<strong>倒排资料交付、跟岗、独立操作和补正复验</strong>；预计提前离场的人员优先安排关键例外、临时修复及未结问题说明。每个维护对象明确<strong>主责接收人、复核人及备份人员</strong>；多入口调用同一程序时公共实现只登记一次；只有操作说明、没有程序维护说明的事项，区分业务操作可用与后续开发能否继续。资料覆盖记录按<strong>可用、部分覆盖、未覆盖、待验证</strong>列示；一旦中断便影响资金处理或正常出报的功能单列缺口和处理安排。</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="grid-2" style="grid-template-columns:1.15fr 1fr;gap:10px;flex:1;min-height:0">
+<div class="glass-card tbl-wrap">
+<div class="card-h" style="padding:2px 4px 6px"><span class="dot"></span>重点场景演练 · 调息后部分核销（隔离环境 · 脱敏合同）</div>
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:15%">验证环节</th><th>独立操作</th><th>由其他岗位核实的结果</th></tr></thead>
+<tbody>
+<tr><td><strong>计划版本</strong></td><td>找出调息前后计划，识别生效期次和保留期次。</td><td>适用依据、各期金额、尾差及未变化的历史结果。</td></tr>
+<tr><td><strong>部分核销</strong></td><td>从一笔已提供收款定位合同、计划和核销单据。</td><td>已核和剩余金额对应同一对象，重复反馈未再次分配。</td></tr>
+<tr><td><strong>罚息影响</strong></td><td>定位日期、基数、适用利率及历史规则，解释计算或不计算的原因。</td><td>预期取值有依据，未将个别合同条件扩大到其他合同。</td></tr>
+<tr><td><strong>维护能力</strong></td><td>在隔离分支演示一项条件调整，说明影响的入口并运行回归。</td><td>测试同时覆盖应变化与不应变化的合同，能够恢复原有版本。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="vstack">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>验证组织方式</div>
+<p style="font-size:12.5px">5 月由接收人员依据资料操作，原维护人员观察并补充遗漏；产品经理抽取规则核对适用范围；技术经理指定其他研发从代码入口反查实际依赖；测试岗依据事先核定的预期独立判定；测试运维岗检查部署和运行条件。<strong>验证未通过的事项在原窗口内优先补正，再由接收岗位重新操作。</strong>演练在隔离环境开展，不向外部系统发送真实业务指令。</p>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>报表专项比对</div>
+<p style="font-size:12.5px">选取具有典型明细和汇总的报表，在<strong>相同数据时点、相同参数及相同权限</strong>下比较帆软和 ABI 结果：先核对记录范围，再分析差异来自取数、指标定义、舍入还是表样；报表验证和应用维护验证分别记录，<strong>不能用其中一项替代另一项</strong>。</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sheet" data-sheet="t3">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:16%">交接判断</th><th>可供核对的结果</th><th>存在缺口时的安排</th></tr></thead>
+<tbody>
+<tr><td><strong>应用可维护</strong></td><td>运行程序能够对应到维护版本，接收人员已完成受控修改与构建。</td><td>补查临时发布及依赖来源，未验证的关键程序不得按已具备能力统计。</td></tr>
+<tr><td><strong>知识可使用</strong></td><td>关键规则具备来源、样本和复核结果，非原作者可以重复操作。</td><td>针对遗漏入口补充资料；规则争议注明范围，保留现有有效处理方式。</td></tr>
+<tr><td><strong>生产有人接续</strong></td><td>告警可达，主备岗位明确，在跑作业及待查结果均有跟踪人员。</td><td>优先落实备用支持和必要授权，避免同一生产动作出现两个执行主体。</td></tr>
+<tr><td><strong>工作可继续</strong></td><td>在建需求、未结事件和待发布版本沿用原编号，后续动作明确。</td><td>可继续办理的由接收人接续，阻断事项由项目经理组织专项处理。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="hint">切换前由技术经理将<strong>计划接收版本与实际投产版本</strong>再作比较；5 月验证后新增的紧急补丁、配置调整、接口变更、智能体工作流及新启用报表按影响范围补充验证。6 月形成交接结论：按现行项目管理渠道保留接管范围、生效时点、知识库首版、交叉验证记录和未结事项；确实影响接续的关键风险提前组织资源处理并复验；已有可靠替代依据的一般资料缺口记录责任人和补充计划；<strong>资料取得时间与实际接管时间分开登记</strong>。</div>
+</div>
+<div class="sheet" data-sheet="t4">
+<div class="grid-2" style="flex:1;min-height:0">
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>真实业务窗口验证</div>
+<div class="clean-list">
+<li>每批责任切换后，安排接收岗位观察<strong>首个工作日、日终批次和近期发布</strong>；</li>
+<li>首个集中收租、月结、季度出报及低频任务<strong>以真实业务日期为准</strong>，不为取得验证记录提前触发；</li>
+<li>切换后仍由原流程运行的帆软报表保留相应维护安排。</li>
+</div>
+</div>
+<div class="glass-card card">
+<div class="card-h"><span class="dot"></span>观察项跨季接续</div>
+<div class="clean-list">
+<li>6 月尚未到期的观察项由项目经理转入 7 月运行计划，注明<strong>预计触发条件、应核对的结果和负责岗位</strong>；</li>
+<li>在真实窗口核实后，将与演练不同的情况补入知识库，并检查同类应用是否需要调整。</li>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P24 4.5 第三季度计划 -->
+<div class="slide slide-content" id="slide24">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.5 2027 年第三季度计划 · 以实际运行检验接管效果</div>
+<div class="q-grid">
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">7 月</span>以实际运行检查接管效果</div>
+<ul>
+<li>依据交接结论统一受理开发与运维事项，优先检查首个完整周期内<strong>业务办理、后台处理和报表出具</strong>情况；重点追踪二季度仅做过模拟验证的事项；</li>
+<li>临时依赖某位人员的工作，安排备份人员再次操作，补充关键步骤和例外说明；</li>
+<li>首个独立版本选择<strong>规则明确、回归依据可靠且具备恢复办法</strong>的需求；选取其中一项试用 AI 辅助编码和测试，记录投入及返工情况；</li>
+<li>发布后反查需求单、代码、测试、制品及配置，核对<strong>交接前的生产修复是否仍然有效</strong>。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>交接结论核实、可实施的改进与需求版本</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">8 月</span>推进资产联调与首批问题治理</div>
+<ul>
+<li>新资产系统联调先选取<strong>已具备双方测试条件</strong>的合同及资产对象，覆盖新增、多标的物部分变更、反馈迟到、重复推送及失败恢复；</li>
+<li>对历史差异先确认是统计口径、对象关联还是信息确有缺失，<strong>避免将全部历史记录重新发送</strong>；</li>
+<li>从实际工单选出需反复人工介入的任务，关联故障时间、批次和程序版本，分析共同原因；</li>
+<li>已查明的重复处理问题优先修复造成异常的条件再核查既有影响；录入提示和培训能够解决的事项，<strong>不额外引入复杂技术改造</strong>。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>接口差异整理、目标环境限制与版本验证结果</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">9 月</span>形成下一阶段的实施依据</div>
+<ul>
+<li>用已复验样本比较信创适配及局部优化的效果，开展<strong>新增报表开发和培训</strong>；</li>
+<li>依据二季度核实的智能体及接口条件，优先验证<strong>租金表试算和批复结构化</strong>：逐期比对试算结果，抽查限制条款是否遗漏，记录人工修订和办理用时；</li>
+<li>季度末分别说明运行改进效果、资产接口真实联调与未测试范围、报表迁移和新增情况、信创兼容差异及需求版本进展；</li>
+<li>只有<strong>具备可比结果并能安全恢复</strong>的改造，才纳入下一阶段生产实施建议。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>可推广范围、待补测项目及第四季度实施建议</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P25 4.6 第四季度计划 -->
+<div class="slide slide-content" id="slide25">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.6 2027 年第四季度计划 · 专项切换与年终保障</div>
+<div class="q-grid">
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">10 月</span>复核服务效果与备份能力</div>
+<ul>
+<li>按相近业务日期、任务负荷和版本范围，对比<strong>接管前后的实际工作</strong>；重点查看重复问题是否再次出现、任务完成后下游能否正常使用、关键需求修改是否仍依赖个别人员；</li>
+<li>某项运行耗时虽未缩短、但已消除人工反复干预的改进，保留处理记录说明实际收益；</li>
+<li>从交接后发生过变更的模块抽取案例，由<strong>备份岗位依据最新版知识库独立判断和处理</strong>；</li>
+<li>资料仍指向旧程序的，查明在哪次发布后未同步更新，补齐该版本及后续变更说明。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>新旧运行结果及例外清单，确定后续切换次序</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">11 月</span>完成重点专项的切换准备</div>
+<ul>
+<li>报表迁移按清册<strong>逐张核对</strong>：明确继续使用并已比对的、经核实合并或停用的、仍需并行观察的；全量切换以在用范围和实际出报周期为依据；</li>
+<li>低频监管报表提前安排比对窗口；尚未覆盖必要周期的保留有效出报办法，说明后续停用条件；</li>
+<li>信创和微服务试点按运行负荷、独立部署及恢复演练结果安排切换；智能场景<strong>分批开放</strong>，复核试算一致性、条款遗漏和办理耗时；</li>
+<li>各项投产<strong>避开年终关键窗口</strong>。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>已验证的切换安排与未满足条件的处置建议</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">12 月</span>年终运行和跨年交付</div>
+<ul>
+<li>围绕年度参数、跨年作业、证书有效期、报表时间取值和外部平台日历开展检查；年内未发生过的低频场景结合历史样本检验现行程序及依赖是否适用；</li>
+<li>跨年持续运行的任务<strong>保留原批次及跟踪关系，不在年度结项时提前关闭</strong>；</li>
+<li>年度成果按<strong>已交接、已投产、试点或联调通过、仍待验证</strong>分别列示；未完成事项保留原单号、当前版本、已完成工作、剩余依赖及后续建议；</li>
+<li>下一年度从实际遗留和已验证的改造收益确定优先顺序。</li>
+</ul>
+<div class="q-out"><b>月末产出：</b>年度服务结果、在途版本及下一年度优先工作</div>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+
+<!-- P26 4.7 已知需求规划 -->
+<div class="slide slide-content" id="slide26">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.7 已知需求规划（20 项 · 原单号保留）</div>
+<div class="grid-2" style="grid-template-columns:auto 1fr;gap:12px;align-items:stretch">
+<div class="glass-card fig" style="width:300px;padding:8px 10px 4px">
+<div class="chart" data-chart="reqstat" style="height:170px"></div>
+<div class="fig-cap">需求清单状态：3 项待确认 · 17 项未开始</div>
+</div>
+<div class="glass-card card" style="gap:6px">
+<div class="card-h"><span class="dot"></span>规划口径</div>
+<p style="font-size:12.5px">现有《需求清单（融资租赁系统）》共列 <span class="hl-num">20</span> 项：3 项待确认、17 项未开始；前期沟通中的 20–30 项为整体规模估计。<strong>建议季度用于组织准备和实施资源，不代表固定上线日期</strong>。优先安排具有明确监管或业务时点的事项；不良计提、独立逾期上报和代付人子合同核销虽待确认，仍提前核实规则和影响范围。收款、调息、征信更新共用回归样本；审批、外部签章及资金系统事项提前准备接口条件。新资产对接、信创配套重构、报表迁移和智能体建设分别按专项记录，不增加原清单条数；<strong>第 48146 号（资金系统结清与逾期标识）、第 49350 号（放款后落实事项）不能以新资产系统接口验证结果代替</strong>。跨系统需求分别标明核心侧已完成部分、外部配套进度和真实联合结果；年度汇总沿用原单号防止重复计算。</p>
+</div>
+</div>
+<div class="sheet-tabs" data-pane="p47">
+<div class="sheet-tab active" data-sheet="t1">需求明细（1–10）</div>
+<div class="sheet-tab" data-sheet="t2">需求明细（11–20）</div>
+</div>
+<div class="sheet active" data-sheet="t1">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:13%">编号／状态</th><th style="width:20%">原需求标题</th><th>拟安排的工作及时间</th><th>重点核验内容</th></tr></thead>
+<tbody>
+<tr><td>#105015 <span class="st wait">待确认</span></td><td>不良项目相关优化需求</td><td>二季度核实口径，三至四季度分步验证渠道费、月中计提及呆账核销。</td><td>不良期间渠道费、结清补提、核销后停计、财务末节点本金余额及减值公式。</td></tr>
+<tr><td>#101372 <span class="st wait">待确认</span></td><td>建立独立逾期上报模块</td><td>二季度明确逾期报送范围，三季度安排独立上报与自动跑批验证。</td><td>原查询保留；核对报送时点、失败后接续及重复上报控制。</td></tr>
+<tr><td>#99765 <span class="st wait">待确认</span></td><td>融资租赁系统租金核销逻辑优化</td><td>二季度准备代付样本，三季度核实并调整子合同关联范围。</td><td>对照自动核销、手动匹配与手工核销，检查 -dc、-bdc 等子合同。</td></tr>
+<tr><td>#99921 <span class="st todo">未开始</span></td><td>征信查询接口改造</td><td>二季度核实角色绑定及中征码字段，三季度联调。</td><td>客户角色、场景和查询原因匹配；承租人必填中征码。</td></tr>
+<tr><td>#99416 <span class="st todo">未开始</span></td><td>租赁业务付款</td><td>三季度按付款类型调整附言录入与传递。</td><td>租赁业务保留原附言；其他类型核对输入限制及接口取值。</td></tr>
+<tr><td>#98067 <span class="st todo">未开始</span></td><td>融资租赁系统外币业务核销逻辑优化</td><td>三季度验证美元当月流水及手续费匹配，四季度按条件联测冲抵与红冲。</td><td>同日同额流水不合并；押金冲抵超额提示、后续记录范围和冲正关联。</td></tr>
+<tr><td>#97667 <span class="st todo">未开始</span></td><td>合同管理功能需求</td><td>三季度梳理合同模板授权和版本，四季度核对法审统计。</td><td>部门与人员下载权限、现行模板、审核类型；经营租赁侧单列。</td></tr>
+<tr><td>#94917 <span class="st todo">未开始</span></td><td>其他收支计划中添加税额补偿</td><td>三季度核实税额补偿口径，四季度验证报价明细与凭证联动。</td><td>从其他收支计划追至对应凭证规则，核对历史方案结果。</td></tr>
+<tr><td>#93881 <span class="st todo">未开始</span></td><td>融资租赁系统改进需求提报</td><td>二季度复现不规则美元调息，三季度验证租金通知书生成。</td><td>重算后的有效计划、通知书取值及重复生成控制。</td></tr>
+<tr><td>#92924 <span class="st todo">未开始</span></td><td>融资租赁系统国别限额流程优化</td><td>三季度明确国别限额节点，四季度安排直租签约及放款联调。</td><td>已有申请引用、新申请发起及重复审批控制。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sheet" data-sheet="t2">
+<div class="glass-card tbl-wrap" style="flex:1;min-height:0">
+<table class="tbl tbl-sm">
+<thead><tr><th style="width:13%">编号／状态</th><th style="width:20%">原需求标题</th><th>拟安排的工作及时间</th><th>重点核验内容</th></tr></thead>
+<tbody>
+<tr><td>#89028 <span class="st todo">未开始</span></td><td>工作助手舆情提醒重要标签（企业预警通）</td><td>三季度联调企业预警通重要等级与舆情提醒。</td><td>主体映射、缺值和现有风险标签并存方式。</td></tr>
+<tr><td>#88841 <span class="st todo">未开始</span></td><td>利率调整方式</td><td>二季度核实重签条款，三季度验证指定项目的 LPR 生效日期。</td><td>兴义市阳光电力投资、贵州金州电力 5 亿元项目按公布日起调整，核对其他项目未受影响。</td></tr>
+<tr><td>#88386 <span class="st todo">未开始</span></td><td>外部风险查询接口切换为企查查</td><td>二季度确认企查查数据授权，三季度验证替换风报的查询范围。</td><td>报审及变更中承租人、担保人和合作方的风险展示；区分无记录与查询失败。</td></tr>
+<tr><td>#67491 <span class="st todo">未开始</span></td><td>企业查询表增加数据项（客户经理查询申请发起时间）</td><td>三季度补充查询申请发起时间及风险预警审批场景。</td><td>取提交领导审批的时间，区分暂存、首次提交与退回重提。</td></tr>
+<tr><td>#63833 <span class="st todo">未开始</span></td><td>合同变更流程与征信数据更新流程串联</td><td>三季度核对审批节点，四季度联测合同变更与征信更新。</td><td>以变更完成和有效租金计划为依据，防止重复创建子流程。</td></tr>
+<tr><td>#55693 <span class="st todo">未开始</span></td><td>各个业务系统可以调用被授权人手签章</td><td>三季度核实签章授权，四季度优先与上上签联调。</td><td>签署人、被授权手签章和文件版本关联，其他系统分别验证。</td></tr>
+<tr><td>#49763 <span class="st todo">未开始</span></td><td>变更客户回访单内容</td><td>三季度按现有回访单及关联问卷调整内容。</td><td>核对保存、查看、问卷版本及历史记录展示。</td></tr>
+<tr><td>#49350 <span class="st todo">未开始</span></td><td>分次放款批复复落实事项增加待办提醒</td><td>三季度核实分次放款起算规则，四季度联调提醒及核验。</td><td>各批次到期时间、落实状态和租赁物审核系统待办去重。</td></tr>
+<tr><td>#48146 <span class="st todo">未开始</span></td><td>应收租赁款明细增加资金业务标识及结清提醒</td><td>三季度整理应收款资金标识及单据号，四季度联调结清和逾期提醒。</td><td>部分及全部结清、审批岗位、逾期通知对象、资金系统标识及回执。</td></tr>
+<tr><td>#20902 <span class="st todo">未开始</span></td><td>全局：返回/关闭列表页时列表不刷新</td><td>三季度选取代表页面，验证返回及关闭行为后再分批推广。</td><td>放弃操作保留分页和筛选；保存成功或权限变化时正确刷新。</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div></div>
+</div>
+<!-- P27 结束语 -->
+<div class="slide slide-end" id="slide27">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="end-content glass-card">
+<div class="end-badge">THANK YOU</div>
+<h2 class="end-title">结束语</h2>
+<div class="end-line"></div>
+<div class="end-sub" style="text-align:left;max-width:900px;margin:0 auto 22px">
+服务调整能否顺利完成，最终体现在每天的业务办理中：集中收租时，一笔款项的处理进度能够查明；合同变更后，一期租金的差异能够解释；遇到跨系统问题，原事项有人接续、处理结果有据可查——即使熟悉某项功能的人员不在现场，接替人员也能从现行版本和维护记录中找到处理办法。<br><br>
+亿信华辰将以现有项目人员的实际参与经验为基础，把分散在业务说明、历史程序和个人经验中的维护依据整理到具体工作中。6 月交接时，以<strong>关键程序可维护、业务规则可验证、生产事项有人负责</strong>为判断依据；接管后，每次需求变更和异常处理都为下一次维护留下可用的版本、样本与操作记录。<br><br>
+后续投入将围绕实际办理难点和系统运行负担安排：报表迁移以出报结果为依据，资产对接以双方可核实的处理状态为依据，架构和信创改造以业务结果一致、关键时点运行稳定为依据——通过这些能够逐项检查的工作，使华夏金租在保留既有系统使用价值的同时，持续获得支持业务变化的能力。
+</div>
+<div class="end-divider"></div>
+<div class="end-contact">北京亿信华辰软件有限责任公司 ｜ 汇报对象：华夏金融租赁有限公司<br>《融资租赁核心业务系统开发与运维承接方案》2027 年度 · 2026 年 12 月 26 日</div>
+</div>
+</div></div>
+</div>
+
+</div><!-- /deck -->
+
+<div class="topbar">
+<div class="hx-brand">
+<img src="../assets/huaxia.png" alt="华夏金融租赁">
+<i></i>
+<img class="esen" src="../assets/logo-esen.svg" alt="亿信华辰">
+</div>
+<div class="topbar-center">
+<div class="nav-idx" id="navIdx" onclick="toggleNav()"><b id="navCurr">1</b><span class="sep">/</span><span style="font-size:11px;color:#8a94a6;font-weight:400" id="navTotal">28</span><span class="arrow">▼</span></div>
+<div class="topbar-title" id="topbarTitle">封面</div>
+<div class="nav-drop" id="navDrop"></div>
+</div>
+<div class="topbar-right">融资租赁核心业务系统 · 开发与运维承接方案（2027 年度）</div>
+</div>
+<div id="prog" style="width:0"></div>
+<div class="ftr">
+<div class="ftr-l">华夏金融租赁 × 亿信华辰 · 核心系统开发与运维承接方案</div>
+<div class="ftr-r"><button onclick="goSlide(cur-1)" id="prevBtn2" disabled>‹</button><span class="ftr-page"><span id="ftrCurr">1</span> / 28</span><button onclick="goSlide(cur+1)" id="nextBtn2">›</button></div>
+</div>
+
+<style>
+.sheet.active{overflow-y:auto;padding-right:4px}
+.sheet.active::-webkit-scrollbar{width:4px}
+.sheet.active::-webkit-scrollbar-thumb{background:rgba(0,102,255,.18);border-radius:2px}
+</style>
+
+<script>
+/* ================= 导航 ================= */
+var total=28, cur=0;
+var navTitles=["封面","目录 · 五章结构与年度实施主线",
+"1.1 项目背景与本次承接缘起","1.2 系统运行与服务现状 · 使用规模与功能结构","1.2 系统运行与服务现状 · 数据基础与上下游协作","1.3 主要问题及其对承接的影响","1.4 承接目标与实施原则",
+"2.1 项目过渡与交接服务","2.2 产品支持与需求管理服务","2.3 应用开发、接口与专项改进服务","2.4 测试验证与版本交付服务","2.5 应用运维、生产保障与技术协查服务","2.6 知识管理、培训与持续服务改进",
+"3.1 过渡期业务连续性与交接保障方案","3.2 日常开发与应用运维方案","3.3 质量保障体系与安全合规保障","3.4 目标架构与微服务渐进改造方案","3.5 信创适配与配套重构方案","3.6 报表模块统一方案","3.7 AI能力建设与业务智能化改造方案",
+"4.1 总体计划","4.2 人员配备、分工与储备机制","4.3 2027年第一季度计划","4.4 2027年第二季度计划","4.5 2027年第三季度计划","4.6 2027年第四季度计划","4.7 已知需求规划",
+"结束语"];
+var navGroups=[["封面",0,0],["目录",1,1],
+["第一章 · 项目背景与承接目标",2,6],
+["第二章 · 乙方服务内容与责任范围",7,12],
+["第三章 · 承接、运行保障与持续改进",13,19],
+["第四章 · 实施计划与资源保障",20,26],
+["第五章 · 结束语",27,27]];
+
+function buildNav(){
+  var d=document.getElementById('navDrop'); var html='';
+  navGroups.forEach(function(g){
+    html+='<div class="nd-grp">'+g[0]+'</div>';
+    for(var i=g[1];i<=g[2];i++){
+      html+='<div class="nd-item" data-idx="'+i+'" onclick="goSlide('+i+')"><span class="nd-item-num">'+(i+1)+'</span><span class="nd-item-label">'+navTitles[i]+'</span></div>';
+    }
+  });
+  d.innerHTML=html;
+}
+
+function goSlide(n){
+  if(n<0||n>=total||n===cur&&document.getElementById('slide'+n).classList.contains('active'))return;
+  var os=document.getElementById('slide'+cur); if(os)os.classList.remove('active');
+  var ns=document.getElementById('slide'+n); ns.classList.add('active'); cur=n;
+  document.getElementById('navCurr').textContent=n+1;
+  document.getElementById('ftrCurr').textContent=n+1;
+  document.getElementById('topbarTitle').textContent=navTitles[n];
+  document.getElementById('prog').style.width=((n+1)/total*100)+'%';
+  document.getElementById('prevBtn2').disabled=(n===0);
+  document.getElementById('nextBtn2').disabled=(n===total-1);
+  document.querySelectorAll('.nd-item').forEach(function(el){el.classList.toggle('active',parseInt(el.dataset.idx)===n)});
+  var si=ns.querySelector('.slide-inner'); if(si)si.scrollTop=0;
+  var cw=ns.querySelector('.content-wrapper'); if(cw)cw.scrollTop=0;
+  ns.querySelectorAll('.sheet').forEach(function(s){if(s.querySelector('.sheet.active')){}});
+  closeNav(); mountCharts(); popNums();
+  if(location.hash!=='#slide-'+n)history.replaceState(null,'','#slide-'+n);
+}
+function toggleNav(){document.getElementById('navDrop').classList.toggle('open');document.getElementById('navIdx').classList.toggle('open')}
+function closeNav(){document.getElementById('navDrop').classList.remove('open');document.getElementById('navIdx').classList.remove('open')}
+document.addEventListener('click',function(e){if(!e.target.closest('.nav-idx')&&!e.target.closest('.nav-drop'))closeNav()});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();goSlide(cur+1)}
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();goSlide(cur-1)}
+});
+var tsX=0,tsY=0;
+document.addEventListener('touchstart',function(e){tsX=e.touches[0].clientX;tsY=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){
+  var dx=e.changedTouches[0].clientX-tsX, dy=e.changedTouches[0].clientY-tsY;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){dx<0?goSlide(cur+1):goSlide(cur-1)}
+},{passive:true});
+
+/* ================= 页签（事件委托，切换不影响全局页码） ================= */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('.sheet-tab'); if(!t)return;
+  var pane=t.closest('.sheet-tabs'); if(!pane)return;
+  var key=t.getAttribute('data-sheet');
+  pane.querySelectorAll('.sheet-tab').forEach(function(x){x.classList.toggle('active',x===t)});
+  pane.parentElement.querySelectorAll(':scope > .sheet').forEach(function(s){
+    s.classList.toggle('active',s.getAttribute('data-sheet')===key);
+  });
+  mountCharts(); resizeCharts();
+});
+
+/* ================= 数字浮现 ================= */
+function popNums(){
+  var s=document.getElementById('slide'+cur); if(!s)return;
+  var els=s.querySelectorAll('.hl-num');
+  els.forEach(function(el){el.classList.remove('hl-num-enter')});
+  els.forEach(function(el,i){el.style.animation='none';void el.offsetWidth;el.style.animation='numPop .5s cubic-bezier(.34,1.56,.64,1) '+(i*70)+'ms both'});
+}
+
+/* ================= ECharts ================= */
+var MONTHS=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+var CHARTS={
+  dbstat:function(){return{
+    grid:{left:110,right:56,top:14,bottom:26},
+    xAxis:{type:'value',splitLine:{lineStyle:{color:'#e8f0fa'}},axisLabel:{color:'#687488',fontSize:11}},
+    yAxis:{type:'category',data:['全部表数','字段数超 100 的表','容量超 100MB 的表'],axisLabel:{color:'#2A3444',fontSize:12.5},axisLine:{lineStyle:{color:'#d0e6ff'}}},
+    series:[{type:'bar',barWidth:20,data:[
+      {value:1190,itemStyle:{color:'#0066FF'}},
+      {value:148,itemStyle:{color:'#4da3ff'}},
+      {value:31,itemStyle:{color:'#7C4DFF'}}],
+      label:{show:true,position:'right',color:'#0052cc',fontWeight:700,fontSize:12.5},
+      itemStyle:{borderRadius:[0,6,6,0]}}]
+  };},
+  reqstat:function(){return{
+    tooltip:{trigger:'item',formatter:'{b}：{c} 项（{d}%）'},
+    title:{text:'20',subtext:'项需求',left:'center',top:'38%',textStyle:{fontSize:30,fontWeight:800,color:'#0052cc'},subtextStyle:{fontSize:12,color:'#687488'}},
+    series:[{type:'pie',radius:['58%','82%'],center:['50%','50%'],
+      data:[{value:3,name:'待确认',itemStyle:{color:'#f5a623'}},{value:17,name:'未开始',itemStyle:{color:'#0066FF'}}],
+      label:{fontSize:12.5,color:'#687488',formatter:'{b} {c} 项'},
+      labelLine:{length:10,length2:8},itemStyle:{borderColor:'#fff',borderWidth:2}}]
+  };},
+  gantt:function(){
+    var rows=['在用系统运行保障','摸底与立项准备','交接与实操验证','接管后运行复核','需求分批实施','资产接口重点联调','报表迁移及切换','信创对照与试点','年终保障与接续'];
+    var seg=[
+      [0,0,12,'#0066FF','1–12月 全年运行保障'],
+      [1,0,3,'#4da3ff','1–3月 摸底与立项准备'],
+      [2,3,3,'#4da3ff','4–6月 交接与实操验证'],
+      [3,6,3,'#0BBF8F','7–9月 接管后运行复核'],
+      [4,6,6,'#c9dcf5','7–12月 需求分批实施'],
+      [5,7,2,'#0BBF8F','8–9月 资产接口重点联调'],
+      [6,0,12,'#7C4DFF','1–12月 报表迁移及切换'],
+      [7,7,4,'#f5a623','8–11月 信创对照与试点'],
+      [8,10,2,'#687488','11–12月 年终保障与接续']
+    ];
+    return{
+      tooltip:{formatter:function(p){return rows[p.value[0]]+'<br>'+p.value[3]}},
+      grid:{left:150,right:40,top:16,bottom:30},
+      xAxis:{type:'category',data:MONTHS,splitLine:{show:true,lineStyle:{color:'#eef4fc'}},axisLabel:{color:'#687488',fontSize:11.5}},
+      yAxis:{type:'category',data:rows,inverse:true,axisLabel:{color:'#2A3444',fontSize:12.5},axisLine:{lineStyle:{color:'#d0e6ff'}},splitLine:{show:true,lineStyle:{color:'#f2f7fd'}}},
+      series:[{type:'custom',renderItem:function(params,api){
+        var row=api.value(0),start=api.value(1),dur=api.value(2);
+        var s=api.coord([start,row]),e2=api.coord([start+dur,row]);
+        var h=api.size([0,1])[1]*0.52;
+        var rect=echarts.graphic.clipRectByRect({x:s[0],y:s[1]-h/2,width:e2[0]-s[0],height:h},
+          {x:params.coordSys.x,y:params.coordSys.y,width:params.coordSys.width,height:params.coordSys.height});
+        return rect&&{type:'rect',shape:rect,style:{fill:seg[params.dataIndex][3],opacity:.92}};
+      },data:seg.map(function(s){return {value:[s[0],s[1],s[2],s[4]],itemStyle:{color:s[3]}}})}]
+    };}
+  };
+
+function chartVisible(el){
+  var sh=el.closest('.sheet');
+  return !sh||sh.classList.contains('active');
+}
+function mountCharts(){
+  var s=document.getElementById('slide'+cur); if(!s)return;
+  s.querySelectorAll('.chart[data-chart]').forEach(function(el){
+    if(el.__chart||!chartVisible(el))return;
+    var fn=CHARTS[el.getAttribute('data-chart')]; if(!fn)return;
+    el.__chart=echarts.init(el); el.__chart.setOption(fn());
+  });
+}
+function resizeCharts(){
+  var s=document.getElementById('slide'+cur); if(!s)return;
+  s.querySelectorAll('.chart[data-chart]').forEach(function(el){if(el.__chart)el.__chart.resize()});
+}
+window.addEventListener('resize',resizeCharts);
+window.addEventListener('hashchange',function(){
+  var m=location.hash.match(/slide-(\d+)/);
+  if(m){var v=parseInt(m[1],10);if(v>=0&&v<total&&v!==cur)goSlide(v);}
+});
+
+/* ================= 启动 ================= */
+buildNav();
+var initN=0;
+var m=location.hash.match(/slide-(\d+)/);
+if(m){var v=parseInt(m[1],10);if(v>=0&&v<total)initN=v;}
+document.getElementById('slide'+initN).classList.add('active');
+cur=initN;
+document.getElementById('navCurr').textContent=initN+1;
+document.getElementById('ftrCurr').textContent=initN+1;
+document.getElementById('topbarTitle').textContent=navTitles[initN];
+document.getElementById('prog').style.width=((initN+1)/total*100)+'%';
+document.getElementById('prevBtn2').disabled=(initN===0);
+document.getElementById('nextBtn2').disabled=(initN===total-1);
+document.querySelectorAll('.nd-item').forEach(function(el){el.classList.toggle('active',parseInt(el.dataset.idx)===initN)});
+mountCharts(); popNums();
+window.addEventListener('load',function(){resizeCharts();mountCharts()});
+/* ===== 720p 适配：1920×1080 设计画布等比缩放到当前视口 ===== */
+function fitStage(){
+  var vw=window.innerWidth, vh=window.innerHeight;
+  var s=Math.min(vw/1920, vh/1080);
+  var x=(vw-1920*s)/2, y=(vh-1080*s)/2;
+  var f=document.getElementById('fit-wrap');
+  f.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+}
+fitStage();
+window.addEventListener('resize',fitStage);
+</script>
+</div><!-- /fit-wrap -->
+</body>
+</html>
