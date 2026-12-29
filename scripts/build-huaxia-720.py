@@ -81,6 +81,8 @@ ZOOM_CSS = (
     + '#slide15 .grid-3 .card-h{font-size:15px}\n'
     + '#slide15 .grid-3 .glass-card p{font-size:11.5px!important;line-height:1.6}\n'
     + '#slide15 .grid-3 .glass-card{padding:10px 14px}\n'
+    # 结束语：删第一段后整体放大 1.5 倍
+    + '#slide27 .end-content{zoom:1.5}\n'
 )
 
 # 顶栏 / 页脚：高度、字号、图片再放大 10%（2026-12-29，累计 1.15×1.10 = 1.265）
@@ -337,6 +339,13 @@ def apply_edits(s: str) -> str:
     # 图表 y 轴标签去空格
     assert "'容量超 100MB 的表'" in s
     s = s.replace("'容量超 100MB 的表'", "'容量超100MB的表'", 1)
+
+    # 结束语：删除第一段（「交接是否顺利完成…」）
+    i = s.find('交接是否顺利完成，最终体现在每天的业务办理中：')
+    assert i > 0
+    j = s.find('<br><br>', i)
+    assert j > 0
+    s = s[:i] + s[j + len('<br><br>\n'):]
     return s
 
 
