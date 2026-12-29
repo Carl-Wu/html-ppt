@@ -7,6 +7,7 @@
   2) vw 字号 clamp() 固定为 1920 下的取值；100vh 改为 1080px
   3) 增加 #fit-wrap 容器：1920×1080 固定画布，JS fitStage() 等比缩放到窗口
 """
+import re
 import sys
 
 SRC = 'public/slides/huaxia-finance-lease-2027-v6.html'
@@ -98,12 +99,127 @@ CHROME_CSS = (
     '.ftr-l{font-size:13.2px}\n'
     '.ftr-r button{font-size:23px}\n'
     '.ftr-page{font-size:15px}\n'
-    # 顶栏/页脚变高后，目录页（居中溢出）需收紧间距回到安全区内
-    '.slide-toc .toc-header{margin-bottom:8px}\n'
-    '.slide-toc .toc-parts{gap:6px}\n'
-    '.slide-toc .toc-part{padding:8px 16px 8px}\n'
-    '.slide-toc .yearline{margin-top:6px}\n'
 )
+
+# 第二页：换成 huaxia-core-system-v2.html 第 2 页的目录风格（卡片列表 + 时间卡）
+# 尺寸按 v2（1280 设计）等比约 ×1.43 换算到本文件的 1920×1080 设计画布
+TOC_V2_CSS = (
+    '/* ===== 第二页：v2 目录风格（卡片列表 + 时间卡） ===== */\n'
+    '.slide-toc .slide-inner{position:absolute;inset:0;justify-content:flex-start;align-items:stretch}\n'
+    '.v2toc{width:100%;display:flex;flex-direction:column;min-height:0}\n'
+    '.v2toc-head{margin-bottom:25px}\n'
+    '.v2toc-kicker{font-size:20px;font-weight:800;letter-spacing:3.6px;color:var(--brand);margin-bottom:12px}\n'
+    '.v2toc-title{font-size:59px;line-height:1.22;color:var(--text);font-weight:800;letter-spacing:-.8px}\n'
+    '.v2toc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}\n'
+    '.v2toc-card{background:rgba(255,255,255,.91);border:1px solid var(--card-border);border-radius:23px;'
+    'padding:28px 31px;box-shadow:0 9px 26px rgba(13,61,116,.065);position:relative;overflow:hidden}\n'
+    '.v2toc-index{font-size:18.5px;font-weight:800;color:var(--brand);letter-spacing:1.9px;margin-bottom:15px}\n'
+    '.v2toc-card h3{font-size:28.5px;line-height:1.3;color:var(--text);margin-bottom:12px}\n'
+    '.v2toc-ul{list-style:none;padding:0;margin:0}\n'
+    '.v2toc-ul li{font-size:18.5px;line-height:1.4;color:var(--text2);padding:6px 0;cursor:pointer}\n'
+    '.v2toc-ul li:hover{color:var(--brand)}\n'
+    '.v2toc-ul li i{font-style:normal;color:var(--brand);font-weight:700;margin-right:8px}\n'
+    '.v2toc-ul li span{display:block;font-size:16.5px;color:var(--text3)}\n'
+    '.v2toc-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:23px}\n'
+    '.v2toc-time{border-top:5px solid var(--brand);background:#fff;border-radius:0 0 19px 19px;'
+    'padding:21px 24px;box-shadow:var(--shadow);min-height:176px}\n'
+    '.v2toc-time b{display:block;color:var(--brand);font-size:20px;margin-bottom:7px}\n'
+    '.v2toc-time strong{display:block;color:var(--text);font-size:25px;margin-bottom:7px}\n'
+    '.v2toc-time p{font-size:20px;line-height:1.45;color:var(--text2)}\n'
+)
+
+# 第一页（封面）：v2 第 1 页的动态粒子（three.js 点云 + 环面结）
+COVER3D_CSS = (
+    '#slide0 .slide-inner{position:absolute;inset:0}\n'
+    '.cover-3d{position:absolute;right:0;top:0;width:780px;height:100%;z-index:0;pointer-events:none}\n'
+    '#slide0 .cover-content{position:relative;z-index:2}\n'
+)
+
+COVER3D_JS = """
+/* ===== 封面 3D 粒子（沿用 v2 第 1 页的 three.js 效果） ===== */
+(function(){
+  var host=document.getElementById('cover3d');
+  if(!host||!window.THREE)return;
+  var renderer=new THREE.WebGLRenderer({canvas:host,alpha:true,antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  var scene=new THREE.Scene();
+  var camera=new THREE.PerspectiveCamera(40,host.clientWidth/Math.max(host.clientHeight,1),0.1,100);
+  camera.position.z=11;
+  var group=new THREE.Group(); scene.add(group);
+  var geo=new THREE.BufferGeometry(); var pts=[];
+  for(var i=0;i<650;i++){var r=2.2+Math.random()*1.3,a=Math.random()*Math.PI*2;pts.push(Math.cos(a)*r,(Math.random()-.5)*3.2,Math.sin(a)*r);}
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  group.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x2f8fe0,size:.035,transparent:true,opacity:.55})));
+  var torus=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.035,180,10,2,3),
+    new THREE.MeshBasicMaterial({color:0x2a88d8,transparent:true,opacity:.28}));
+  torus.rotation.x=.4; group.add(torus);
+  function resize(){var w=host.clientWidth||1920,h=host.clientHeight||1080;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+  resize(); window.addEventListener('resize',resize);
+  function loop(t){
+    requestAnimationFrame(loop);
+    var s0=document.getElementById('slide0');
+    if(s0&&!s0.classList.contains('active'))return;
+    group.rotation.y=t*.00012; group.rotation.x=Math.sin(t*.00008)*.08;
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(loop);
+})();
+"""
+
+
+def restyle_toc(s: str) -> str:
+    """把 slide1（目录页）的 4×toc-part 卡片 + yearline 改写成 v2 的卡片列表 + 时间卡。"""
+    i = s.find('<!-- P1 目录与年度主线 -->')
+    j = s.find('<!-- P2 ')
+    assert 0 <= i < j, 'slide1 定位失败'
+    blk = s[i:j]
+    m = re.search(r'<div class="toc-header"><h2>(.*?)</h2>', blk)
+    assert m, 'toc 标题未找到'
+    title = m.group(1)
+
+    out = []
+    parts = blk.split('<div class="toc-part">')[1:]
+    assert len(parts) == 4, f'toc-part 数 {len(parts)}'
+    for p in parts:
+        h = re.search(
+            r'<span class="toc-badge">(.*?)</span><div class="toc-part-title">(.*?)</div>'
+            r'<div class="toc-part-sub">(.*?)</div>', p)
+        assert h, 'toc-part 头部解析失败'
+        badge, ptitle, sub = h.groups()
+        cards = re.findall(
+            r'<div class="toc-card" onclick="goSlide\((\d+)\)"><div class="toc-card-num">(.*?)</div>'
+            r'<div class="toc-card-title">(.*?)</div><div class="toc-card-desc">(.*?)</div></div>', p)
+        assert cards, f'{badge} 无 toc-card'
+        items = '\n'.join(
+            f'<li onclick="goSlide({n})"><i>{num}</i>{ct}<span>{cd}</span></li>' for n, num, ct, cd in cards)
+        out.append(
+            '<div class="v2toc-card">\n'
+            f'<div class="v2toc-index">{badge}\u3000{sub}</div>\n'
+            f'<h3>{ptitle}</h3>\n'
+            f'<ul class="v2toc-ul">\n{items}\n</ul>\n'
+            '</div>')
+
+    yls = re.findall(r'<div class="yt">(.*?)</div><div class="yd">(.*?)</div>', blk)
+    assert len(yls) == 4, f'yearline 项 {len(yls)}'
+    times = []
+    for yt, yd in yls:
+        tt, _, name = yt.partition(' · ')
+        times.append(f'<div class="v2toc-time"><b>{tt}</b><strong>{name}</strong><p>{yd}</p></div>')
+
+    new = (
+        '<!-- P1 目录与年度主线 -->\n'
+        '<div class="slide slide-toc" id="slide1">\n'
+        '<div class="slide-wrapper"><div class="slide-inner">\n'
+        '<div class="v2toc">\n'
+        f'<div class="v2toc-head"><div class="v2toc-kicker">NAVIGATION</div>'
+        f'<h1 class="v2toc-title">{title}</h1></div>\n'
+        '<div class="v2toc-grid">\n' + '\n'.join(out) + '\n</div>\n'
+        '<div class="v2toc-timeline">\n' + '\n'.join(times) + '\n</div>\n'
+        '</div>\n'
+        '</div></div>\n'
+        '</div>\n'
+    )
+    return s[:i] + new + s[j:]
 
 FIT_JS = """
 /* ===== 720p 适配：1920×1080 设计画布等比缩放到当前视口 ===== */
@@ -137,14 +253,25 @@ def convert(s: str) -> str:
 
     anchor = '</style>\n</head>'
     assert anchor in s
-    s = s.replace(anchor, FIT_CSS + ZOOM_CSS + CHROME_CSS + anchor, 1)
+    s = s.replace(anchor, FIT_CSS + ZOOM_CSS + CHROME_CSS + TOC_V2_CSS + COVER3D_CSS + anchor, 1)
 
     assert '<body>\n<div id="bg-canvas">' in s
     s = s.replace('<body>\n<div id="bg-canvas">', '<body>\n<div id="fit-wrap">\n<div id="bg-canvas">', 1)
 
     js_anchor = "window.addEventListener('load',function(){resizeCharts();mountCharts()});\n</script>"
     assert js_anchor in s
-    s = s.replace(js_anchor, js_anchor.replace('\n</script>', FIT_JS + '</script>'), 1)
+    s = s.replace(js_anchor, js_anchor.replace('\n</script>', FIT_JS + COVER3D_JS + '</script>'), 1)
+
+    # 封面：v2 第 1 页的粒子画布（three.js）
+    cover_anchor = '<div class="cover-content glass-card">'
+    assert s.count(cover_anchor) == 1
+    s = s.replace(cover_anchor, '<canvas id="cover3d" class="cover-3d"></canvas>\n' + cover_anchor, 1)
+    ech_anchor = '<script src="../assets/vendor/echarts.min.js"></script>'
+    assert s.count(ech_anchor) == 1
+    s = s.replace(ech_anchor, ech_anchor + '\n<script src="../assets/vendor/three.min.js"></script>', 1)
+
+    # 第二页：目录改为 v2 风格
+    s = restyle_toc(s)
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)

@@ -37,6 +37,8 @@ for (let i = 0; i < total; i++) {
       if (r.height > 0 && r.bottom > ftrTop + 1 && r.top < ftrTop - 10) {
         const cs = getComputedStyle(el);
         if (cs.position === 'fixed') return;
+        // 满屏容器（.slide-wrapper/.slide-inner）与满高画布（.cover-3d）本就到底，属几何误报
+        if (el.matches('.slide-wrapper,.slide-inner,.cover-3d')) return;
         out.issues.push('below-viewport: ' + el.className.toString().slice(0, 40) + ' bottom=' + Math.round(r.bottom));
       }
     });

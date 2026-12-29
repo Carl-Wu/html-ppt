@@ -154,3 +154,10 @@
 - 连带修复：目录页（slide1）原为居中溢出，顶栏/页脚变高后文字压到边；收紧该页间距（toc-header 14→8、toc-parts gap 10→6、toc-part padding 12→8、yearline margin-top 12→6），回到安全区。
 - 复核（1280×720）：31 页 + 37 个页签状态 0 溢出、0 请求失败；逐字符 Range 检测无文字越过 topbar 下沿 / ftr 上沿；1920×1080、1512×982、1440×900 亦为 0；顶栏标题无截断、与右侧文字仍留 320px 间距。
 - `scripts/qc-huaxia-720.mjs` 的底部越界阈值改为读取 `.ftr` 实际 top（原写死 `vh-29`，随页脚高度失效）。
+
+### 第二页改 v2 目录风格 + 封面加 v2 粒子（2026-12-29）
+
+- 第二页（slide1）由「4 段 toc-part + 迷你卡 + yearline」改写为 v2 第 2 页的版式：`slide-head`（NAVIGATION 眉标 + 大标题）+ 4 张 `.v2toc-card`（章节号行 / h3 / `.v2toc-ul` 条目带 `i` 编号与描述）+ 4 张 `.v2toc-time` 时间卡（顶部 5px 蓝条）。内容（25 条目录、4 个时间节点、跳转 goSlide 索引）逐条从原 720 目录结构解析生成，未改一字。CSS 尺寸按 v2（1280 设计）约 ×1.43 换算到 1920×1080 画布，`restyle_toc()` 写在 `scripts/build-huaxia-720.py` 里（v6 源不动，重建即得）。
+- 第一页（slide0）新增 v2 第 1 页的 three.js 动态粒子：`<canvas id="cover3d">` 铺在封面右侧（780×1080 设计 px，与 v2 同构图），650 点环状点云 + TorusKnot 环面结，`requestAnimationFrame` 旋转；离开封面页时跳过 render（省电）。three.min.js 走本地 vendor，颜色按浅色主题调为 #2f8fe0 / #2a88d8，camera z=11（略小，避免压住居中标题）。
+- 复核（1280×720）：31 页 0 问题、37 页签状态 0 问题、0 请求失败；目录页内容 60→1031（页脚 1045 之上），无裁切无滚动；1920×1080 / 1512×982 / 1440×900 同样无溢出；点击目录条目跳转正常、回到封面粒子继续播放。
+- `scripts/qc-huaxia-720.mjs` 的 below-viewport 检查排除满屏容器 `.slide-wrapper/.slide-inner` 与满高画布 `.cover-3d`（几何误报）。
