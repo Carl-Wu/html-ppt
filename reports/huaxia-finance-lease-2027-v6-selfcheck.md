@@ -145,3 +145,12 @@
 - 清理：删除 v2 旧 CSS 中全部 `.sim-*`、`scenario-pane`、`[data-title^=…]` 旧版专用规则与 `.sim-tab` 的 JS 绑定；删除 77 页旧内容；页脚 `1 / 77` → `1 / 31`；旧版 `build_huaxia_core_v2.py`（77 页生成器）未再使用，重建脚本存于会话 temp。
 - 复核（1920×1080）：31 页 0 溢出（含 37 个页签逐状态）；0 console/pageerror；无横向溢出；文本量 33,702 → 34,017 字（差异仅 4.1 甘特表新增的月份标签，逐页 diff 核对无内容缺失）；表格 21 → 22（新增甘特）、`<tr>` 149 → 159（甘特 10 行）、页签 37 个文案与 v6 逐字一致。
 - 注：与 v6 一致，按 1920×1080 设计，建议全屏浏览（1440×900 下 v6 有 3 页、v2 有 5 页溢出，均未改）。
+
+### 720p 版顶栏 / 页脚放大 15%（2026-12-29）
+
+- 用户要求：`huaxia-core-system.html` 的 topbar、ftr 高度与其中文字大小提高 15%（1920 源版不动）。
+- 实现：`scripts/build-huaxia-720.py` 新增 `CHROME_CSS` 覆盖块（只在 720p 生成时追加）→ `.topbar` 48→55px、背景 `title-bg.png` 高 48→55px、`#prog` top 48→55px、`.ftr` 30→35px。
+- 字号 ×1.15：`.topbar-title` 15.5→17.8、`.topbar-right` 12.5→14.4、`.nav-idx b` 15→17.3、`.nav-idx .sep` 13→15、`.nav-idx .arrow` 9→10.4、`#navTotal` 11→12.7、`.nd-grp` 12.5→14.4、`.nd-item-num` 13.5→15.5、`.nd-item-label` 15→17.3；`.ftr-l` 11.5→13.2、`.ftr-page` 13→15、`.ftr-r button` 20→23。
+- 连带修复：目录页（slide1）原为居中溢出，顶栏/页脚变高后文字压到边；收紧该页间距（toc-header 14→8、toc-parts gap 10→6、toc-part padding 12→8、yearline margin-top 12→6），回到安全区。
+- 复核（1280×720）：31 页 + 37 个页签状态 0 溢出、0 请求失败；逐字符 Range 检测无文字越过 topbar 下沿 / ftr 上沿；1920×1080、1512×982、1440×900 亦为 0；顶栏标题无截断、与右侧文字仍留 320px 间距。
+- `scripts/qc-huaxia-720.mjs` 的底部越界阈值改为读取 `.ftr` 实际 top（原写死 `vh-29`，随页脚高度失效）。

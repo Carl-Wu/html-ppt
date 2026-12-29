@@ -80,6 +80,31 @@ ZOOM_CSS = (
     + '#slide29 .tbl-sm .st{font-size:13px}\n'
 )
 
+# 顶栏 / 页脚：高度与其中字号同步 ×1.15（用户 2026-12-29 要求）
+CHROME_CSS = (
+    '/* 顶栏 / 页脚 放大 15% */\n'
+    '.topbar{height:55px;background-size:auto 55px}\n'
+    '#prog{top:55px}\n'
+    '.ftr{height:35px}\n'
+    '.topbar-right{font-size:14.4px}\n'
+    '.topbar-title{font-size:17.8px}\n'
+    '.nav-idx b{font-size:17.3px}\n'
+    '.nav-idx .sep{font-size:15px}\n'
+    '.nav-idx .arrow{font-size:10.4px}\n'
+    '.nav-idx #navTotal{font-size:12.7px!important}\n'
+    '.nd-grp{font-size:14.4px}\n'
+    '.nd-item-num{font-size:15.5px}\n'
+    '.nd-item-label{font-size:17.3px}\n'
+    '.ftr-l{font-size:13.2px}\n'
+    '.ftr-r button{font-size:23px}\n'
+    '.ftr-page{font-size:15px}\n'
+    # 顶栏/页脚变高后，目录页（居中溢出）需收紧间距回到安全区内
+    '.slide-toc .toc-header{margin-bottom:8px}\n'
+    '.slide-toc .toc-parts{gap:6px}\n'
+    '.slide-toc .toc-part{padding:8px 16px 8px}\n'
+    '.slide-toc .yearline{margin-top:6px}\n'
+)
+
 FIT_JS = """
 /* ===== 720p 适配：1920×1080 设计画布等比缩放到当前视口 ===== */
 function fitStage(){
@@ -112,7 +137,7 @@ def convert(s: str) -> str:
 
     anchor = '</style>\n</head>'
     assert anchor in s
-    s = s.replace(anchor, FIT_CSS + ZOOM_CSS + anchor, 1)
+    s = s.replace(anchor, FIT_CSS + ZOOM_CSS + CHROME_CSS + anchor, 1)
 
     assert '<body>\n<div id="bg-canvas">' in s
     s = s.replace('<body>\n<div id="bg-canvas">', '<body>\n<div id="fit-wrap">\n<div id="bg-canvas">', 1)

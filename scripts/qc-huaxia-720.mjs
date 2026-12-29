@@ -31,9 +31,10 @@ for (let i = 0; i < total; i++) {
     const out = { title: document.getElementById('topbarTitle').textContent, issues: [] };
     // 1) 元素超出视口底部（页脚 30px 之上）
     const vh = window.innerHeight;
+    const ftrTop = document.querySelector('.ftr').getBoundingClientRect().top;
     s.querySelectorAll('*').forEach(el => {
       const r = el.getBoundingClientRect();
-      if (r.height > 0 && r.bottom > vh - 29 && r.top < vh - 40) {
+      if (r.height > 0 && r.bottom > ftrTop + 1 && r.top < ftrTop - 10) {
         const cs = getComputedStyle(el);
         if (cs.position === 'fixed') return;
         out.issues.push('below-viewport: ' + el.className.toString().slice(0, 40) + ' bottom=' + Math.round(r.bottom));
