@@ -177,3 +177,8 @@
 - 分层 translateZ（景深）：tagline 80、kicker 50、title 120（另加 text-shadow 0 12px 28px）、divider 95、subtitle 70、meta 95、bottom 55。
 - 鼠标视差：mousemove 计算 rotateY ±6° / rotateX ±4°，rAF 缓动插值；鼠标不在封面时缓慢自动摆动；`transform` 写在 `.cover-content` 上。
 - 复核：31 页 0 问题、文字无越界；封面 7 个子元素纵向无重叠（title bottom 386 < divider 401）；视差随鼠标位置变化（matrix3d 改变）；1920×1080 设计坐标下余量充足。
+
+### 封面粒子去掉环面结（线条）（2026-12-29）
+
+- 按用户要求删掉 `TorusKnotGeometry` 环面结（那条「线条」），只保留 3000 点点云背景；`group.rotation` 的缓慢旋转动画不变。
+- 复核：31 页 0 问题、37 页签 0 问题、文字无越界；生成文件已无 `TorusKnot`/`THREE.Mesh`。

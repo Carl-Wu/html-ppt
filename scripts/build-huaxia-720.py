@@ -172,9 +172,6 @@ COVER3D_JS = """
   for(var i=0;i<3000;i++){var r=2.2+Math.random()*4.9,a=Math.random()*Math.PI*2;pts.push(Math.cos(a)*r,(Math.random()-.5)*8,Math.sin(a)*r);}
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
   group.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x2f8fe0,size:.035,transparent:true,opacity:.55})));
-  var torus=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.035,180,10,2,3),
-    new THREE.MeshBasicMaterial({color:0x2a88d8,transparent:true,opacity:.28}));
-  torus.rotation.x=.4; torus.scale.set(.72,.72,.72); torus.position.x=5.1; group.add(torus);
   function resize(){var w=host.clientWidth||1920,h=host.clientHeight||1080;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   resize(); window.addEventListener('resize',resize);
   function loop(t){
