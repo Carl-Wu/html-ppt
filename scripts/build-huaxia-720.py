@@ -131,7 +131,7 @@ TOC_V2_CSS = (
 # 第一页（封面）：v2 第 1 页的动态粒子（three.js 点云 + 环面结）
 COVER3D_CSS = (
     '#slide0 .slide-inner{position:absolute;inset:0}\n'
-    '.cover-3d{position:absolute;right:0;top:0;width:780px;height:100%;z-index:0;pointer-events:none}\n'
+    '.cover-3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}\n'
     '#slide0 .cover-content{position:relative;z-index:2}\n'
 )
 
@@ -147,12 +147,12 @@ COVER3D_JS = """
   camera.position.z=11;
   var group=new THREE.Group(); scene.add(group);
   var geo=new THREE.BufferGeometry(); var pts=[];
-  for(var i=0;i<650;i++){var r=2.2+Math.random()*1.3,a=Math.random()*Math.PI*2;pts.push(Math.cos(a)*r,(Math.random()-.5)*3.2,Math.sin(a)*r);}
+  for(var i=0;i<3000;i++){var r=2.2+Math.random()*4.9,a=Math.random()*Math.PI*2;pts.push(Math.cos(a)*r,(Math.random()-.5)*8,Math.sin(a)*r);}
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
   group.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x2f8fe0,size:.035,transparent:true,opacity:.55})));
   var torus=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.035,180,10,2,3),
     new THREE.MeshBasicMaterial({color:0x2a88d8,transparent:true,opacity:.28}));
-  torus.rotation.x=.4; group.add(torus);
+  torus.rotation.x=.4; torus.scale.set(.72,.72,.72); torus.position.x=4.6; group.add(torus);
   function resize(){var w=host.clientWidth||1920,h=host.clientHeight||1080;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   resize(); window.addEventListener('resize',resize);
   function loop(t){
