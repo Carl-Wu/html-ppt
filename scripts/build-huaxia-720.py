@@ -76,6 +76,11 @@ ZOOM_CSS = (
     + '#slide26 .tbl-sm{font-size:16.5px;line-height:1.4}\n'
     + '#slide26 .tbl-sm th,#slide26 .tbl-sm td{padding:5px 8px}\n'
     + '#slide26 .tbl-sm .st{font-size:13px}\n'
+    # 第 16 页：合并后内容偏挤，缩小 lead / card-h / p 字号避免卡片压到 fig-band
+    + '#slide15 .lead{font-size:14px;line-height:1.7;padding:8px 16px}\n'
+    + '#slide15 .grid-3 .card-h{font-size:15px}\n'
+    + '#slide15 .grid-3 .glass-card p{font-size:11.5px!important;line-height:1.6}\n'
+    + '#slide15 .grid-3 .glass-card{padding:10px 14px}\n'
 )
 
 # 顶栏 / 页脚：高度、字号、图片再放大 10%（2026-12-29，累计 1.15×1.10 = 1.265）

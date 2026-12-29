@@ -215,3 +215,9 @@
 - 该页 zoom：sheet 1.4 → 1.3（内容变多，1.3 刚好填满 437/437，无溢出）。
 - 已写入 build 脚本 `merge_slide15_sheets()`；TABZOOM slide15 只留 t1。
 - 复核：28 页 0 问题、页签状态 32→30（slide15 无页签）、0 问题、0 请求失败。
+
+### 第 16 页修复文字遮挡（2026-12-29）
+
+- 合并后 grid-3 第二行卡片底部与 fig-band 重叠 10px（卡片溢出 grid-3 容器）。
+- 缩小该页字号：lead 16→14px / line-height 1.85→1.7；card-h 16.5→15px；卡片正文 p 12.5→11.5px / line-height 1.6；卡片 padding 14/18→10/14。
+- 修复后卡片 bottom 622、fig-band top 640，间隙 18px，无重叠；28 页 0 问题、30 页签 0 问题。
