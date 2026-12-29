@@ -212,6 +212,23 @@ COVER3D_JS = """
 """
 
 
+# 结束页（slide25）：沿用封面的 3D 粒子背景 + 文字 3D
+END3D_CSS = (
+    '#slide25 .slide-inner{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 42%}\n'
+    '#slide25 .end-content{position:relative;z-index:2;transform-style:preserve-3d;will-change:transform}\n'
+    '#slide25 .end-badge{transform:translateZ(50px)}\n'
+    '#slide25 .end-title{transform:translateZ(120px);text-shadow:0 12px 28px rgba(0,102,255,.18)}\n'
+    '#slide25 .end-line{transform:translateZ(95px)}\n'
+    '#slide25 .end-sub{transform:translateZ(70px)}\n'
+    '#slide25 .end-divider{transform:translateZ(95px)}\n'
+    '#slide25 .end-contact{transform:translateZ(55px)}\n'
+)
+END3D_JS = (COVER3D_JS
+            .replace("getElementById('cover3d')", "getElementById('end3d')")
+            .replace("getElementById('slide0')", "getElementById('slide25')")
+            .replace("querySelector('.cover-content')", "querySelector('.end-content')"))
+
+
 # 4.3–4.6 四个季度页合并为一页（用户 2026-12-30 要求），后续页码整体前移 3
 QUARTER_MERGED_HTML = """<!-- P25 4.3 2027 年季度计划（Q1–Q4） -->
 <div class="slide slide-content" id="slide25">
@@ -658,6 +675,16 @@ def convert(s: str) -> str:
 
     # 2.7 我方承接优势：14/15/16 三页并为 4 个页签
     s = merge_slide13_15(s)
+
+    # 结束页：3D 粒子背景 + 文字 3D（同封面）
+    assert s.count('</style>\n</head>') == 1
+    s = s.replace('</style>\n</head>', END3D_CSS + '</style>\n</head>', 1)
+    end_anchor = '<div class="end-content glass-card">'
+    assert s.count(end_anchor) == 1
+    s = s.replace(end_anchor, '<canvas id="end3d" class="cover-3d"></canvas>\n' + end_anchor, 1)
+    i = s.rfind('\n</script>')
+    assert i > 0
+    s = s[:i] + END3D_JS + s[i:]
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)

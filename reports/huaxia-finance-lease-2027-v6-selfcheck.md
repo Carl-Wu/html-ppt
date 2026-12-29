@@ -254,3 +254,10 @@
 
 - 用户手改：t1、t2 卡片标题去掉 `<span class="num">2.7.1</span>` / `2.7.2` 编号（页签已标编号）。
 - 已回写 build 脚本 `merge_slide13_15()`；复核：重建与手改一致，26 页 0 问题、34 页签 0 问题。
+
+### 结束页加 3D 粒子背景 + 文字 3D（2026-12-29）
+
+- 结束页（slide25）加 `<canvas id="end3d" class="cover-3d">`，复用封面的 three.js 点云（3000 点，0x2f8fe0，size .035，opacity .55），仅 slide25 active 时渲染。
+- 文字 3D：`#slide25 .slide-inner{perspective:1500px;perspective-origin:50% 42%}`，end-content preserve-3d；end-badge 50 / end-title 120（+text-shadow）/ end-line 95 / end-sub 70 / end-divider 95 / end-contact 55。
+- 鼠标视差：rotateY ±6° / rotateX ±4°，静止摆动 ±0.35 / ±0.20（同封面）。
+- 复核：26 页 0 问题；粒子渲染（蓝色像素 34259 vs 无 canvas 26884）；translateZ 生效；视差生效。
