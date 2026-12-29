@@ -302,6 +302,35 @@ def merge_quarter_pages(s: str) -> str:
     return s
 
 
+def apply_edits(s: str) -> str:
+    """同步用户在生成物上的手改（重建后不丢）。"""
+    # 1.1 标题用词：缘起 → 缘由（目录 / 注释 / 标题 / navTitles 共 4 处）
+    assert s.count('缘起') == 4, s.count('缘起')
+    s = s.replace('缘起', '缘由')
+
+    # 1.1 删除 blk-title 的说明性副标题
+    old = ('<div class="blk-title">从多方协作到项目制承接'
+           '<span class="bt-sub">按正文 1.1 与图 1-2 相关描述整理</span></div>')
+    assert old in s
+    s = s.replace(old, '<div class="blk-title">从多方协作到项目制承接</div>', 1)
+
+    # 1.4 删除底部 hint
+    m = re.search(r'<div class="hint">2027 年节点：.*?</div>\n', s)
+    assert m, '1.4 hint 未找到'
+    s = s[:m.start()] + s[m.end():]
+
+    # 4.7 已知需求规划 → 4.4（4.3 合并后编号顺延）
+    assert s.count('4.7 已知需求规划') == 3, s.count('4.7 已知需求规划')
+    s = s.replace('4.7 已知需求规划', '4.4 已知需求规划')
+    assert '<i>4.7</i>已知需求规划' in s
+    s = s.replace('<i>4.7</i>已知需求规划', '<i>4.4</i>已知需求规划', 1)
+
+    # 图表 y 轴标签去空格
+    assert "'容量超 100MB 的表'" in s
+    s = s.replace("'容量超 100MB 的表'", "'容量超100MB的表'", 1)
+    return s
+
+
 def restyle_toc(s: str) -> str:
     """把 slide1（目录页）的 4×toc-part 卡片 + yearline 改写成 v2 的卡片列表 + 时间卡。"""
     i = s.find('<!-- P1 目录与年度主线 -->')
@@ -410,6 +439,9 @@ def convert(s: str) -> str:
 
     # 4.3–4.6 季度计划合并为一页
     s = merge_quarter_pages(s)
+
+    # 用户手改同步
+    s = apply_edits(s)
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)
