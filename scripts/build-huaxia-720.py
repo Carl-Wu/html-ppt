@@ -50,11 +50,8 @@ ZOOM = {
     'slide22': 1.43,
     'slide23': 1.45,
     'slide24': 1.85,
-    'slide25': 1.55,
-    'slide26': 1.85,
-    'slide27': 1.78,
-    'slide28': 1.78,
-    'slide29': 1.1,
+    'slide25': 1.62,
+    'slide26': 1.1,
 }
 TABZOOM = {
     'slide15': {'t1': 1.4, 't2': 1.3},
@@ -76,9 +73,9 @@ ZOOM_CSS = (
     + '#fit-wrap .kpi .kl{font-size:calc(16px / var(--hz,1))}\n'
     + TABZOOM_CSS
     # 4.7 需求清单表：720p 下容器更紧，用压缩行高换取更大字号
-    + '#slide29 .tbl-sm{font-size:16.5px;line-height:1.4}\n'
-    + '#slide29 .tbl-sm th,#slide29 .tbl-sm td{padding:5px 8px}\n'
-    + '#slide29 .tbl-sm .st{font-size:13px}\n'
+    + '#slide26 .tbl-sm{font-size:16.5px;line-height:1.4}\n'
+    + '#slide26 .tbl-sm th,#slide26 .tbl-sm td{padding:5px 8px}\n'
+    + '#slide26 .tbl-sm .st{font-size:13px}\n'
 )
 
 # 顶栏 / 页脚：高度、字号、图片再放大 10%（2026-12-29，累计 1.15×1.10 = 1.265）
@@ -210,6 +207,101 @@ COVER3D_JS = """
 """
 
 
+# 4.3–4.6 四个季度页合并为一页（用户 2026-12-30 要求），后续页码整体前移 3
+QUARTER_MERGED_HTML = """<!-- P25 4.3 2027 年季度计划（Q1–Q4） -->
+<div class="slide slide-content" id="slide25">
+<div class="slide-wrapper"><div class="slide-inner">
+<div class="content-wrapper" style="gap:8px">
+<div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
+<div class="content-title">4.3 2027 年季度计划 · 立项准备 → 交接验证 → 运行检验 → 专项切换</div>
+<div class="lead" style="padding:9px 18px">全年四个阶段，每季度一个主线、一个交付节点，季度成果作为下一季度的输入；交接与切换集中在二季度完成，三四季度以实际运行结果检验接管效果。</div>
+<div class="q-grid" style="grid-template-columns:repeat(4,1fr)">
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">Q1 · 1–3 月</span>立项准备</div>
+<ul>
+<li>1 月 确定<strong>在用对象与接收范围</strong>，标出业务日历上的关键窗口</li>
+<li>2 月 建立<strong>工作量依据</strong>、首批知识样本与外部依赖</li>
+<li>3 月 提交立项支撑材料：范围、工作量、实施安排、核验建议、专项计划</li>
+</ul>
+<div class="q-out"><b>季度节点：</b>在用对象与接收范围初表 · 估算依据</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">Q2 · 4–6 月</span>交接验证与责任切换</div>
+<ul>
+<li>4 月 按岗位倒排查<strong>文档覆盖</strong>（可用 / 部分 / 未覆盖 / 待验证），明确主责、复核与备份</li>
+<li>5 月 独立验证：调息后部分核销演练、报表专项比对</li>
+<li>6 月 核对新增补丁与配置后完成切换，形成交接结论</li>
+</ul>
+<div class="q-out"><b>季度节点：</b>交接结论 · 知识库首版 · 交叉验证记录</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">Q3 · 7–9 月</span>以实际运行检验接管效果</div>
+<ul>
+<li>7 月 统一受理，<strong>首个独立版本</strong>上线，一项 AI 辅助试点</li>
+<li>8 月 资产接口联调，重复处理问题治理</li>
+<li>9 月 用复验结果形成下一阶段实施依据（信创 / 报表 / 智能体）</li>
+</ul>
+<div class="q-out"><b>季度节点：</b>可推广范围 · 待补测项目 · Q4 实施建议</div>
+</div>
+<div class="glass-card q-col">
+<div class="q-head"><span class="qm">Q4 · 10–12 月</span>专项切换与年终保障</div>
+<ul>
+<li>10 月 对比接管前后的实际工作，复核<strong>备份能力</strong></li>
+<li>11 月 报表逐张核对、信创与微服务试点、智能体分批开放</li>
+<li>12 月 年终与跨年运行保障，未完成事项结转</li>
+</ul>
+<div class="q-out"><b>季度节点：</b>年度服务结果 · 下一年度优先工作</div>
+</div>
+</div>
+<div class="hint">季度首尾相接：3 月材料 → 4 月交接底表；5 月验证样本 → 6 月切换前复查；6 月未到期观察项转入 7 月；9 月复验结果形成 Q4 实施建议；12 月未完成事项按原单号结转下一年度。</div>
+</div>
+</div></div>
+</div>
+"""
+
+
+def merge_quarter_pages(s: str) -> str:
+    """把 slide25–28（4.3–4.6 季度计划）合并为一页，并把后续页码整体前移。"""
+    i = s.find('<!-- P25 4.3 第一季度计划 -->')
+    j = s.find('<!-- P29 4.7 已知需求规划 -->')
+    assert 0 < i < j, '季度页定位失败'
+    s = s[:i] + QUARTER_MERGED_HTML + s[j:]
+
+    old_toc = ('<li onclick="goSlide(25)"><i>4.3</i>第一季度计划<span>1–3 月 · 3 月立项支撑材料</span></li>\n'
+               '<li onclick="goSlide(26)"><i>4.4</i>第二季度计划<span>4–6 月 · 交接验证与责任切换</span></li>\n'
+               '<li onclick="goSlide(27)"><i>4.5</i>第三季度计划<span>7–9 月 · 联调治理与实施依据</span></li>\n'
+               '<li onclick="goSlide(28)"><i>4.6</i>第四季度计划<span>10–12 月 · 专项切换与年终</span></li>')
+    new_toc = '<li onclick="goSlide(25)"><i>4.3</i>2027 年季度计划（Q1–Q4）<span>立项准备 → 交接验证 → 运行检验 → 专项切换</span></li>'
+    assert old_toc in s, '目录条目不匹配'
+    s = s.replace(old_toc, new_toc, 1)
+
+    # 目录第四章页码范围（P24–P30 → P24–P27）
+    assert '第四章\u3000P24 – P30' in s
+    s = s.replace('第四章\u3000P24 – P30', '第四章\u3000P24 – P27', 1)
+
+    # 页面 id / CSS 选择器整体前移
+    s = s.replace('slide29', 'slide26').replace('slide30', 'slide27')
+    s = s.replace('goSlide(29)', 'goSlide(26)')
+
+    old_titles = '"4.3 2027年第一季度计划","4.4 2027年第二季度计划","4.5 2027年第三季度计划","4.6 2027年第四季度计划","4.7 已知需求规划",'
+    new_titles = '"4.3 2027年季度计划（Q1–Q4）","4.7 已知需求规划",'
+    assert old_titles in s, 'navTitles 不匹配'
+    s = s.replace(old_titles, new_titles, 1)
+
+    old_groups = '["第四章 · 实施计划与资源保障",23,29],\n["第五章 · 结束语",30,30]];'
+    new_groups = '["第四章 · 实施计划与资源保障",23,26],\n["第五章 · 结束语",27,27]];'
+    assert old_groups in s, 'navGroups 不匹配'
+    s = s.replace(old_groups, new_groups, 1)
+
+    assert 'var total=31, cur=0;' in s
+    s = s.replace('var total=31, cur=0;', 'var total=28, cur=0;', 1)
+    assert 'id="navTotal">31<' in s
+    s = s.replace('id="navTotal">31<', 'id="navTotal">28<', 1)
+    assert '<span id="ftrCurr">1</span> / 31<' in s
+    s = s.replace('<span id="ftrCurr">1</span> / 31<', '<span id="ftrCurr">1</span> / 28<', 1)
+    return s
+
+
 def restyle_toc(s: str) -> str:
     """把 slide1（目录页）的 4×toc-part 卡片 + yearline 改写成 v2 的卡片列表 + 时间卡。"""
     i = s.find('<!-- P1 目录与年度主线 -->')
@@ -315,6 +407,9 @@ def convert(s: str) -> str:
 
     # 第二页：目录改为 v2 风格
     s = restyle_toc(s)
+
+    # 4.3–4.6 季度计划合并为一页
+    s = merge_quarter_pages(s)
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)
