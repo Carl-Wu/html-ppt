@@ -389,11 +389,11 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 /* 按页放大正文：zoom 取到刚好不溢出（文字填充 88–98%）；标题 36 / 眉标 20 / KPI 标签 16 用 --hz 反推，保持视觉字号不随 zoom 变 */
 #slide2 .content-wrapper{zoom:1.45;--hz:1.45}
 #slide3 .content-wrapper{zoom:1.1;--hz:1.1}
-#slide4 .content-wrapper{zoom:1.15;--hz:1.15}
+#slide4 .content-wrapper{zoom:1.14;--hz:1.14}
 #slide5 .content-wrapper{zoom:1.78;--hz:1.78}
 #slide6 .content-wrapper{zoom:1.7;--hz:1.7}
-#slide7 .content-wrapper{zoom:1.55;--hz:1.55}
-#slide8 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide7 .content-wrapper{zoom:1.54;--hz:1.54}
+#slide8 .content-wrapper{zoom:1.43;--hz:1.43}
 #slide9 .content-wrapper{zoom:1.65;--hz:1.65}
 #slide10 .content-wrapper{zoom:1.75;--hz:1.75}
 #slide11 .content-wrapper{zoom:1.75;--hz:1.75}
@@ -404,10 +404,10 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 #slide16 .content-wrapper{zoom:1.25;--hz:1.25}
 #slide17 .content-wrapper{zoom:1.2;--hz:1.2}
 #slide18 .content-wrapper{zoom:1.3;--hz:1.3}
-#slide19 .content-wrapper{zoom:1.25;--hz:1.25}
+#slide19 .content-wrapper{zoom:1.24;--hz:1.24}
 #slide20 .content-wrapper{zoom:1.85;--hz:1.85}
 #slide21 .content-wrapper{zoom:1.66;--hz:1.66}
-#slide22 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide22 .content-wrapper{zoom:1.43;--hz:1.43}
 #slide23 .content-wrapper{zoom:1.45;--hz:1.45}
 #slide24 .content-wrapper{zoom:1.85;--hz:1.85}
 #slide25 .content-wrapper{zoom:1.55;--hz:1.55}
@@ -433,26 +433,33 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 #slide29 .tbl-sm{font-size:16.5px;line-height:1.4}
 #slide29 .tbl-sm th,#slide29 .tbl-sm td{padding:5px 8px}
 #slide29 .tbl-sm .st{font-size:13px}
-/* 顶栏 / 页脚 放大 15% */
-.topbar{height:55px;background-size:auto 55px}
-#prog{top:55px}
-.ftr{height:35px}
-.topbar-right{font-size:14.4px}
-.topbar-title{font-size:17.8px}
-.nav-idx b{font-size:17.3px}
-.nav-idx .sep{font-size:15px}
-.nav-idx .arrow{font-size:10.4px}
-.nav-idx #navTotal{font-size:12.7px!important}
-.nd-grp{font-size:14.4px}
-.nd-item-num{font-size:15.5px}
-.nd-item-label{font-size:17.3px}
-.ftr-l{font-size:13.2px}
-.ftr-r button{font-size:23px}
-.ftr-page{font-size:15px}
+/* 顶栏 / 页脚 再放大 10% */
+.topbar{height:60.5px;background-size:auto 60.5px}
+#prog{top:60.5px}
+.ftr{height:38.5px}
+.topbar-right{font-size:15.8px}
+.topbar-title{font-size:19.6px}
+.nav-idx b{font-size:19px}
+.nav-idx .sep{font-size:16.5px}
+.nav-idx .arrow{font-size:11.4px}
+.nav-idx #navTotal{font-size:14px!important}
+.nd-grp{font-size:15.8px}
+.nd-item-num{font-size:17px}
+.nd-item-label{font-size:19px}
+.ftr-l{font-size:14.5px}
+.ftr-r button{font-size:25.3px}
+.ftr-page{font-size:16.5px}
+.hx-brand img{height:28.6px}
+.hx-brand img.esen{height:23.1px}
+img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
+.hx-brand i{height:22px}
+.slide-inner,.slide-content .slide-inner,.slide-cover .slide-inner,.slide-toc .slide-inner,.slide-end .slide-inner{padding-top:65px}
+.kpi{display:flex;flex-direction:column;justify-content:center}
+#slide0 .cover-content{zoom:1.2}
 /* ===== 第二页：v2 目录风格（卡片列表 + 时间卡） ===== */
 .slide-toc .slide-inner{position:absolute;inset:0;justify-content:flex-start;align-items:stretch}
 .v2toc{width:100%;display:flex;flex-direction:column;min-height:0}
-.v2toc-head{margin-bottom:25px}
+.v2toc-head{margin-bottom:20px}
 .v2toc-kicker{font-size:20px;font-weight:800;letter-spacing:3.6px;color:var(--brand);margin-bottom:12px}
 .v2toc-title{font-size:59px;line-height:1.22;color:var(--text);font-weight:800;letter-spacing:-.8px}
 .v2toc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
@@ -464,7 +471,7 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 .v2toc-ul li:hover{color:var(--brand)}
 .v2toc-ul li i{font-style:normal;color:var(--brand);font-weight:700;margin-right:8px}
 .v2toc-ul li span{display:block;font-size:16.5px;color:var(--text3)}
-.v2toc-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:23px}
+.v2toc-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:18px}
 .v2toc-time{border-top:5px solid var(--brand);background:#fff;border-radius:0 0 19px 19px;padding:21px 24px;box-shadow:var(--shadow);min-height:176px}
 .v2toc-time b{display:block;color:var(--brand);font-size:20px;margin-bottom:7px}
 .v2toc-time strong{display:block;color:var(--text);font-size:25px;margin-bottom:7px}
@@ -2664,7 +2671,7 @@ window.addEventListener('resize',fitStage);
   group.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x2f8fe0,size:.035,transparent:true,opacity:.55})));
   var torus=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.035,180,10,2,3),
     new THREE.MeshBasicMaterial({color:0x2a88d8,transparent:true,opacity:.28}));
-  torus.rotation.x=.4; torus.scale.set(.72,.72,.72); torus.position.x=4.6; group.add(torus);
+  torus.rotation.x=.4; torus.scale.set(.72,.72,.72); torus.position.x=5.1; group.add(torus);
   function resize(){var w=host.clientWidth||1920,h=host.clientHeight||1080;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   resize(); window.addEventListener('resize',resize);
   function loop(t){

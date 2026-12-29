@@ -29,11 +29,11 @@ FIT_CSS = "#fit-wrap{position:fixed;left:0;top:0;width:1920px;height:1080px;tran
 ZOOM = {
     'slide2': 1.45,
     'slide3': 1.1,
-    'slide4': 1.15,
+    'slide4': 1.14,
     'slide5': 1.78,
     'slide6': 1.7,
-    'slide7': 1.55,
-    'slide8': 1.45,
+    'slide7': 1.54,
+    'slide8': 1.43,
     'slide9': 1.65,
     'slide10': 1.75,
     'slide11': 1.75,
@@ -44,10 +44,10 @@ ZOOM = {
     'slide16': 1.25,
     'slide17': 1.2,
     'slide18': 1.3,
-    'slide19': 1.25,
+    'slide19': 1.24,
     'slide20': 1.85,
     'slide21': 1.66,
-    'slide22': 1.45,
+    'slide22': 1.43,
     'slide23': 1.45,
     'slide24': 1.85,
     'slide25': 1.55,
@@ -81,24 +81,36 @@ ZOOM_CSS = (
     + '#slide29 .tbl-sm .st{font-size:13px}\n'
 )
 
-# 顶栏 / 页脚：高度与其中字号同步 ×1.15（用户 2026-12-29 要求）
+# 顶栏 / 页脚：高度、字号、图片再放大 10%（2026-12-29，累计 1.15×1.10 = 1.265）
 CHROME_CSS = (
-    '/* 顶栏 / 页脚 放大 15% */\n'
-    '.topbar{height:55px;background-size:auto 55px}\n'
-    '#prog{top:55px}\n'
-    '.ftr{height:35px}\n'
-    '.topbar-right{font-size:14.4px}\n'
-    '.topbar-title{font-size:17.8px}\n'
-    '.nav-idx b{font-size:17.3px}\n'
-    '.nav-idx .sep{font-size:15px}\n'
-    '.nav-idx .arrow{font-size:10.4px}\n'
-    '.nav-idx #navTotal{font-size:12.7px!important}\n'
-    '.nd-grp{font-size:14.4px}\n'
-    '.nd-item-num{font-size:15.5px}\n'
-    '.nd-item-label{font-size:17.3px}\n'
-    '.ftr-l{font-size:13.2px}\n'
-    '.ftr-r button{font-size:23px}\n'
-    '.ftr-page{font-size:15px}\n'
+    '/* 顶栏 / 页脚 再放大 10% */\n'
+    '.topbar{height:60.5px;background-size:auto 60.5px}\n'
+    '#prog{top:60.5px}\n'
+    '.ftr{height:38.5px}\n'
+    '.topbar-right{font-size:15.8px}\n'
+    '.topbar-title{font-size:19.6px}\n'
+    '.nav-idx b{font-size:19px}\n'
+    '.nav-idx .sep{font-size:16.5px}\n'
+    '.nav-idx .arrow{font-size:11.4px}\n'
+    '.nav-idx #navTotal{font-size:14px!important}\n'
+    '.nd-grp{font-size:15.8px}\n'
+    '.nd-item-num{font-size:17px}\n'
+    '.nd-item-label{font-size:19px}\n'
+    '.ftr-l{font-size:14.5px}\n'
+    '.ftr-r button{font-size:25.3px}\n'
+    '.ftr-page{font-size:16.5px}\n'
+    # 顶栏里的图片同步 +10%
+    '.hx-brand img{height:28.6px}\n'
+    '.hx-brand img.esen{height:23.1px}\n'
+    'img[src*="huaxia.png"]{height:39.6px;padding:5.5px}\n'
+    '.hx-brand i{height:22px}\n'
+    # 顶栏变高（60.5），正文上边距同步下移，避免被压
+    '.slide-inner,.slide-content .slide-inner,.slide-cover .slide-inner,'
+    '.slide-toc .slide-inner,.slide-end .slide-inner{padding-top:65px}\n'
+    # KPI 卡片文字垂直居中
+    '.kpi{display:flex;flex-direction:column;justify-content:center}\n'
+    # 封面 cover-content 内文字与图片整体放大 20%
+    '#slide0 .cover-content{zoom:1.2}\n'
 )
 
 # 第二页：换成 huaxia-core-system-v2.html 第 2 页的目录风格（卡片列表 + 时间卡）
@@ -107,7 +119,7 @@ TOC_V2_CSS = (
     '/* ===== 第二页：v2 目录风格（卡片列表 + 时间卡） ===== */\n'
     '.slide-toc .slide-inner{position:absolute;inset:0;justify-content:flex-start;align-items:stretch}\n'
     '.v2toc{width:100%;display:flex;flex-direction:column;min-height:0}\n'
-    '.v2toc-head{margin-bottom:25px}\n'
+    '.v2toc-head{margin-bottom:20px}\n'
     '.v2toc-kicker{font-size:20px;font-weight:800;letter-spacing:3.6px;color:var(--brand);margin-bottom:12px}\n'
     '.v2toc-title{font-size:59px;line-height:1.22;color:var(--text);font-weight:800;letter-spacing:-.8px}\n'
     '.v2toc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}\n'
@@ -120,7 +132,7 @@ TOC_V2_CSS = (
     '.v2toc-ul li:hover{color:var(--brand)}\n'
     '.v2toc-ul li i{font-style:normal;color:var(--brand);font-weight:700;margin-right:8px}\n'
     '.v2toc-ul li span{display:block;font-size:16.5px;color:var(--text3)}\n'
-    '.v2toc-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:23px}\n'
+    '.v2toc-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:21px;margin-top:18px}\n'
     '.v2toc-time{border-top:5px solid var(--brand);background:#fff;border-radius:0 0 19px 19px;'
     'padding:21px 24px;box-shadow:var(--shadow);min-height:176px}\n'
     '.v2toc-time b{display:block;color:var(--brand);font-size:20px;margin-bottom:7px}\n'
@@ -152,7 +164,7 @@ COVER3D_JS = """
   group.add(new THREE.Points(geo,new THREE.PointsMaterial({color:0x2f8fe0,size:.035,transparent:true,opacity:.55})));
   var torus=new THREE.Mesh(new THREE.TorusKnotGeometry(1.45,.035,180,10,2,3),
     new THREE.MeshBasicMaterial({color:0x2a88d8,transparent:true,opacity:.28}));
-  torus.rotation.x=.4; torus.scale.set(.72,.72,.72); torus.position.x=4.6; group.add(torus);
+  torus.rotation.x=.4; torus.scale.set(.72,.72,.72); torus.position.x=5.1; group.add(torus);
   function resize(){var w=host.clientWidth||1920,h=host.clientHeight||1080;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
   resize(); window.addEventListener('resize',resize);
   function loop(t){
