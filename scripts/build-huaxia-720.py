@@ -38,9 +38,7 @@ ZOOM = {
     'slide10': 1.75,
     'slide11': 1.75,
     'slide12': 1.95,
-    'slide13': 1.6,
-    'slide14': 1.78,
-    'slide15': 1.5,
+    'slide13': 1.3,
     'slide16': 1.25,
     'slide17': 1.2,
     'slide18': 1.3,
@@ -54,7 +52,7 @@ ZOOM = {
     'slide26': 1.1,
 }
 TABZOOM = {
-    'slide15': {'t1': 1.3},
+    'slide13': {'t1': 1.76, 't2': 1.64, 't3': 1.2, 't4': 1.36},
     'slide16': {'t1': 1.45, 't2': 1.1, 't4': 1.05, 't5': 1.05},
     'slide17': {'t1': 1.7, 't2': 1.8, 't4': 1.45},
     'slide24': {'t1': 1.05, 't2': 1.1, 't3': 1.25},
@@ -77,10 +75,10 @@ ZOOM_CSS = (
     + '#slide26 .tbl-sm th,#slide26 .tbl-sm td{padding:5px 8px}\n'
     + '#slide26 .tbl-sm .st{font-size:13px}\n'
     # 第 16 页：合并后内容偏挤，缩小 lead / card-h / p 字号避免卡片压到 fig-band
-    + '#slide15 .lead{font-size:14px;line-height:1.7;padding:8px 16px}\n'
-    + '#slide15 .grid-3 .card-h{font-size:15px}\n'
-    + '#slide15 .grid-3 .glass-card p{font-size:11.5px!important;line-height:1.6}\n'
-    + '#slide15 .grid-3 .glass-card{padding:10px 14px}\n'
+    + '#slide13 .sheet[data-sheet="t4"] .lead{font-size:14px;line-height:1.7;padding:8px 16px}\n'
+    + '#slide13 .sheet[data-sheet="t4"] .grid-3 .card-h{font-size:15px}\n'
+    + '#slide13 .sheet[data-sheet="t4"] .grid-3 .glass-card p{font-size:11.5px!important;line-height:1.6}\n'
+    + '#slide13 .sheet[data-sheet="t4"] .grid-3 .glass-card{padding:10px 14px}\n'
     # 结束语：删第一段后整体放大 1.5 倍
     + '#slide27 .end-content{zoom:1.5}\n'
 )
@@ -350,6 +348,10 @@ def apply_edits(s: str) -> str:
     assert s.count('第三章\u3000P17 – P23 · 三级标题在页内页签切换') == 1
     s = s.replace('第三章\u3000P17 – P23 · 三级标题在页内页签切换', '第三章\u3000P17 – P23')
 
+    # 3.7 页对 2.7 的引用改为子页编号
+    assert '见「2.7 承接优势 · AI 辅助开发」' in s
+    s = s.replace('见「2.7 承接优势 · AI 辅助开发」', '见「2.7.4 AI 辅助开发」', 1)
+
     # 结束语：删除第一段（「交接是否顺利完成…」）
     i = s.find('交接是否顺利完成，最终体现在每天的业务办理中：')
     assert i > 0
@@ -428,6 +430,110 @@ def merge_slide15_sheets(s: str) -> str:
     e2 = _div_end(blk, i2)
     blk = blk[:i2] + blk[e2:].lstrip('\n')
     return s[:a] + blk + s[b:]
+
+
+def merge_slide13_15(s: str) -> str:
+    """2.7 我方承接优势：14/15/16 三页合并为第 14 页的 4 个页签。"""
+    a = s.find('<!-- P14 2.7 承接优势 · 业务熟悉与研发后援 -->')
+    b = s.find('<!-- P15 2.7 承接优势 · 交付经验 -->')
+    c = s.find('<!-- P16 2.7 承接优势 · AI 辅助开发 -->')
+    d = s.find('<!-- P16 3.1 过渡期业务连续性与交接保障方案 -->')
+    assert 0 < a < b < c < d, '2.7 三页定位失败'
+    s13, s14, s15 = s[a:b], s[b:c], s[c:d]
+
+    # slide13：lead、两张卡、fig-band
+    i = s13.find('<div class="lead"')
+    lead13 = s13[i:_div_end(s13, i)]
+    g = s13.find('<div class="grid-2"')
+    ge = _div_end(s13, g)
+    grid = s13[g:ge]
+    c1 = grid.find('<div class="glass-card card">')
+    c1e = _div_end(grid, c1)
+    card1 = grid[c1:c1e]
+    c2 = grid.find('<div class="glass-card card">', c1e)
+    c2e = _div_end(grid, c2)
+    card2 = grid[c2:c2e]
+    f13 = s13.find('<div class="fig-band">')
+    fig13 = s13[f13:_div_end(s13, f13)]
+
+    # slide14：lead、grid-2
+    i = s14.find('<div class="lead"')
+    lead14 = s14[i:_div_end(s14, i)]
+    g14 = s14.find('<div class="grid-2"')
+    grid14 = s14[g14:_div_end(s14, g14)]
+
+    # slide15：t1 sheet 的内容
+    t1 = s15.find('<div class="sheet active" data-sheet="t1">')
+    t1e = _div_end(s15, t1)
+    inner15 = s15[t1 + len('<div class="sheet active" data-sheet="t1">'):t1e - 6].strip('\n')
+
+    tabs = ('<div class="sheet-tabs" data-pane="p27">\n'
+            '<div class="sheet-tab active" data-sheet="t1">2.7.1 业务熟悉</div>\n'
+            '<div class="sheet-tab" data-sheet="t2">2.7.2 研发后援</div>\n'
+            '<div class="sheet-tab" data-sheet="t3">2.7.3 交付经验</div>\n'
+            '<div class="sheet-tab" data-sheet="t4">2.7.4 AI 辅助开发</div>\n'
+            '</div>')
+
+    new13 = (
+        '<!-- P14 2.7 我方承接优势 -->\n'
+        '<div class="slide slide-content" id="slide13">\n'
+        '<div class="slide-wrapper"><div class="slide-inner">\n'
+        '<div class="content-wrapper" style="gap:8px">\n'
+        '<div class="page-kicker"><span class="kk-line"></span>第二章 · 承接服务内容</div>\n'
+        '<div class="content-title">2.7 我方承接优势</div>\n'
+        + lead13 + '\n' + tabs + '\n'
+        '<div class="sheet active" data-sheet="t1">\n' + card1 + '\n</div>\n'
+        '<div class="sheet" data-sheet="t2">\n' + card2 + '\n' + fig13 + '\n</div>\n'
+        '<div class="sheet" data-sheet="t3">\n' + lead14 + '\n' + grid14 + '\n</div>\n'
+        '<div class="sheet" data-sheet="t4">\n' + inner15 + '\n</div>\n'
+        '</div>\n'
+        '</div></div>\n'
+        '</div>\n'
+    )
+
+    s = s[:a] + new13 + s[d:]
+
+    # 索引前移 2：slide16..27 → slide14..25
+    for n in range(27, 15, -1):
+        s = s.replace(f'slide{n}', f'@@SL{n-2}@@')
+    for n in range(27, 15, -1):
+        s = s.replace(f'@@SL{n-2}@@', f'slide{n-2}')
+    for n in range(27, 15, -1):
+        s = s.replace(f'goSlide({n})', f'@@GS{n-2}@@')
+    for n in range(27, 15, -1):
+        s = s.replace(f'@@GS{n-2}@@', f'goSlide({n-2})')
+
+    # navTitles：三条 2.7 → 一条
+    old = ('"2.7 承接优势 · 业务熟悉与研发后援","2.7 承接优势 · 交付经验",'
+           '"2.7 承接优势 · AI 辅助开发",')
+    assert old in s, 'navTitles 2.7 不匹配'
+    s = s.replace(old, '"2.7 我方承接优势",', 1)
+
+    # navGroups
+    old_g = ('["第二章 · 承接服务内容",7,15],\n'
+             '["第三章 · 承接、运行保障与持续改进",16,22],\n'
+             '["第四章 · 实施计划与资源保障",23,26],\n'
+             '["第五章 · 结束语",27,27]];')
+    new_g = ('["第二章 · 承接服务内容",7,13],\n'
+             '["第三章 · 承接、运行保障与持续改进",14,20],\n'
+             '["第四章 · 实施计划与资源保障",21,24],\n'
+             '["第五章 · 结束语",25,25]];')
+    assert old_g in s, 'navGroups 不匹配'
+    s = s.replace(old_g, new_g, 1)
+
+    assert 'var total=28, cur=0;' in s
+    s = s.replace('var total=28, cur=0;', 'var total=26, cur=0;', 1)
+    assert 'id="navTotal">28<' in s
+    s = s.replace('id="navTotal">28<', 'id="navTotal">26<', 1)
+    assert '<span id="ftrCurr">1</span> / 28<' in s
+    s = s.replace('<span id="ftrCurr">1</span> / 28<', '<span id="ftrCurr">1</span> / 26<', 1)
+
+    # 目录页码：第二章 P8–P14，第三章 P15–P21，第四章 P22–P25
+    for oldp, newp in [('P8 – P16', 'P8 – P14'), ('P17 – P23', 'P15 – P21'), ('P24 – P27', 'P22 – P25')]:
+        assert oldp in s, oldp
+        s = s.replace(oldp, newp, 1)
+
+    return s
 
 
 def restyle_toc(s: str) -> str:
@@ -547,6 +653,9 @@ def convert(s: str) -> str:
 
     # 第 16 页：去页签，EsXCode 研发方法内容并入同一页
     s = merge_slide15_sheets(s)
+
+    # 2.7 我方承接优势：14/15/16 三页并为 4 个页签
+    s = merge_slide13_15(s)
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)

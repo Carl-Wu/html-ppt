@@ -35,12 +35,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(
 .slide-cover .slide-wrapper,.slide-toc .slide-wrapper,.slide-end .slide-wrapper{justify-content:center;align-items:center}
 .slide-cover .slide-inner,.slide-toc .slide-inner,.slide-end .slide-inner{position:relative;padding:60px 48px 40px;justify-content:center;align-items:center}
 .slide-content .slide-inner{padding:60px 48px 40px;min-height:0}
-#slide0 .slide-inner,#slide27 .slide-inner{background:transparent}
-#slide0 .cover-content,#slide27 .end-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#slide0 .cover-title,#slide27 .end-title{color:var(--text)}
-#slide0 .cover-subtitle,#slide27 .end-sub{color:var(--text2)}
+#slide0 .slide-inner,#slide25 .slide-inner{background:transparent}
+#slide0 .cover-content,#slide25 .end-content{background:transparent;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#slide0 .cover-title,#slide25 .end-title{color:var(--text)}
+#slide0 .cover-subtitle,#slide25 .end-sub{color:var(--text2)}
 #slide0 .cover-meta-item{background:rgba(0,102,255,.06);border-color:rgba(0,102,255,.16);color:var(--text2);box-shadow:none}
-#slide0 .cover-divider,#slide27 .end-line{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
+#slide0 .cover-divider,#slide25 .end-line{background:linear-gradient(90deg,#0a84ff,#7C4DFF)}
 
 .glass-card{background:var(--card-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border:1px solid var(--card-border);border-radius:14px;box-shadow:var(--shadow);transition:border-color .35s ease,box-shadow .35s ease}
@@ -162,14 +162,14 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 .tbl-sm{font-size:13px}
 .tbl-sm th,.tbl-sm td{padding:5px 8px}
 /* 4.7 需求清单表：行数少、留白多，单独放大正文字号 */
-#slide26 .tbl-sm{font-size:19px;line-height:1.45}
-#slide26 .tbl-sm th,#slide26 .tbl-sm td{padding:6px 10px}
-#slide26 .tbl-sm .st{font-size:15px;padding:2px 10px}
-#slide26 .card-h{font-size:18px}
-#slide26 .glass-card.card p{font-size:18px;line-height:1.5}
-#slide26 .fig-cap{font-size:18px}
-#slide26 .sheet-tab{font-size:18px}
-#slide26 .tbl-wrap{overflow:hidden}
+#slide24 .tbl-sm{font-size:19px;line-height:1.45}
+#slide24 .tbl-sm th,#slide24 .tbl-sm td{padding:6px 10px}
+#slide24 .tbl-sm .st{font-size:15px;padding:2px 10px}
+#slide24 .card-h{font-size:18px}
+#slide24 .glass-card.card p{font-size:18px;line-height:1.5}
+#slide24 .fig-cap{font-size:18px}
+#slide24 .sheet-tab{font-size:18px}
+#slide24 .tbl-wrap{overflow:hidden}
 
 /* ---------- 页签 ---------- */
 .sheet-tabs{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
@@ -398,42 +398,43 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 #slide10 .content-wrapper{zoom:1.75;--hz:1.75}
 #slide11 .content-wrapper{zoom:1.75;--hz:1.75}
 #slide12 .content-wrapper{zoom:1.95;--hz:1.95}
-#slide13 .content-wrapper{zoom:1.6;--hz:1.6}
-#slide14 .content-wrapper{zoom:1.78;--hz:1.78}
-#slide15 .content-wrapper{zoom:1.5;--hz:1.5}
-#slide16 .content-wrapper{zoom:1.25;--hz:1.25}
-#slide17 .content-wrapper{zoom:1.2;--hz:1.2}
-#slide18 .content-wrapper{zoom:1.3;--hz:1.3}
-#slide19 .content-wrapper{zoom:1.24;--hz:1.24}
-#slide20 .content-wrapper{zoom:1.85;--hz:1.85}
-#slide21 .content-wrapper{zoom:1.66;--hz:1.66}
-#slide22 .content-wrapper{zoom:1.43;--hz:1.43}
-#slide23 .content-wrapper{zoom:1.45;--hz:1.45}
-#slide24 .content-wrapper{zoom:1.85;--hz:1.85}
-#slide25 .content-wrapper{zoom:1.62;--hz:1.62}
-#slide26 .content-wrapper{zoom:1.1;--hz:1.1}
+#slide13 .content-wrapper{zoom:1.3;--hz:1.3}
+#slide14 .content-wrapper{zoom:1.25;--hz:1.25}
+#slide15 .content-wrapper{zoom:1.2;--hz:1.2}
+#slide16 .content-wrapper{zoom:1.3;--hz:1.3}
+#slide17 .content-wrapper{zoom:1.24;--hz:1.24}
+#slide18 .content-wrapper{zoom:1.85;--hz:1.85}
+#slide19 .content-wrapper{zoom:1.66;--hz:1.66}
+#slide20 .content-wrapper{zoom:1.43;--hz:1.43}
+#slide21 .content-wrapper{zoom:1.45;--hz:1.45}
+#slide22 .content-wrapper{zoom:1.85;--hz:1.85}
+#slide23 .content-wrapper{zoom:1.62;--hz:1.62}
+#slide24 .content-wrapper{zoom:1.1;--hz:1.1}
 #fit-wrap .content-title{font-size:calc(36px / var(--hz,1))}
 #fit-wrap .page-kicker{font-size:calc(20px / var(--hz,1))}
 #fit-wrap .kpi .kl{font-size:calc(16px / var(--hz,1))}
-#slide15 .sheet[data-sheet="t1"]{zoom:1.3}
-#slide16 .sheet[data-sheet="t1"]{zoom:1.45}
-#slide16 .sheet[data-sheet="t2"]{zoom:1.1}
-#slide16 .sheet[data-sheet="t4"]{zoom:1.05}
-#slide16 .sheet[data-sheet="t5"]{zoom:1.05}
-#slide17 .sheet[data-sheet="t1"]{zoom:1.7}
-#slide17 .sheet[data-sheet="t2"]{zoom:1.8}
-#slide17 .sheet[data-sheet="t4"]{zoom:1.45}
-#slide24 .sheet[data-sheet="t1"]{zoom:1.05}
-#slide24 .sheet[data-sheet="t2"]{zoom:1.1}
-#slide24 .sheet[data-sheet="t3"]{zoom:1.25}
-#slide26 .tbl-sm{font-size:16.5px;line-height:1.4}
-#slide26 .tbl-sm th,#slide26 .tbl-sm td{padding:5px 8px}
-#slide26 .tbl-sm .st{font-size:13px}
-#slide15 .lead{font-size:14px;line-height:1.7;padding:8px 16px}
-#slide15 .grid-3 .card-h{font-size:15px}
-#slide15 .grid-3 .glass-card p{font-size:11.5px!important;line-height:1.6}
-#slide15 .grid-3 .glass-card{padding:10px 14px}
-#slide27 .end-content{zoom:1.5}
+#slide13 .sheet[data-sheet="t1"]{zoom:1.76}
+#slide13 .sheet[data-sheet="t2"]{zoom:1.64}
+#slide13 .sheet[data-sheet="t3"]{zoom:1.2}
+#slide13 .sheet[data-sheet="t4"]{zoom:1.36}
+#slide14 .sheet[data-sheet="t1"]{zoom:1.45}
+#slide14 .sheet[data-sheet="t2"]{zoom:1.1}
+#slide14 .sheet[data-sheet="t4"]{zoom:1.05}
+#slide14 .sheet[data-sheet="t5"]{zoom:1.05}
+#slide15 .sheet[data-sheet="t1"]{zoom:1.7}
+#slide15 .sheet[data-sheet="t2"]{zoom:1.8}
+#slide15 .sheet[data-sheet="t4"]{zoom:1.45}
+#slide22 .sheet[data-sheet="t1"]{zoom:1.05}
+#slide22 .sheet[data-sheet="t2"]{zoom:1.1}
+#slide22 .sheet[data-sheet="t3"]{zoom:1.25}
+#slide24 .tbl-sm{font-size:16.5px;line-height:1.4}
+#slide24 .tbl-sm th,#slide24 .tbl-sm td{padding:5px 8px}
+#slide24 .tbl-sm .st{font-size:13px}
+#slide13 .sheet[data-sheet="t4"] .lead{font-size:14px;line-height:1.7;padding:8px 16px}
+#slide13 .sheet[data-sheet="t4"] .grid-3 .card-h{font-size:15px}
+#slide13 .sheet[data-sheet="t4"] .grid-3 .glass-card p{font-size:11.5px!important;line-height:1.6}
+#slide13 .sheet[data-sheet="t4"] .grid-3 .glass-card{padding:10px 14px}
+#slide25 .end-content{zoom:1.5}
 /* 顶栏 / 页脚 再放大 10% */
 .topbar{height:60.5px;background-size:auto 60.5px}
 #prog{top:60.5px}
@@ -540,7 +541,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </ul>
 </div>
 <div class="v2toc-card">
-<div class="v2toc-index">第二章　P8 – P16</div>
+<div class="v2toc-index">第二章　P8 – P14</div>
 <h3>承接服务内容</h3>
 <ul class="v2toc-ul">
 <li onclick="goSlide(7)"><i>2.1</i>过渡与交接服务<span>两类接收</span></li>
@@ -553,26 +554,26 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </ul>
 </div>
 <div class="v2toc-card">
-<div class="v2toc-index">第三章　P17 – P23</div>
+<div class="v2toc-index">第三章　P15 – P21</div>
 <h3>项目运行保障与持续改进方案</h3>
 <ul class="v2toc-ul">
-<li onclick="goSlide(16)"><i>3.1</i>过渡期业务连续性与交接保障<span>四阶段 · 知识库 · 文档核查</span></li>
-<li onclick="goSlide(17)"><i>3.2</i>日常开发与应用运维方案<span>巡检 · 事件 · 分支与上线</span></li>
-<li onclick="goSlide(18)"><i>3.3</i>质量保障体系与安全合规<span>测试依据 · SonarQube · 安全</span></li>
-<li onclick="goSlide(19)"><i>3.4</i>目标架构与微服务渐进改造<span>软件边界 · 局部重构 · 试点</span></li>
-<li onclick="goSlide(20)"><i>3.5</i>信创适配与配套重构方案<span>五类适配 · 资源优化 · 切换恢复</span></li>
-<li onclick="goSlide(21)"><i>3.6</i>报表模块统一方案（ABI）<span>迁移六步 · 治理 · 案例</span></li>
-<li onclick="goSlide(22)"><i>3.7</i>AI 能力建设与业务智能化<span>四场景 · 智能体承接 · AI 研发</span></li>
+<li onclick="goSlide(14)"><i>3.1</i>过渡期业务连续性与交接保障<span>四阶段 · 知识库 · 文档核查</span></li>
+<li onclick="goSlide(15)"><i>3.2</i>日常开发与应用运维方案<span>巡检 · 事件 · 分支与上线</span></li>
+<li onclick="goSlide(16)"><i>3.3</i>质量保障体系与安全合规<span>测试依据 · SonarQube · 安全</span></li>
+<li onclick="goSlide(17)"><i>3.4</i>目标架构与微服务渐进改造<span>软件边界 · 局部重构 · 试点</span></li>
+<li onclick="goSlide(18)"><i>3.5</i>信创适配与配套重构方案<span>五类适配 · 资源优化 · 切换恢复</span></li>
+<li onclick="goSlide(19)"><i>3.6</i>报表模块统一方案（ABI）<span>迁移六步 · 治理 · 案例</span></li>
+<li onclick="goSlide(20)"><i>3.7</i>AI 能力建设与业务智能化<span>四场景 · 智能体承接 · AI 研发</span></li>
 </ul>
 </div>
 <div class="v2toc-card">
-<div class="v2toc-index">第四章　P24 – P27</div>
+<div class="v2toc-index">第四章　P22 – P25</div>
 <h3>项目实施计划与资源保障</h3>
 <ul class="v2toc-ul">
-<li onclick="goSlide(23)"><i>4.1</i>总体计划<span>2027 全年甘特与月度安排</span></li>
-<li onclick="goSlide(24)"><i>4.2</i>人员配备、分工与储备<span>10–14 人动态 · 模块分工 · 储备</span></li>
-<li onclick="goSlide(25)"><i>4.3</i>2027 年季度计划（Q1–Q4）<span>立项准备 → 交接验证 → 运行检验 → 专项切换</span></li>
-<li onclick="goSlide(26)"><i>4.4</i>已知需求规划<span>20 项需求 · 3 待确认 17 未开始</span></li>
+<li onclick="goSlide(21)"><i>4.1</i>总体计划<span>2027 全年甘特与月度安排</span></li>
+<li onclick="goSlide(22)"><i>4.2</i>人员配备、分工与储备<span>10–14 人动态 · 模块分工 · 储备</span></li>
+<li onclick="goSlide(23)"><i>4.3</i>2027 年季度计划（Q1–Q4）<span>立项准备 → 交接验证 → 运行检验 → 专项切换</span></li>
+<li onclick="goSlide(24)"><i>4.4</i>已知需求规划<span>20 项需求 · 3 待确认 17 未开始</span></li>
 </ul>
 </div>
 </div>
@@ -1072,14 +1073,20 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 </div></div>
 </div>
-<!-- P14 2.7 承接优势 · 业务熟悉与研发后援 -->
+<!-- P14 2.7 我方承接优势 -->
 <div class="slide slide-content" id="slide13">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第二章 · 承接服务内容</div>
-<div class="content-title">2.7 我方承接优势 · 业务熟悉与研发后援</div>
+<div class="content-title">2.7 我方承接优势</div>
 <div class="lead" style="padding:9px 18px">华夏金租本次承接的是<strong>正在运行的融资租赁核心系统</strong>。我方能够接续，主要依据四点：对华夏金租业务和在用系统有<strong>持续接触</strong>；公司及集团有<strong>可调用的研发力量</strong>；有承接研发类系统并<strong>完成交付验收</strong>的项目经验；以及可在本项目中落地的 <strong>AI 辅助开发实践</strong>。</div>
-<div class="grid-2" style="flex:1;min-height:0;grid-template-columns:1fr 1.06fr">
+<div class="sheet-tabs" data-pane="p27">
+<div class="sheet-tab active" data-sheet="t1">2.7.1 业务熟悉</div>
+<div class="sheet-tab" data-sheet="t2">2.7.2 研发后援</div>
+<div class="sheet-tab" data-sheet="t3">2.7.3 交付经验</div>
+<div class="sheet-tab" data-sheet="t4">2.7.4 AI 辅助开发</div>
+</div>
+<div class="sheet active" data-sheet="t1">
 <div class="glass-card card">
 <div class="card-h"><span class="num">2.7.1</span>熟悉华夏金租业务和在用系统</div>
 <div class="clean-list" style="font-size:13px">
@@ -1091,6 +1098,8 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 <li>后续交接从已掌握的部分继续核实，把共同工作时间用于<strong>确认历史例外和原始设计原因</strong>。</li>
 </div>
 </div>
+</div>
+<div class="sheet" data-sheet="t2">
 <div class="glass-card card">
 <div class="card-h"><span class="num">2.7.2</span>研发资源充足，武汉与大连形成后援</div>
 <div class="clean-list" style="font-size:13px">
@@ -1099,18 +1108,9 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 <li>拟从武汉及大连研发中心挑选 <strong>3–4 名</strong>熟悉报表、数据或公共组件的人员作为项目储备，并社会招聘 <strong>3 名</strong>有融资租赁或金融信息化经验的人员，补强业务理解和持续开发；<strong>现场编制与后方支援分开安排</strong>，交接窗口和专项高峰按工作量调用。</li>
 </div>
 </div>
-</div>
 <div class="fig-band">现场项目岗位承担日常开发、测试、发布和应用运维　｜　后方支援用于交接窗口与专项高峰（调用机制见 4.2.4 人员储备与规划）</div>
 </div>
-</div></div>
-</div>
-
-<!-- P15 2.7 承接优势 · 交付经验 -->
-<div class="slide slide-content" id="slide14">
-<div class="slide-wrapper"><div class="slide-inner">
-<div class="content-wrapper" style="gap:8px">
-<div class="page-kicker"><span class="kk-line"></span>第二章 · 承接服务内容</div>
-<div class="content-title">2.7 我方承接优势 · 承接研发类系统的交付经验</div>
+<div class="sheet" data-sheet="t3">
 <div class="lead" style="padding:9px 18px">我方已完成多类研发系统的承接、开发和验收，覆盖<strong>原有系统接续、专题建设、集成测试、部署上线和培训</strong>。以下两个项目说明在既有系统上继续开发、按专题交付并保留完整技术资料的做法。</div>
 <div class="grid-2" style="flex:1;min-height:0">
 <div class="glass-card card">
@@ -1137,16 +1137,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 </div>
 </div>
-</div></div>
-</div>
-
-<!-- P16 2.7 承接优势 · AI 辅助开发 -->
-<div class="slide slide-content" id="slide15">
-<div class="slide-wrapper"><div class="slide-inner">
-<div class="content-wrapper" style="gap:8px">
-<div class="page-kicker"><span class="kk-line"></span>第二章 · 承接服务内容</div>
-<div class="content-title">2.7 我方承接优势 · AI 辅助开发经验和成效</div>
-<div class="sheet active" data-sheet="t1">
+<div class="sheet" data-sheet="t4">
 <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr)">
 <div class="glass-card kpi"><div class="kv">&gt;50%<small> ×2 年</small></div><div class="kl">研发提效每年提升超 50%<br>上半年再提升 50%、下半年再提升 50%</div></div>
 <div class="glass-card kpi"><div class="kv">约 3 倍</div><div class="kl">AI 编程整体提效<br>（研发与数据工程实践）</div></div>
@@ -1168,9 +1159,8 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 </div></div>
 </div>
-
 <!-- P16 3.1 过渡期业务连续性与交接保障方案 -->
-<div class="slide slide-content" id="slide16">
+<div class="slide slide-content" id="slide14">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1355,7 +1345,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P17 3.2 日常开发与应用运维方案 -->
-<div class="slide slide-content" id="slide17">
+<div class="slide slide-content" id="slide15">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1469,7 +1459,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P18 3.3 质量保障体系与安全合规保障 -->
-<div class="slide slide-content" id="slide18">
+<div class="slide slide-content" id="slide16">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1522,7 +1512,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div></div>
 </div>
 <!-- P19 3.4 目标架构与微服务渐进改造方案 -->
-<div class="slide slide-content" id="slide19">
+<div class="slide slide-content" id="slide17">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1644,7 +1634,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P20 3.5 信创适配与配套重构方案 -->
-<div class="slide slide-content" id="slide20">
+<div class="slide slide-content" id="slide18">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1725,7 +1715,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P21 3.6 报表模块统一方案 -->
-<div class="slide slide-content" id="slide21">
+<div class="slide slide-content" id="slide19">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1841,7 +1831,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P22 3.7 AI能力建设与业务智能化改造方案 -->
-<div class="slide slide-content" id="slide22">
+<div class="slide slide-content" id="slide20">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第三章 · 项目运行保障与持续改进方案</div>
@@ -1929,7 +1919,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 <div class="card-h"><span class="dot"></span>用法沉淀与推广</div>
 <div class="clean-list" style="font-size:13px">
 <li>把本项目中<strong>验证有效的 AI 用法沉淀为可复用规范</strong>，后续同类需求按同一安全和质量要求执行；</li>
-<li>公司内部研发提效数据（AI 编程约 3 倍、研发侧约 53% 等）见「2.7 承接优势 · AI 辅助开发」，本项目效果以实际需求、测试和发布记录检验。</li>
+<li>公司内部研发提效数据（AI 编程约 3 倍、研发侧约 53% 等）见「2.7.4 AI 辅助开发」，本项目效果以实际需求、测试和发布记录检验。</li>
 </div>
 </div>
 </div>
@@ -1938,7 +1928,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div></div>
 </div>
 <!-- P23 4.1 总体计划 -->
-<div class="slide slide-content" id="slide23">
+<div class="slide slide-content" id="slide21">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
@@ -1981,7 +1971,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P24 4.2 人员配备、分工与储备机制 -->
-<div class="slide slide-content" id="slide24">
+<div class="slide slide-content" id="slide22">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
@@ -2092,7 +2082,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div>
 
 <!-- P25 4.3 2027 年季度计划（Q1–Q4） -->
-<div class="slide slide-content" id="slide25">
+<div class="slide slide-content" id="slide23">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
@@ -2141,7 +2131,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div></div>
 </div>
 <!-- P29 4.4 已知需求规划 -->
-<div class="slide slide-content" id="slide26">
+<div class="slide slide-content" id="slide24">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="content-wrapper" style="gap:8px">
 <div class="page-kicker"><span class="kk-line"></span>第四章 · 项目实施计划与资源保障</div>
@@ -2202,7 +2192,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 </div></div>
 </div>
 <!-- P30 结束语 -->
-<div class="slide slide-end" id="slide27">
+<div class="slide slide-end" id="slide25">
 <div class="slide-wrapper"><div class="slide-inner">
 <div class="end-content glass-card">
 <div class="end-badge">THANK YOU</div>
@@ -2227,7 +2217,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 <img class="esen" src="../assets/logo-esen.svg" alt="亿信华辰">
 </div>
 <div class="topbar-center">
-<div class="nav-idx" id="navIdx" onclick="toggleNav()"><b id="navCurr">1</b><span class="sep">/</span><span style="font-size:11px;color:#8a94a6;font-weight:400" id="navTotal">28</span><span class="arrow">▼</span></div>
+<div class="nav-idx" id="navIdx" onclick="toggleNav()"><b id="navCurr">1</b><span class="sep">/</span><span style="font-size:11px;color:#8a94a6;font-weight:400" id="navTotal">26</span><span class="arrow">▼</span></div>
 <div class="topbar-title" id="topbarTitle">封面</div>
 <div class="nav-drop" id="navDrop"></div>
 </div>
@@ -2236,7 +2226,7 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 <div id="prog" style="width:0"></div>
 <div class="ftr">
 <div class="ftr-l">华夏金融租赁 × 亿信华辰 · 核心系统开发与运维承接方案</div>
-<div class="ftr-r"><button onclick="goSlide(cur-1)" id="prevBtn2" disabled>‹</button><span class="ftr-page"><span id="ftrCurr">1</span> / 28</span><button onclick="goSlide(cur+1)" id="nextBtn2">›</button></div>
+<div class="ftr-r"><button onclick="goSlide(cur-1)" id="prevBtn2" disabled>‹</button><span class="ftr-page"><span id="ftrCurr">1</span> / 26</span><button onclick="goSlide(cur+1)" id="nextBtn2">›</button></div>
 </div>
 
 <style>
@@ -2247,19 +2237,19 @@ img[src*="huaxia.png"]{height:39.6px;padding:5.5px}
 
 <script>
 /* ================= 导航 ================= */
-var total=28, cur=0;
+var total=26, cur=0;
 var navTitles=["封面","目录",
 "1.1 项目背景与本次承接缘由","1.2 系统运行与服务现状 · 使用规模与功能结构","1.2 系统运行与服务现状 · 数据基础与上下游协作","1.3 主要问题及其对承接的影响","1.4 承接目标与实施原则",
-"2.1 项目过渡与交接服务","2.2 产品支持与需求管理服务","2.3 应用开发、接口与专项改进服务","2.4 测试验证与版本交付服务","2.5 应用运维、生产保障与技术协查服务","2.6 知识管理、培训与持续服务改进","2.7 承接优势 · 业务熟悉与研发后援","2.7 承接优势 · 交付经验","2.7 承接优势 · AI 辅助开发",
+"2.1 项目过渡与交接服务","2.2 产品支持与需求管理服务","2.3 应用开发、接口与专项改进服务","2.4 测试验证与版本交付服务","2.5 应用运维、生产保障与技术协查服务","2.6 知识管理、培训与持续服务改进","2.7 我方承接优势",
 "3.1 过渡期业务连续性与交接保障方案","3.2 日常开发与应用运维方案","3.3 质量保障体系与安全合规保障","3.4 目标架构与微服务渐进改造方案","3.5 信创适配与配套重构方案","3.6 报表模块统一方案","3.7 AI能力建设与业务智能化改造方案",
 "4.1 总体计划","4.2 人员配备、分工与储备机制","4.3 2027年季度计划（Q1–Q4）","4.4 已知需求规划",
 "结束语"];
 var navGroups=[["封面",0,0],["目录",1,1],
 ["第一章 · 项目背景与承接目标",2,6],
-["第二章 · 承接服务内容",7,15],
-["第三章 · 承接、运行保障与持续改进",16,22],
-["第四章 · 实施计划与资源保障",23,26],
-["第五章 · 结束语",27,27]];
+["第二章 · 承接服务内容",7,13],
+["第三章 · 承接、运行保障与持续改进",14,20],
+["第四章 · 实施计划与资源保障",21,24],
+["第五章 · 结束语",25,25]];
 
 function buildNav(){
   var d=document.getElementById('navDrop'); var html='';
