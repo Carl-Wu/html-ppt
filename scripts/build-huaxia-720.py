@@ -145,6 +145,16 @@ COVER3D_CSS = (
     '#slide0 .slide-inner{position:absolute;inset:0}\n'
     '.cover-3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}\n'
     '#slide0 .cover-content{position:relative;z-index:2}\n'
+    # 封面文字 / 图片 3D：透视 + 分层景深 + 鼠标视差（2026-12-29）
+    '#slide0 .slide-inner{perspective:1500px;perspective-origin:50% 42%}\n'
+    '#slide0 .cover-content{transform-style:preserve-3d;will-change:transform}\n'
+    '#slide0 .cover-tagline{transform:translateZ(80px)}\n'
+    '#slide0 .cover-kicker{transform:translateZ(50px)}\n'
+    '#slide0 .cover-title{transform:translateZ(120px);text-shadow:0 12px 28px rgba(0,102,255,.18)}\n'
+    '#slide0 .cover-divider{transform:translateZ(95px)}\n'
+    '#slide0 .cover-subtitle{transform:translateZ(70px)}\n'
+    '#slide0 .cover-meta{transform:translateZ(95px)}\n'
+    '#slide0 .cover-bottom{transform:translateZ(55px)}\n'
 )
 
 COVER3D_JS = """
@@ -173,6 +183,30 @@ COVER3D_JS = """
     if(s0&&!s0.classList.contains('active'))return;
     group.rotation.y=t*.00012; group.rotation.x=Math.sin(t*.00008)*.08;
     renderer.render(scene,camera);
+  }
+  requestAnimationFrame(loop);
+})();
+
+/* ===== 封面文字 / 图片 3D 视差（鼠标移动时倾斜，静止时缓慢摆动） ===== */
+(function(){
+  var host=document.getElementById('slide0');
+  if(!host)return;
+  var card=host.querySelector('.cover-content');
+  if(!card)return;
+  var tx=0,ty=0,cx=0,cy=0,hover=false;
+  host.addEventListener('mousemove',function(e){
+    var r=host.getBoundingClientRect();
+    tx=((e.clientX-r.left)/r.width-.5)*2;
+    ty=((e.clientY-r.top)/r.height-.5)*2;
+  });
+  host.addEventListener('mouseleave',function(){tx=0;ty=0;});
+  function loop(t){
+    requestAnimationFrame(loop);
+    if(!host.classList.contains('active'))return;
+    var ax=tx, ay=ty;
+    if(!host.matches(':hover')){ ax=Math.sin(t*.00045)*.35; ay=Math.cos(t*.0003)*.2; }
+    cx+=(ax-cx)*.09; cy+=(ay-cy)*.09;
+    card.style.transform='rotateY('+(cx*6).toFixed(2)+'deg) rotateX('+(-cy*4).toFixed(2)+'deg)';
   }
   requestAnimationFrame(loop);
 })();

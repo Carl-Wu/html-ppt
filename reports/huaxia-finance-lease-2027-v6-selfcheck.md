@@ -170,3 +170,10 @@
 - `.kpi` 加 `display:flex;flex-direction:column;justify-content:center`，11 张 KPI 卡片文字上下留白一致（原贴顶）。
 - `#slide0 .cover-content{zoom:1.2}`：封面文字/图片整体 +20%（674×354 → 808×425）；环面结右移 4.6→5.1 避让放大后的标题。
 - 复核（1280×720）：31 页 0 问题、37 页签 0 问题、0 请求失败、文本无越界；1920×1080 / 1512×982 / 1440×900 无溢出。
+
+### 封面文字 / 图片 3D 景深 + 鼠标视差（2026-12-29）
+
+- `#slide0 .slide-inner{perspective:1500px;perspective-origin:50% 42%}`，`.cover-content{transform-style:preserve-3d}`。
+- 分层 translateZ（景深）：tagline 80、kicker 50、title 120（另加 text-shadow 0 12px 28px）、divider 95、subtitle 70、meta 95、bottom 55。
+- 鼠标视差：mousemove 计算 rotateY ±6° / rotateX ±4°，rAF 缓动插值；鼠标不在封面时缓慢自动摆动；`transform` 写在 `.cover-content` 上。
+- 复核：31 页 0 问题、文字无越界；封面 7 个子元素纵向无重叠（title bottom 386 < divider 401）；视差随鼠标位置变化（matrix3d 改变）；1920×1080 设计坐标下余量充足。
