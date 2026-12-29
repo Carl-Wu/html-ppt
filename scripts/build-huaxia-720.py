@@ -54,7 +54,7 @@ ZOOM = {
     'slide26': 1.1,
 }
 TABZOOM = {
-    'slide15': {'t1': 1.4, 't2': 1.3},
+    'slide15': {'t1': 1.3},
     'slide16': {'t1': 1.45, 't2': 1.1, 't4': 1.05, 't5': 1.05},
     'slide17': {'t1': 1.7, 't2': 1.8, 't4': 1.45},
     'slide24': {'t1': 1.05, 't2': 1.1, 't3': 1.25},
@@ -357,6 +357,51 @@ def drop_slide15_t3(s: str) -> str:
     return s[:a] + blk + s[b:]
 
 
+def _div_end(s: str, i: int) -> int:
+    """返回从 i 处的 <div 开始匹配到的 </div> 之后的位置。"""
+    depth, pos = 0, i
+    while True:
+        m = re.search(r'<div\b|</div>', s[pos:])
+        assert m, 'div 未闭合'
+        pos += m.end()
+        depth += 1 if m.group(0) == '<div' else -1
+        if depth == 0:
+            return pos
+
+
+def merge_slide15_sheets(s: str) -> str:
+    """第 16 页：删页签条与「研发实践与成效」两张卡，把「EsXCode 研发方法」内容并入同页。"""
+    a = s.find('id="slide15"')
+    b = s.find('id="slide16"')
+    assert 0 < a < b, 'slide15 定位失败'
+    blk = s[a:b]
+
+    # 1) 删除页签条
+    m = re.search(r'<div class="sheet-tabs" data-pane="p274">\n(?:<div class="sheet-tab[^\n]*\n)+</div>\n', blk)
+    assert m, 'sheet-tabs 未找到'
+    blk = blk[:m.start()] + blk[m.end():]
+
+    # 2) 删除 t1 的 grid-2（两张卡）
+    g = blk.find('<div class="grid-2" style="flex:1;min-height:0">')
+    assert g > 0, 'grid-2 未找到'
+    ge = _div_end(blk, g)
+    blk = blk[:g] + blk[ge:].lstrip('\n')
+
+    # 3) 把 t2 sheet 的内容并入 t1 sheet，再删掉 t2 外壳
+    i2 = blk.find('<div class="sheet" data-sheet="t2">')
+    assert i2 > 0, 't2 sheet 未找到'
+    e2 = _div_end(blk, i2)
+    inner = blk[i2 + len('<div class="sheet" data-sheet="t2">'): e2 - len('</div>')].strip('\n')
+    i1 = blk.find('<div class="sheet active" data-sheet="t1">')
+    assert i1 > 0, 't1 sheet 未找到'
+    e1 = _div_end(blk, i1)
+    blk = blk[:e1 - 6] + '\n' + inner + '\n' + blk[e1 - 6:]
+    i2 = blk.find('<div class="sheet" data-sheet="t2">')
+    e2 = _div_end(blk, i2)
+    blk = blk[:i2] + blk[e2:].lstrip('\n')
+    return s[:a] + blk + s[b:]
+
+
 def restyle_toc(s: str) -> str:
     """把 slide1（目录页）的 4×toc-part 卡片 + yearline 改写成 v2 的卡片列表 + 时间卡。"""
     i = s.find('<!-- P1 目录与年度主线 -->')
@@ -471,6 +516,9 @@ def convert(s: str) -> str:
 
     # 第 16 页删除「产品侧能力与本项目应用」页签
     s = drop_slide15_t3(s)
+
+    # 第 16 页：去页签，EsXCode 研发方法内容并入同一页
+    s = merge_slide15_sheets(s)
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)
