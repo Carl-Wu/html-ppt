@@ -37,7 +37,7 @@ ZOOM = {
     'slide10': 1.75,
     'slide11': 1.75,
     'slide12': 1.95,
-    'slide13': 1.3,
+    'slide13': 1.6,
     'slide14': 1.78,
     'slide15': 1.5,
     'slide16': 1.25,
