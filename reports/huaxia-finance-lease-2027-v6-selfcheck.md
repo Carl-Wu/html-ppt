@@ -221,3 +221,8 @@
 - 合并后 grid-3 第二行卡片底部与 fig-band 重叠 10px（卡片溢出 grid-3 容器）。
 - 缩小该页字号：lead 16→14px / line-height 1.85→1.7；card-h 16.5→15px；卡片正文 p 12.5→11.5px / line-height 1.6；卡片 padding 14/18→10/14。
 - 修复后卡片 bottom 622、fig-band top 640，间隙 18px，无重叠；28 页 0 问题、30 页签 0 问题。
+
+### 第 16 页 lead 加 EsXCode 前缀（2026-12-29）
+
+- 用户手改：第 16 页 lead「…信创改造。AI 辅助开发覆盖…」→「…信创改造。EsXCode AI 辅助开发覆盖…」，已回写 build 脚本 `apply_edits()`。
+- 复核：重建后与手改一致；28 页 0 问题、无文字重叠。

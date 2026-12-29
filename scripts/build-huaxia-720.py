@@ -330,6 +330,10 @@ def apply_edits(s: str) -> str:
     assert '<i>4.7</i>已知需求规划' in s
     s = s.replace('<i>4.7</i>已知需求规划', '<i>4.4</i>已知需求规划', 1)
 
+    # 第 16 页 lead 加 EsXCode 前缀
+    assert '信创改造。AI 辅助开发覆盖' in s
+    s = s.replace('信创改造。AI 辅助开发覆盖', '信创改造。EsXCode AI 辅助开发覆盖', 1)
+
     # 图表 y 轴标签去空格
     assert "'容量超 100MB 的表'" in s
     s = s.replace("'容量超 100MB 的表'", "'容量超100MB的表'", 1)
