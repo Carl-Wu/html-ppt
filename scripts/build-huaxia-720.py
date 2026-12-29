@@ -75,7 +75,7 @@ ZOOM_CSS = (
     + '#fit-wrap .kpi .kl{font-size:calc(16px / var(--hz,1))}\n'
     + TABZOOM_CSS
     # 4.7 需求清单表：720p 下容器更紧，用压缩行高换取更大字号
-    + '#slide29 .tbl-sm{font-size:17px;line-height:1.4}\n'
+    + '#slide29 .tbl-sm{font-size:16.5px;line-height:1.4}\n'
     + '#slide29 .tbl-sm th,#slide29 .tbl-sm td{padding:5px 8px}\n'
     + '#slide29 .tbl-sm .st{font-size:13px}\n'
 )
