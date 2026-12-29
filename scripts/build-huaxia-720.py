@@ -450,9 +450,11 @@ def merge_slide13_15(s: str) -> str:
     c1 = grid.find('<div class="glass-card card">')
     c1e = _div_end(grid, c1)
     card1 = grid[c1:c1e]
+    card1 = card1.replace('<div class="card-h"><span class="num">2.7.1</span>', '<div class="card-h">', 1)
     c2 = grid.find('<div class="glass-card card">', c1e)
     c2e = _div_end(grid, c2)
     card2 = grid[c2:c2e]
+    card2 = card2.replace('<div class="card-h"><span class="num">2.7.2</span>', '<div class="card-h">', 1)
     f13 = s13.find('<div class="fig-band">')
     fig13 = s13[f13:_div_end(s13, f13)]
 
