@@ -331,6 +331,32 @@ def apply_edits(s: str) -> str:
     return s
 
 
+def drop_slide15_t3(s: str) -> str:
+    """删除第 16 页（slide15）的「产品侧能力与本项目应用」页签及其内容。"""
+    a = s.find('id="slide15"')
+    b = s.find('id="slide16"')
+    assert 0 < a < b, 'slide15 定位失败'
+    blk = s[a:b]
+
+    tab = '<div class="sheet-tab" data-sheet="t3">产品侧能力与本项目应用</div>\n'
+    assert blk.count(tab) == 1, 't3 页签未找到'
+    blk = blk.replace(tab, '', 1)
+
+    i = blk.find('<div class="sheet" data-sheet="t3">')
+    assert i > 0, 't3 sheet 未找到'
+    depth, pos = 0, i
+    while True:
+        m = re.search(r'<div\b|</div>', blk[pos:])
+        assert m
+        pos += m.end()
+        depth += 1 if m.group(0) == '<div' else -1
+        if depth == 0:
+            break
+    assert blk[pos] == '\n'
+    blk = blk[:i] + blk[pos + 1:]
+    return s[:a] + blk + s[b:]
+
+
 def restyle_toc(s: str) -> str:
     """把 slide1（目录页）的 4×toc-part 卡片 + yearline 改写成 v2 的卡片列表 + 时间卡。"""
     i = s.find('<!-- P1 目录与年度主线 -->')
@@ -442,6 +468,9 @@ def convert(s: str) -> str:
 
     # 用户手改同步
     s = apply_edits(s)
+
+    # 第 16 页删除「产品侧能力与本项目应用」页签
+    s = drop_slide15_t3(s)
 
     assert s.count('</body>') == 1
     s = s.replace('</body>', '</div><!-- /fit-wrap -->\n</body>', 1)
