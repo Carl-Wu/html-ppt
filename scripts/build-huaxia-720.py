@@ -81,9 +81,11 @@ FIT_JS = """
 function fitStage(){
   var vw=window.innerWidth, vh=window.innerHeight;
   var s=Math.min(vw/1920, vh/1080);
-  var x=(vw-1920*s)/2, y=(vh-1080*s)/2;
   var f=document.getElementById('fit-wrap');
-  f.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+  /* 视口不是 16:9 时，把画布沿多出的方向延伸铺满，避免上下/左右留白条 */
+  f.style.width=(vw/s)+'px';
+  f.style.height=(vh/s)+'px';
+  f.style.transform='scale('+s+')';
 }
 fitStage();
 window.addEventListener('resize',fitStage);

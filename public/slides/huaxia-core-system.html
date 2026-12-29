@@ -2002,7 +2002,7 @@ img[src*="huaxia.png"]{background-color:rgb(216,13,24);padding:5px;height:36px}
 </div>
 <div class="glass-card card">
 <div class="card-h"><span class="dot"></span>产品经理岗位衔接安排</div>
-<p style="font-size:13px">拟将现协作方产品经理保留并衔接至北京亿信华辰软件有限责任公司，担任本项目产品经理，计入上述 1 名产品经理编制；优先衔接历史需求、在建版本及租金表、核销、罚息等规则背景。人员安排结合本人意愿、协作关系及实际到岗手续落实。衔接时间与交接窗口存在差异时，由项目经理先组织当前项目骨干和测试负责人整理规则依据及未决事项，安排具备相应经验的人员代理产品协调，共同工作时间优先用于核实特殊条件和原始设计原因。</p>
+<p style="font-size:13px">拟将现协作方产品经理<strong>李玲卫</strong>保留并衔接至北京亿信华辰软件有限责任公司，担任本项目产品经理，计入上述 1 名产品经理编制；优先衔接历史需求、在建版本及租金表、核销、罚息等规则背景。人员安排结合本人意愿、协作关系及实际到岗手续落实。衔接时间与交接窗口存在差异时，由项目经理先组织当前项目骨干和测试负责人整理规则依据及未决事项，安排具备相应经验的人员代理产品协调，共同工作时间优先用于核实特殊条件和原始设计原因。</p>
 </div>
 </div>
 <div class="sheet" data-sheet="t2">
@@ -2585,9 +2585,11 @@ window.addEventListener('load',function(){resizeCharts();mountCharts()});
 function fitStage(){
   var vw=window.innerWidth, vh=window.innerHeight;
   var s=Math.min(vw/1920, vh/1080);
-  var x=(vw-1920*s)/2, y=(vh-1080*s)/2;
   var f=document.getElementById('fit-wrap');
-  f.style.transform='translate('+x+'px,'+y+'px) scale('+s+')';
+  /* 视口不是 16:9 时，把画布沿多出的方向延伸铺满，避免上下/左右留白条 */
+  f.style.width=(vw/s)+'px';
+  f.style.height=(vh/s)+'px';
+  f.style.transform='scale('+s+')';
 }
 fitStage();
 window.addEventListener('resize',fitStage);
