@@ -261,3 +261,9 @@
 - 文字 3D：`#slide25 .slide-inner{perspective:1500px;perspective-origin:50% 42%}`，end-content preserve-3d；end-badge 50 / end-title 120（+text-shadow）/ end-line 95 / end-sub 70 / end-divider 95 / end-contact 55。
 - 鼠标视差：rotateY ±6° / rotateX ±4°，静止摆动 ±0.35 / ±0.20（同封面）。
 - 复核：26 页 0 问题；粒子渲染（蓝色像素 34259 vs 无 canvas 26884）；translateZ 生效；视差生效。
+
+### 同步手改：3.6 标题/lead、4.3 Q3 文案（2026-12-29）
+
+- 3.6 标题「报表模块统一方案（ABI 承接帆软存量）」→「报表模块统一方案」；lead「ABI 报表工具」→「亿信华辰ABI 报表工具」。
+- 4.3 季度计划 Q3：q-head「7–9 月」→「7–9月」、「以实际运行检验接管效果」→「实际运行检验效果」；7 月条目改为「依据交接结论统一受理开发与运维事项，完成一项 AI 辅助试点」。
+- 已回写 build 脚本 apply_edits()；复核：重建与手改一致，26 页 0 问题、34 页签 0 问题。

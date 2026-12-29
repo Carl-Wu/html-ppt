@@ -369,6 +369,18 @@ def apply_edits(s: str) -> str:
     assert '见「2.7 承接优势 · AI 辅助开发」' in s
     s = s.replace('见「2.7 承接优势 · AI 辅助开发」', '见「2.7.4 AI 辅助开发」', 1)
 
+    # 3.6 标题与 lead 用词
+    assert '3.6 报表模块统一方案（ABI 承接帆软存量）' in s
+    s = s.replace('3.6 报表模块统一方案（ABI 承接帆软存量）', '3.6 报表模块统一方案', 1)
+    assert '本期以 <strong>ABI 报表工具</strong>承接存量迁移' in s
+    s = s.replace('本期以 <strong>ABI 报表工具</strong>承接存量迁移', '本期以 <strong>亿信华辰ABI 报表工具</strong>承接存量迁移', 1)
+
+    # 4.3 季度计划 Q3 文案
+    assert '<span class="qm">Q3 · 7–9 月</span>以实际运行检验接管效果' in s
+    s = s.replace('<span class="qm">Q3 · 7–9 月</span>以实际运行检验接管效果', '<span class="qm">Q3 · 7–9月</span>实际运行检验效果', 1)
+    assert '<li>7 月 统一受理，<strong>首个独立版本</strong>上线，一项 AI 辅助试点</li>' in s
+    s = s.replace('<li>7 月 统一受理，<strong>首个独立版本</strong>上线，一项 AI 辅助试点</li>', '<li>7 月 依据交接结论统一受理开发与运维事项，完成一项 AI 辅助试点</li>', 1)
+
     # 结束语：删除第一段（「交接是否顺利完成…」）
     i = s.find('交接是否顺利完成，最终体现在每天的业务办理中：')
     assert i > 0
