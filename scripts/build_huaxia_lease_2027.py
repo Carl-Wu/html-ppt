@@ -416,7 +416,7 @@ SLIDES.append(page(38,"第四章","4.2.1—4.2.2 组织与模块分工","12 人�
 SLIDES.append(page(39,"第四章","4.2.3 关键岗位备份与专项支持","从独立完成一项具体工作开始培养备份","专项支持不作为固定在岗人力，人员变化时完整移交。", """
 <div class="backup-ladder"><section><b>产品备份</b><span>依据有效资料解释一项调息规则</span></section><section><b>核算备份</b><span>依据单号定位一次部分核销</span></section><section><b>发布备份</b><span>从版本记录找到正确制品并说明恢复顺序</span></section><section class="warn"><b>生产执行</b><span>另核实当次授权和复核，不沿用个人凭据</span></section></div>
 <div class="support-grid"><section class="card"><h3>何时引入专项支持</h3><p>报表集中迁移、国产数据库适配或公共组件升级，项目经理按实际工作量协调产品、数据库及基础平台专业支持。</p><div class="support-flow">"""+flow(["说明需解决的问题","明确投入窗口","约定交还内容","持续跟进厂商协查"])+"""</div></section><section class="card"><h3>人员变化的完整移交</h3><div class="handoff-cards"><span>正在处理的事件</span><span>尚未合并的代码</span><span>待核实的外部结果</span><span>临近的生产窗口</span></div><p>原主责恢复后，按相同范围核对代理期间已作出的修改和未结事项。</p></section></div>
-<div class="bottom-band"><b>产品经理衔接</b><span>拟优先衔接李玲卫，计入 1 名编制</span><i>→</i><span>历史需求、在建版本、租金表、核销、罚息背景</span><i>→</i><span>时点不一致则由骨干与测试负责人先整理依据，安排代理</span></div>
+<div class="bottom-band"><b>产品经理衔接</b><span>拟优先衔接现协作方产品经理，计入 1 名编制</span><i>→</i><span>历史需求、在建版本、租金表、核销、罚息背景</span><i>→</i><span>时点不一致则由骨干与测试负责人先整理依据，安排代理</span></div>
 """, cls="backup-page"))
 
 # 40 Q1 evidence

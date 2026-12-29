@@ -157,7 +157,7 @@ S.append(slide(20,'slide-content','第四章 · 4.1','总体计划','上半年�
     '<div class="hx-gantt glass-card"><div id="chartHxGantt" class="hx-chart"></div></div>'+tabs([('上半年 1—6 月',ht1+'<div class="hx-flow">'+flow(['3 月立项支撑','4 月岗位交接','5 月独立验证','6 月责任切换'])+'</div>'),('下半年 7—12 月',ht2+'<div class="hx-flow">'+flow(['7 月首个周期','8 月资产治理','9 月推广依据','Q4 条件切换','12 月跨年交付'])+'</div>')]),chart='gantt'))
 
 # 21 4.2 tabs
-x421='<div class="hx-org"><div class="glass-card hx-count"><b>12</b><span>人 · 含继续参与的本方人员</span><small>原协作方过渡人员不重复计入</small></div>'+OLD['t17']+'</div><div class="hx-callout"><b>产品经理衔接</b><span>拟优先衔接李玲卫，计入 1 名编制；结合本人意愿、协作关系和到岗手续落实。时点不一致时，骨干与测试负责人先整理规则依据，安排代理。</span></div>'
+x421='<div class="hx-org"><div class="glass-card hx-count"><b>12</b><span>人 · 含继续参与的本方人员</span><small>原协作方过渡人员不重复计入</small></div>'+OLD['t17']+'</div><div class="hx-callout"><b>产品经理衔接</b><span>拟优先衔接现协作方产品经理，计入 1 名编制；结合本人意愿、协作关系和到岗手续落实。时点不一致时，骨干与测试负责人先整理规则依据，安排代理。</span></div>'
 x422=OLD['t18']+'<div class="hx-callout amber"><b>月末核销异常 + 同日发布</b><span>测试运维保现场，核算追已处理范围，接口追反馈，两测试分别回归和复现，技术经理判断同程序，项目经理调整发布范围。</span></div>'
 x423='<div class="hx-kpis">'+''.join(f'<div class="glass-card hx-kpi"><b>{t}</b><span>{d}</span><small>{e}</small></div>' for t,d,e in [('产品备份','调息规则','按资料解释'),('核算备份','部分核销','按单号定位'),('发布备份','正确制品','说明恢复顺序'),('生产执行','授权复核','不沿用个人凭据')])+'</div>'+callout('专项支持','报表迁移、国产数据库、公共组件升级按工作量协调专业支持；提前说明问题、窗口、交还内容。厂商协查由本项目指定人员跟进。','green')
 S.append(slide(21,'slide-content','第四章 · 4.2','人员配备、分工与储备机制','岗位备份从可以独立完成的一项具体工作开始培养。',tabs([('4.2.1 组织与配置',x421),('4.2.2 模块分工',x422),('4.2.3 备份与专项',x423)])))
